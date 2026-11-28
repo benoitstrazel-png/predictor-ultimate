@@ -71,6 +71,7 @@
   },
   "nav": [
     "matchfacts",
+    "liveticker",
     "lineup",
     "table",
     "head to head"
@@ -637,7 +638,13 @@
         "urlTemplate": "https://data.fotmob.com/generated-match-insights/53/5803004/matchinsights_{lang}.json"
       }
     },
-    "liveticker": false,
+    "liveticker": {
+      "langs": "de_gen,en_gen,es_gen,fr_gen,it_gen",
+      "teams": [
+        "Le Mans",
+        "Lille"
+      ]
+    },
     "superlive": {
       "superLiveUrl": "https://pub.fotmob.com/prod/news/api/law?matchid=a9h4t068jd3u5nsss5uxcxno4&competition=dm5ka0os1e3dxcp3vh05kmp33&season=bqnc4ccgnrp6pb3bktqet0yz8&srmatchid=sr:match:72036318&version=v4w",
       "showSuperLive": false
@@ -653,24 +660,24 @@
     },
     "weather": {
       "temperature": 8,
-      "windSpeed": 3,
+      "windSpeed": 2,
       "windDirectionCardinal": "SSE",
-      "iconCode": 26,
-      "relativeHumidity": 79,
-      "precipChance": 9,
-      "precipitation": 0,
+      "iconCode": 11,
+      "relativeHumidity": 78,
+      "precipChance": 38,
+      "precipitation": 0.06,
       "snow": 0,
-      "cloudCover": 98,
-      "description": "Cloudy",
+      "cloudCover": 50,
+      "description": "Showers",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-27T23:00:12Z",
-      "localizedKey": "weather_condition_cloudy",
-      "defaultTitle": "Cloudy"
+      "lastUpdated": "2026-11-28T19:00:13Z",
+      "localizedKey": "weather_condition_light_rain",
+      "defaultTitle": "Light Rain"
     },
     "lineup": {
       "matchId": 5803004,
-      "lineupType": "predicted",
-      "source": "enetpulse",
+      "lineupType": "standard",
+      "source": "optaSdapi",
       "availableFilters": [
         "marketValue",
         "age",
@@ -684,6 +691,7 @@
           {
             "id": 722531,
             "age": 28,
+            "optaId": "222388",
             "name": "Nicolas Kocik",
             "positionId": 11,
             "usualPlayingPositionId": 0,
@@ -711,9 +719,10 @@
           {
             "id": 1632788,
             "age": 22,
+            "optaId": "653530",
             "name": "Rayan Bamba",
             "positionId": 33,
-            "usualPlayingPositionId": 2,
+            "usualPlayingPositionId": 1,
             "shirtNumber": "26",
             "countryName": "France",
             "countryCode": "FRA",
@@ -738,10 +747,12 @@
           {
             "id": 660565,
             "age": 35,
+            "optaId": "213576",
             "name": "Samuel Yohou",
             "positionId": 35,
             "usualPlayingPositionId": 1,
             "shirtNumber": "17",
+            "isCaptain": true,
             "countryName": "France",
             "countryCode": "FRA",
             "horizontalLayout": {
@@ -765,12 +776,13 @@
           {
             "id": 1311670,
             "age": 29,
+            "optaId": "225893",
             "name": "Harold Voyer",
             "positionId": 37,
             "usualPlayingPositionId": 1,
             "shirtNumber": "5",
-            "countryName": "France",
-            "countryCode": "FRA",
+            "countryName": "Martinique",
+            "countryCode": "MTQ",
             "horizontalLayout": {
               "x": 0.292,
               "y": 0.21,
@@ -786,12 +798,13 @@
             "marketValue": 822232,
             "firstName": "Harold",
             "lastName": "Voyer",
-            "nationalTeamId": 6723,
+            "nationalTeamId": 5859,
             "rankings": null
           },
           {
             "id": 1523312,
             "age": 24,
+            "optaId": "560489",
             "name": "Lucas Bretelle",
             "positionId": 65,
             "usualPlayingPositionId": 2,
@@ -819,8 +832,9 @@
           {
             "id": 874319,
             "age": 28,
+            "optaId": "433731",
             "name": "Lucas Buadés",
-            "positionId": 82,
+            "positionId": 72,
             "usualPlayingPositionId": 2,
             "shirtNumber": "18",
             "countryName": "France",
@@ -844,12 +858,13 @@
             "rankings": null
           },
           {
-            "id": 717270,
-            "age": 31,
-            "name": "Antoine Rabillard",
-            "positionId": 84,
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "9",
+            "id": 1388072,
+            "age": 20,
+            "optaId": "587082",
+            "name": "Daouda Traoré",
+            "positionId": 74,
+            "usualPlayingPositionId": 2,
+            "shirtNumber": "23",
             "countryName": "France",
             "countryCode": "FRA",
             "horizontalLayout": {
@@ -864,17 +879,18 @@
               "height": 0.192,
               "width": 0.25
             },
-            "marketValue": 383723,
-            "firstName": "Antoine",
-            "lastName": "Rabillard",
+            "marketValue": 687767,
+            "firstName": "Daouda",
+            "lastName": "Traoré",
             "nationalTeamId": 6723,
             "rankings": null
           },
           {
             "id": 1244864,
             "age": 26,
+            "optaId": "477712",
             "name": "Jean Vercruysse",
-            "positionId": 86,
+            "positionId": 76,
             "usualPlayingPositionId": 2,
             "shirtNumber": "10",
             "countryName": "France",
@@ -900,9 +916,10 @@
           {
             "id": 1317318,
             "age": 24,
+            "optaId": "561736",
             "name": "Lucas Calodat",
-            "positionId": 88,
-            "usualPlayingPositionId": 3,
+            "positionId": 78,
+            "usualPlayingPositionId": 2,
             "shirtNumber": "22",
             "countryName": "France",
             "countryCode": "FRA",
@@ -927,11 +944,12 @@
           {
             "id": 807955,
             "age": 32,
+            "optaId": "442793",
             "name": "Louis Mafouta",
             "positionId": 104,
             "usualPlayingPositionId": 3,
             "shirtNumber": "14",
-            "countryName": "Central African Rep.",
+            "countryName": "Central African Republic",
             "countryCode": "CTA",
             "horizontalLayout": {
               "x": 0.87,
@@ -954,6 +972,7 @@
           {
             "id": 725256,
             "age": 31,
+            "optaId": "222862",
             "name": "Dame Gueye",
             "positionId": 106,
             "usualPlayingPositionId": 3,
@@ -982,6 +1001,7 @@
         "coach": {
           "id": 1791881,
           "age": 49,
+          "optaId": "31",
           "name": "Patrick Videira",
           "countryName": "France",
           "countryCode": "FRA",
@@ -993,7 +1013,159 @@
           "usualPlayingPositionId": null,
           "isCoach": true
         },
+        "subs": [
+          {
+            "id": 1114371,
+            "age": 26,
+            "optaId": "498382",
+            "name": "Ewan Hatfout",
+            "usualPlayingPositionId": 0,
+            "shirtNumber": "1",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 594745,
+            "firstName": "Ewan",
+            "lastName": "Hatfout",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 1068902,
+            "age": 25,
+            "optaId": "432990",
+            "name": "Yasser Larouci",
+            "usualPlayingPositionId": 1,
+            "shirtNumber": "76",
+            "countryName": "Algeria",
+            "countryCode": "ALG",
+            "marketValue": 1316774,
+            "firstName": "Yasser",
+            "lastName": "Larouci",
+            "nationalTeamId": 6317,
+            "rankings": null
+          },
+          {
+            "id": 1668295,
+            "age": 20,
+            "optaId": "665236",
+            "name": "Noa Boissé",
+            "usualPlayingPositionId": 1,
+            "shirtNumber": "15",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 5996991,
+            "firstName": "Noa",
+            "lastName": "Boissé",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 1202891,
+            "age": 25,
+            "optaId": "519534",
+            "name": "Raúl Torrente",
+            "usualPlayingPositionId": 1,
+            "shirtNumber": "16",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 1786862,
+            "firstName": "Raúl",
+            "lastName": "Torrente",
+            "nationalTeamId": 6720,
+            "rankings": null
+          },
+          {
+            "id": 1039807,
+            "age": 29,
+            "optaId": "482549",
+            "name": "Alexandre Lauray",
+            "usualPlayingPositionId": 2,
+            "shirtNumber": "8",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 382452,
+            "firstName": "Alexandre",
+            "lastName": "Lauray",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 1791882,
+            "age": 26,
+            "optaId": "701214",
+            "name": "William Harhouz",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "20",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 489131,
+            "firstName": "William",
+            "lastName": "Harhouz",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 2445582,
+            "age": 20,
+            "optaId": "695899",
+            "name": "Adnane Kharroubi",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "37",
+            "countryName": "Morocco",
+            "countryCode": "MAR",
+            "firstName": "Adnane",
+            "lastName": "Kharroubi",
+            "nationalTeamId": 6262,
+            "rankings": null
+          },
+          {
+            "id": 1438609,
+            "age": 29,
+            "optaId": "563115",
+            "name": "Erwan Colas",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "28",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 619779,
+            "firstName": "Erwan",
+            "lastName": "Colas",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 717270,
+            "age": 31,
+            "optaId": "221456",
+            "name": "Antoine Rabillard",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "9",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 383723,
+            "firstName": "Antoine",
+            "lastName": "Rabillard",
+            "nationalTeamId": 6723,
+            "rankings": null
+          }
+        ],
         "unavailable": [
+          {
+            "id": 242156,
+            "age": 34,
+            "name": "Djibril Sidibé",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 1050076,
+            "unavailability": {
+              "injuryId": 21,
+              "type": "injury",
+              "expectedReturn": "Late January 2027"
+            },
+            "firstName": "Djibril",
+            "lastName": "Sidibé",
+            "nationalTeamId": 6723
+          },
           {
             "id": 1420942,
             "age": 24,
@@ -1014,7 +1186,6 @@
             "id": 1900516,
             "age": 21,
             "name": "Adil Bourabaa",
-            "positionId": 1000,
             "countryName": "Algeria",
             "countryCode": "ALG",
             "unavailability": {
@@ -1027,27 +1198,9 @@
             "nationalTeamId": 6317
           },
           {
-            "id": 242156,
-            "age": 34,
-            "name": "Djibril Sidibé",
-            "positionId": 1000,
-            "countryName": "France",
-            "countryCode": "FRA",
-            "marketValue": 1050076,
-            "unavailability": {
-              "injuryId": 21,
-              "type": "injury",
-              "expectedReturn": "Late January 2027"
-            },
-            "firstName": "Djibril",
-            "lastName": "Sidibé",
-            "nationalTeamId": 6723
-          },
-          {
             "id": 1367269,
             "age": 23,
             "name": "Martin Rossignol",
-            "positionId": 1000,
             "countryName": "France",
             "countryCode": "FRA",
             "marketValue": 623282,
@@ -1061,8 +1214,8 @@
             "nationalTeamId": 6723
           }
         ],
-        "averageStarterAge": 28.7,
-        "totalStarterMarketValue": 10632355
+        "averageStarterAge": 27.7,
+        "totalStarterMarketValue": 10936399
       },
       "awayTeam": {
         "id": 8639,
@@ -1072,11 +1225,12 @@
           {
             "id": 815912,
             "age": 26,
+            "optaId": "424992",
             "name": "Berke Özer",
             "positionId": 11,
             "usualPlayingPositionId": 0,
             "shirtNumber": "1",
-            "countryName": "Turkiye",
+            "countryName": "Türkiye",
             "countryCode": "TUR",
             "horizontalLayout": {
               "x": 0.1,
@@ -1099,6 +1253,7 @@
           {
             "id": 1793784,
             "age": 18,
+            "optaId": "669414",
             "name": "Maxima Goffi",
             "positionId": 32,
             "usualPlayingPositionId": 1,
@@ -1126,6 +1281,7 @@
           {
             "id": 1252070,
             "age": 23,
+            "optaId": "538078",
             "name": "Nathan Ngoy",
             "positionId": 34,
             "usualPlayingPositionId": 1,
@@ -1151,14 +1307,15 @@
             "rankings": null
           },
           {
-            "id": 1186553,
-            "age": 27,
-            "name": "Alexsandro Ribeiro",
+            "id": 1680590,
+            "age": 19,
+            "optaId": "669390",
+            "name": "Isaac Cossier",
             "positionId": 36,
             "usualPlayingPositionId": 1,
-            "shirtNumber": "4",
-            "countryName": "Brazil",
-            "countryCode": "BRA",
+            "shirtNumber": "26",
+            "countryName": "France",
+            "countryCode": "FRA",
             "horizontalLayout": {
               "x": 0.357,
               "y": 0.375,
@@ -1171,15 +1328,16 @@
               "height": 0.2,
               "width": 0.25
             },
-            "marketValue": 13656040,
-            "firstName": "Alexsandro",
-            "lastName": "Ribeiro",
-            "nationalTeamId": 8256,
+            "marketValue": 4528717,
+            "firstName": "Isaac",
+            "lastName": "Cossier",
+            "nationalTeamId": 6723,
             "rankings": null
           },
           {
             "id": 815465,
             "age": 29,
+            "optaId": "244560",
             "name": "Romain Perraud",
             "positionId": 38,
             "usualPlayingPositionId": 1,
@@ -1205,14 +1363,15 @@
             "rankings": null
           },
           {
-            "id": 1428153,
-            "age": 22,
-            "name": "Ngal Ayel Mukau",
+            "id": 1044470,
+            "age": 23,
+            "optaId": "484842",
+            "name": "Hákon Arnar Haraldsson",
             "positionId": 73,
             "usualPlayingPositionId": 2,
-            "shirtNumber": "17",
-            "countryName": "DR Congo",
-            "countryCode": "COD",
+            "shirtNumber": "10",
+            "countryName": "Iceland",
+            "countryCode": "ISL",
             "horizontalLayout": {
               "x": 0.613,
               "y": 0.79,
@@ -1225,15 +1384,16 @@
               "height": 0.2,
               "width": 0.29
             },
-            "marketValue": 16841351,
-            "firstName": "Ngal Ayel",
-            "lastName": "Mukau",
-            "nationalTeamId": 6321,
+            "marketValue": 33766656,
+            "firstName": "Hákon Arnar",
+            "lastName": "Haraldsson",
+            "nationalTeamId": 8536,
             "rankings": null
           },
           {
             "id": 500520,
             "age": 32,
+            "optaId": "126407",
             "name": "Nabil Bentaleb",
             "positionId": 75,
             "usualPlayingPositionId": 2,
@@ -1261,6 +1421,7 @@
           {
             "id": 148830,
             "age": 36,
+            "optaId": "55948",
             "name": "Benjamin André",
             "positionId": 77,
             "usualPlayingPositionId": 2,
@@ -1288,6 +1449,7 @@
           {
             "id": 1426809,
             "age": 19,
+            "optaId": "499450",
             "name": "Ethan Mbappé",
             "positionId": 103,
             "usualPlayingPositionId": 3,
@@ -1315,6 +1477,7 @@
           {
             "id": 942393,
             "age": 28,
+            "optaId": "451341",
             "name": "Ayase Ueda",
             "positionId": 105,
             "usualPlayingPositionId": 3,
@@ -1342,12 +1505,13 @@
           {
             "id": 1684579,
             "age": 19,
+            "optaId": "669409",
             "name": "Soriba Diaoune",
             "positionId": 107,
             "usualPlayingPositionId": 3,
             "shirtNumber": "35",
-            "countryName": "Guinea",
-            "countryCode": "GUI",
+            "countryName": "France",
+            "countryCode": "FRA",
             "horizontalLayout": {
               "x": 0.87,
               "y": 0.21,
@@ -1363,13 +1527,14 @@
             "marketValue": 6501887,
             "firstName": "Soriba",
             "lastName": "Diaoune",
-            "nationalTeamId": 6289,
+            "nationalTeamId": 6723,
             "rankings": null
           }
         ],
         "coach": {
           "id": 1108529,
           "age": 37,
+          "optaId": "34",
           "name": "Davide Ancelotti",
           "countryName": "Italy",
           "countryCode": "ITA",
@@ -1381,12 +1546,148 @@
           "usualPlayingPositionId": null,
           "isCoach": true
         },
+        "subs": [
+          {
+            "id": 1683391,
+            "age": 26,
+            "optaId": "473197",
+            "name": "Orlando Gill",
+            "usualPlayingPositionId": 0,
+            "shirtNumber": "12",
+            "countryName": "Paraguay",
+            "countryCode": "PAR",
+            "marketValue": 8652866,
+            "firstName": "Orlando",
+            "lastName": "Gill",
+            "nationalTeamId": 6724,
+            "rankings": null
+          },
+          {
+            "id": 622137,
+            "age": 29,
+            "optaId": "180182",
+            "name": "Calvin Verdonk",
+            "usualPlayingPositionId": 1,
+            "shirtNumber": "24",
+            "countryName": "Indonesia",
+            "countryCode": "IDN",
+            "marketValue": 1682570,
+            "firstName": "Calvin",
+            "lastName": "Verdonk",
+            "nationalTeamId": 6324,
+            "rankings": null
+          },
+          {
+            "id": 1186553,
+            "age": 27,
+            "optaId": "512253",
+            "name": "Alexsandro",
+            "usualPlayingPositionId": 1,
+            "shirtNumber": "4",
+            "countryName": "Brazil",
+            "countryCode": "BRA",
+            "marketValue": 13656040,
+            "firstName": "",
+            "lastName": "Alexsandro",
+            "nationalTeamId": 8256,
+            "rankings": null
+          },
+          {
+            "id": 1070404,
+            "age": 23,
+            "optaId": "481503",
+            "name": "Maurits Kjærgaard",
+            "usualPlayingPositionId": 2,
+            "shirtNumber": "14",
+            "countryName": "Denmark",
+            "countryCode": "DEN",
+            "marketValue": 9955598,
+            "firstName": "Maurits",
+            "lastName": "Kjærgaard",
+            "nationalTeamId": 8238,
+            "rankings": null
+          },
+          {
+            "id": 1428153,
+            "age": 22,
+            "optaId": "586855",
+            "name": "Ngal Ayel Mukau",
+            "usualPlayingPositionId": 2,
+            "shirtNumber": "17",
+            "countryName": "Congo DR",
+            "countryCode": "COD",
+            "marketValue": 16841351,
+            "firstName": "Ngal Ayel",
+            "lastName": "Mukau",
+            "nationalTeamId": 6321,
+            "rankings": null
+          },
+          {
+            "id": 46469,
+            "age": 40,
+            "optaId": "44346",
+            "name": "Olivier Giroud",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "9",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 727271,
+            "firstName": "Olivier",
+            "lastName": "Giroud",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 708435,
+            "age": 30,
+            "optaId": "220560",
+            "name": "Gaëtan Perrin",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "28",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 3546240,
+            "firstName": "Gaëtan",
+            "lastName": "Perrin",
+            "nationalTeamId": 6723,
+            "rankings": null
+          },
+          {
+            "id": 1347229,
+            "age": 22,
+            "optaId": "574035",
+            "name": "Başar Önal",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "19",
+            "countryName": "Türkiye",
+            "countryCode": "TUR",
+            "marketValue": 12958746,
+            "firstName": "Başar",
+            "lastName": "Önal",
+            "nationalTeamId": 6595,
+            "rankings": null
+          },
+          {
+            "id": 1079539,
+            "age": 24,
+            "optaId": "476887",
+            "name": "Dilane Bakwa",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "7",
+            "countryName": "France",
+            "countryCode": "FRA",
+            "marketValue": 32655776,
+            "firstName": "Dilane",
+            "lastName": "Bakwa",
+            "nationalTeamId": 6723,
+            "rankings": null
+          }
+        ],
         "unavailable": [
           {
             "id": 1070617,
             "age": 24,
             "name": "Tanguy Nianzou",
-            "positionId": 1000,
             "countryName": "France",
             "countryCode": "FRA",
             "marketValue": 1342770,
@@ -1403,7 +1704,6 @@
             "id": 1397857,
             "age": 24,
             "name": "Tiago Santos",
-            "positionId": 1000,
             "countryName": "Portugal",
             "countryCode": "POR",
             "marketValue": 12544665,
@@ -1420,7 +1720,6 @@
             "id": 1421275,
             "age": 24,
             "name": "Hamza Igamane",
-            "positionId": 1000,
             "countryName": "Morocco",
             "countryCode": "MAR",
             "marketValue": 20932860,
@@ -1434,8 +1733,8 @@
             "nationalTeamId": 6262
           }
         ],
-        "averageStarterAge": 25.7,
-        "totalStarterMarketValue": 123383715
+        "averageStarterAge": 25.2,
+        "totalStarterMarketValue": 131181697
       }
     },
     "hasPlayoff": false,
@@ -1520,6 +1819,32 @@
       ]
     },
     "momentum": false,
+    "attackingZones": {
+      "home": {
+        "total": {
+          "left": 0,
+          "center": 0,
+          "right": 0
+        },
+        "firstHalf": {
+          "left": 0,
+          "center": 0,
+          "right": 0
+        }
+      },
+      "away": {
+        "total": {
+          "left": 0,
+          "center": 0,
+          "right": 0
+        },
+        "firstHalf": {
+          "left": 0,
+          "center": 0,
+          "right": 0
+        }
+      }
+    },
     "hasPassNetwork": false
   },
   "seo": {

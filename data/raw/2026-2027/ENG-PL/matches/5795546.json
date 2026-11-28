@@ -123,36 +123,6 @@
       "teamForm": [
         [
           {
-            "result": 0,
-            "resultString": "D",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9879.png",
-            "linkToMatch": "/matches/fulham-vs-aston-villa/3cnglp#5795496",
-            "date": {
-              "utcTime": "2026-10-31T20:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/9879/overview/fulham",
-            "tooltipText": {
-              "utcTime": "2026-10-31T20:00:00.000Z",
-              "homeTeam": "Aston Villa",
-              "homeTeamId": 10252,
-              "homeScore": "1",
-              "awayTeam": "Fulham",
-              "awayTeamId": 9879,
-              "awayScore": "1"
-            },
-            "score": "1 - 1",
-            "home": {
-              "id": "10252",
-              "name": "Aston Villa",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "9879",
-              "name": "Fulham",
-              "isOurTeam": false
-            }
-          },
-          {
             "result": -1,
             "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png",
@@ -264,6 +234,36 @@
             "home": {
               "id": "8637",
               "name": "Galatasaray",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "10252",
+              "name": "Aston Villa",
+              "isOurTeam": true
+            }
+          },
+          {
+            "result": 0,
+            "resultString": "D",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9902.png",
+            "linkToMatch": "/matches/ipswich-town-vs-aston-villa/3cxe3h#5795530",
+            "date": {
+              "utcTime": "2026-11-28T17:30:00.000Z"
+            },
+            "teamPageUrl": "/teams/9902/overview/ipswich-town",
+            "tooltipText": {
+              "utcTime": "2026-11-28T17:30:00.000Z",
+              "homeTeam": "Ipswich Town",
+              "homeTeamId": 9902,
+              "homeScore": "2",
+              "awayTeam": "Aston Villa",
+              "awayTeamId": 10252,
+              "awayScore": "2"
+            },
+            "score": "2 - 2",
+            "home": {
+              "id": "9902",
+              "name": "Ipswich Town",
               "isOurTeam": false
             },
             "away": {
@@ -465,14 +465,13 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "4",
-                "5"
+                "0.67",
+                "1.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -483,20 +482,19 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Aston Villa have scored 4 goals in their last 3 matches, while Crystal Palace have scored 5."
+              "defaultText": "Aston Villa have an average of 0.67 goals in their last three matches and Crystal Palace have an average of 1.67."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "4",
-                "5"
+                "0.67",
+                "1.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -507,7 +505,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Aston Villa have scored 4 goals in their last 3 matches, while Crystal Palace have scored 5."
+              "defaultText": "Aston Villa have an average of 0.67 goals in their last three matches and Crystal Palace have an average of 1.67."
             },
             {
               "OddsType": "dc",
@@ -517,7 +515,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "6"
+                "7"
               ],
               "DefaultLabels": [
                 "1x",
@@ -530,7 +528,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Aston Villa haven't won a match in 6 attempts."
+              "defaultText": "Aston Villa haven't won a match in 7 attempts."
             }
           ]
         },
@@ -550,7 +548,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 5,
+              "value": 6,
               "name": null,
               "type": "integer"
             },
@@ -560,24 +558,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 5 goals in their last 5 matches",
-          "color": "#7D1142"
-        },
-        {
-          "type": "team",
-          "playerId": null,
-          "teamId": 10252,
-          "priority": 9,
-          "defaultText": "Haven't scored in their last {0} matches",
-          "localizedTextId": "insights_goalless_team",
-          "statValues": [
-            {
-              "value": 2,
-              "name": null,
-              "type": "integer"
-            }
-          ],
-          "text": "Haven't scored in their last 2 matches",
+          "text": "Have scored 6 goals in their last 5 matches",
           "color": "#7D1142"
         },
         {
@@ -589,12 +570,39 @@
           "localizedTextId": "insights_not_won_team",
           "statValues": [
             {
-              "value": 6,
+              "value": 7,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't won a match in 6 attempts",
+          "text": "Haven't won a match in 7 attempts",
+          "color": "#7D1142"
+        },
+        {
+          "type": "player",
+          "playerId": 1593857,
+          "teamId": 10252,
+          "priority": 1,
+          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
+          "localizedTextId": "insights_player_most_shots_on_target_for_team",
+          "statValues": [
+            {
+              "value": 1593857,
+              "name": "Ibrahim Mbaye",
+              "type": "player"
+            },
+            {
+              "value": 10252,
+              "name": "Aston Villa",
+              "type": "team"
+            },
+            {
+              "value": 1.6,
+              "name": null,
+              "type": "double"
+            }
+          ],
+          "text": "Ibrahim Mbaye has the most shots on target per match for Aston Villa (1.6)",
           "color": "#7D1142"
         },
         {
@@ -692,108 +700,135 @@
       }
     },
     "weather": {
-      "temperature": 6,
+      "temperature": 4,
       "windSpeed": 2,
-      "windDirectionCardinal": "SSW",
-      "iconCode": 28,
-      "relativeHumidity": 84,
-      "precipChance": 24,
+      "windDirectionCardinal": "S",
+      "iconCode": 26,
+      "relativeHumidity": 87,
+      "precipChance": 7,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 77,
-      "description": "Mostly Cloudy",
+      "cloudCover": 83,
+      "description": "Cloudy",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T04:00:02Z",
+      "lastUpdated": "2026-11-28T16:00:05Z",
       "localizedKey": "weather_condition_cloudy",
       "defaultTitle": "Cloudy"
     },
     "lineup": {
       "matchId": 5795546,
-      "lineupType": "standard",
-      "availableFilters": [
-        "match"
-      ],
+      "lineupType": "unavailable",
+      "source": "enetpulse",
+      "availableFilters": [],
       "homeTeam": {
         "id": 10252,
         "name": "Aston Villa",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 729731,
+            "age": 29,
             "name": "Matty Cash",
+            "countryName": "Poland",
+            "countryCode": "POL",
+            "marketValue": 23668560,
             "unavailability": {
               "injuryId": 9,
-              "lastUpdated": "2026-11-27T23:13:21Z",
               "type": "injury",
               "expectedReturn": "Doubtful"
             },
             "firstName": "Matty",
-            "lastName": "Cash"
+            "lastName": "Cash",
+            "nationalTeamId": 8568
           },
           {
             "id": 1051097,
+            "age": 24,
             "name": "Matteo Ruggeri",
+            "countryName": "Italy",
+            "countryCode": "ITA",
+            "marketValue": 36811941,
             "unavailability": {
               "injuryId": 42,
-              "lastUpdated": "2026-10-23T21:56:33Z",
               "type": "injury",
               "expectedReturn": "Mid December 2026"
             },
             "firstName": "Matteo",
-            "lastName": "Ruggeri"
+            "lastName": "Ruggeri",
+            "nationalTeamId": 8204
           },
           {
             "id": 1185748,
+            "age": 25,
             "name": "Amadou Onana",
+            "countryName": "Belgium",
+            "countryCode": "BEL",
+            "marketValue": 49035438,
             "unavailability": {
               "injuryId": 76,
-              "lastUpdated": "2026-08-28T17:55:19Z",
               "type": "injury",
               "expectedReturn": "Mid April 2027"
             },
             "firstName": "Amadou",
-            "lastName": "Onana"
+            "lastName": "Onana",
+            "nationalTeamId": 8263
           }
         ]
       },
       "awayTeam": {
         "id": 9826,
         "name": "Crystal Palace",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 771294,
+            "age": 28,
             "name": "Ismaïla Sarr",
+            "countryName": "Senegal",
+            "countryCode": "SEN",
+            "marketValue": 48798216,
             "unavailability": {
               "injuryId": 47,
-              "lastUpdated": "2026-11-19T22:34:54Z",
               "type": "injury",
               "expectedReturn": "Late November 2026"
             },
             "firstName": "Ismaïla",
-            "lastName": "Sarr"
+            "lastName": "Sarr",
+            "nationalTeamId": 6395
           },
           {
             "id": 664444,
+            "age": 28,
             "name": "Takehiro Tomiyasu",
+            "countryName": "Japan",
+            "countryCode": "JPN",
+            "marketValue": 2534929,
             "unavailability": {
               "injuryId": 101,
-              "lastUpdated": "2026-11-19T22:35:05Z",
               "type": "injury",
               "expectedReturn": "Late November 2026"
             },
             "firstName": "Takehiro",
-            "lastName": "Tomiyasu"
+            "lastName": "Tomiyasu",
+            "nationalTeamId": 6715
           },
           {
             "id": 1187506,
+            "age": 23,
             "name": "Chadi Riad",
+            "countryName": "Morocco",
+            "countryCode": "MAR",
+            "marketValue": 19730719,
             "unavailability": {
               "injuryId": 14,
-              "lastUpdated": "2026-08-28T16:50:12Z",
               "type": "injury",
               "expectedReturn": "Late June 2027"
             },
             "firstName": "Chadi",
-            "lastName": "Riad"
+            "lastName": "Riad",
+            "nationalTeamId": 6262
           }
         ]
       }

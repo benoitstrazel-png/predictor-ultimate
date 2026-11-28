@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": 0,
-            "resultString": "D",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9866.png",
-            "linkToMatch": "/matches/malaga-vs-deportivo-alaves/37w5o5#5868101",
-            "date": {
-              "utcTime": "2026-10-23T19:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/9866/overview/deportivo-alaves",
-            "tooltipText": {
-              "utcTime": "2026-10-23T19:00:00.000Z",
-              "homeTeam": "Deportivo Alavés",
-              "homeTeamId": 9866,
-              "homeScore": "1",
-              "awayTeam": "Málaga",
-              "awayTeamId": 9864,
-              "awayScore": "1"
-            },
-            "score": "1 - 1",
-            "home": {
-              "id": "9866",
-              "name": "Deportivo Alavés",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "9864",
-              "name": "Málaga",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/190128.png",
@@ -423,6 +393,36 @@
               "name": "Málaga",
               "isOurTeam": true
             }
+          },
+          {
+            "result": -1,
+            "resultString": "L",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8315.png",
+            "linkToMatch": "/matches/athletic-club-vs-malaga/2qe13i#5868147",
+            "date": {
+              "utcTime": "2026-11-28T15:15:00.000Z"
+            },
+            "teamPageUrl": "/teams/8315/overview/athletic-club",
+            "tooltipText": {
+              "utcTime": "2026-11-28T15:15:00.000Z",
+              "homeTeam": "Málaga",
+              "homeTeamId": 9864,
+              "homeScore": "3",
+              "awayTeam": "Athletic Club",
+              "awayTeamId": 8315,
+              "awayScore": "4"
+            },
+            "score": "3 - 4",
+            "home": {
+              "id": "9864",
+              "name": "Málaga",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "8315",
+              "name": "Athletic Club",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -439,17 +439,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
-              "TextTemplateId": "team_form_both",
+              "DefaultTemplate": "{0} have lost their last {1} matches.",
+              "TextTemplateId": "bad_form_team",
               "StatValues": [
-                "home_team",
-                "2",
-                "2",
-                "1",
                 "away_team",
-                "1",
-                "1",
-                "3"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -461,8 +455,8 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Sevilla have 2W, 2D, 1L in five matches while Málaga have 1W, 1D, 3L."
+              "Icon": "poll_stat_down",
+              "defaultText": "Málaga have lost their last 4 matches."
             },
             {
               "OddsType": "bts",
@@ -474,7 +468,7 @@
                 "home_team",
                 "away_team",
                 "0.67",
-                "0.67"
+                "1.33"
               ],
               "DefaultLabels": [
                 "yes",
@@ -485,7 +479,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Sevilla have an average of 0.67 goals in their last three matches and Málaga have an average of 0.67."
+              "defaultText": "Sevilla have an average of 0.67 goals in their last three matches and Málaga have an average of 1.33."
             },
             {
               "OddsType": "ou",
@@ -497,7 +491,7 @@
                 "home_team",
                 "away_team",
                 "0.67",
-                "0.67"
+                "1.33"
               ],
               "DefaultLabels": [
                 "yes",
@@ -508,14 +502,14 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Sevilla have an average of 0.67 goals in their last three matches and Málaga have an average of 0.67."
+              "defaultText": "Sevilla have an average of 0.67 goals in their last three matches and Málaga have an average of 1.33."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
+              "TextTemplateId": "not_won_team",
               "StatValues": [
                 "away_team",
                 "4"
@@ -530,8 +524,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Málaga haven't drawn in their last 4 matches."
+              "Icon": "poll_stat_down",
+              "defaultText": "Málaga haven't won a match in 4 attempts."
             }
           ]
         },
@@ -627,7 +621,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 6,
+              "value": 8,
               "name": null,
               "type": "integer"
             },
@@ -637,7 +631,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 6 goals in their last 5 matches",
+          "text": "Have scored 8 goals in their last 5 matches",
           "color": "#518EC7"
         },
         {
@@ -649,39 +643,39 @@
           "localizedTextId": "insights_bad_form_team",
           "statValues": [
             {
-              "value": 3,
+              "value": 4,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Have lost their last 3 matches",
+          "text": "Have lost their last 4 matches",
           "color": "#518EC7"
         },
         {
           "type": "player",
-          "playerId": 1187478,
+          "playerId": 616538,
           "teamId": 9864,
-          "priority": 1,
-          "defaultText": "{0} has created the most big chances for {1} ({2})",
-          "localizedTextId": "insights_player_most_chances_for_team",
+          "priority": 4,
+          "defaultText": "{0} is ranked {1} in saves per match in the competition ({2})",
+          "localizedTextId": "insights_player_saves_per_match_rank_in_competition",
           "statValues": [
             {
-              "value": 1187478,
-              "name": "José Salinas",
+              "value": 616538,
+              "name": "Alfonso Herrero",
               "type": "player"
-            },
-            {
-              "value": 9864,
-              "name": "Málaga",
-              "type": "team"
             },
             {
               "value": 3,
               "name": null,
-              "type": "integer"
+              "type": "ordinal"
+            },
+            {
+              "value": 3.8,
+              "name": null,
+              "type": "double"
             }
           ],
-          "text": "José Salinas has created the most big chances for Málaga (3)",
+          "text": "Alfonso Herrero is ranked 3 in saves per match in the competition (3.8)",
           "color": "#518EC7"
         }
       ],
@@ -782,6 +776,18 @@
         "id": 9864,
         "name": "Málaga",
         "unavailable": [
+          {
+            "id": 951739,
+            "name": "Joaquín Muñoz",
+            "unavailability": {
+              "injuryId": 87,
+              "lastUpdated": "2026-11-28T19:14:15Z",
+              "type": "injury",
+              "expectedReturn": "Doubtful"
+            },
+            "firstName": "Joaquín",
+            "lastName": "Muñoz"
+          },
           {
             "id": 1717331,
             "name": "Rafita",

@@ -125,36 +125,6 @@
           {
             "result": 1,
             "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8370.png",
-            "linkToMatch": "/matches/rayo-vallecano-vs-elche/2vf3sr#5868107",
-            "date": {
-              "utcTime": "2026-10-24T12:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/8370/overview/rayo-vallecano",
-            "tooltipText": {
-              "utcTime": "2026-10-24T12:00:00.000Z",
-              "homeTeam": "Rayo Vallecano",
-              "homeTeamId": 8370,
-              "homeScore": "0",
-              "awayTeam": "Elche",
-              "awayTeamId": 10268,
-              "awayScore": "3"
-            },
-            "score": "0 - 3",
-            "home": {
-              "id": "8370",
-              "name": "Rayo Vallecano",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "10268",
-              "name": "Elche",
-              "isOurTeam": true
-            }
-          },
-          {
-            "result": 1,
-            "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/2341166.png",
             "linkToMatch": "/matches/elche-vs-ud-pinatar/za1u0i9x#6386071",
             "date": {
@@ -270,6 +240,36 @@
               "id": "10268",
               "name": "Elche",
               "isOurTeam": true
+            }
+          },
+          {
+            "result": -1,
+            "resultString": "L",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9906.png",
+            "linkToMatch": "/matches/atletico-madrid-vs-elche/3d61a3#5868144",
+            "date": {
+              "utcTime": "2026-11-28T17:30:00.000Z"
+            },
+            "teamPageUrl": "/teams/9906/overview/atletico-madrid",
+            "tooltipText": {
+              "utcTime": "2026-11-28T17:30:00.000Z",
+              "homeTeam": "Elche",
+              "homeTeamId": 10268,
+              "homeScore": "2",
+              "awayTeam": "Atlético Madrid",
+              "awayTeamId": 9906,
+              "awayScore": "3"
+            },
+            "score": "2 - 3",
+            "home": {
+              "id": "10268",
+              "name": "Elche",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "9906",
+              "name": "Atlético Madrid",
+              "isOurTeam": false
             }
           }
         ],
@@ -484,11 +484,13 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} haven't scored at home for {1} matches.",
-              "TextTemplateId": "goalless_home",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
-                "3"
+                "away_team",
+                "1",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -498,21 +500,18 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Elche haven't scored at home for 3 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Elche have an average of 1 goals in their last three matches and Sevilla have an average of 0.67."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
-              "TextTemplateId": "h2h_undefeated",
+              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
+              "TextTemplateId": "not_won_team",
               "StatValues": [
-                "away_team",
                 "home_team",
-                "4",
-                "1",
-                "3"
+                "4"
               ],
               "DefaultLabels": [
                 "1x",
@@ -524,8 +523,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Sevilla haven't lost to Elche in their last 4 meetings (1W, 3D)."
+              "Icon": "poll_stat_down",
+              "defaultText": "Elche haven't won a match in 4 attempts."
             }
           ]
         },
@@ -545,7 +544,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 7,
+              "value": 6,
               "name": null,
               "type": "integer"
             },
@@ -555,34 +554,24 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 7 goals in their last 5 matches",
+          "text": "Have scored 6 goals in their last 5 matches",
           "color": "#00662D"
         },
         {
-          "type": "player",
-          "playerId": 801213,
+          "type": "team",
+          "playerId": null,
           "teamId": 10268,
-          "priority": 1,
-          "defaultText": "{0} has created the most big chances for {1} ({2})",
-          "localizedTextId": "insights_player_most_chances_for_team",
+          "priority": 8,
+          "defaultText": "Haven't kept a clean sheet in {0} matches",
+          "localizedTextId": "insights_not_clean_sheet",
           "statValues": [
             {
-              "value": 801213,
-              "name": "Tete Morente",
-              "type": "player"
-            },
-            {
-              "value": 10268,
-              "name": "Elche",
-              "type": "team"
-            },
-            {
-              "value": 2,
+              "value": 5,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Tete Morente has created the most big chances for Elche (2)",
+          "text": "Haven't kept a clean sheet in 5 matches",
           "color": "#00662D"
         },
         {
@@ -604,12 +593,12 @@
               "type": "team"
             },
             {
-              "value": 1.3,
+              "value": 1.5,
               "name": null,
               "type": "double"
             }
           ],
-          "text": "Lucas Cepeda has the most shots on target per match for Elche (1.3)",
+          "text": "Lucas Cepeda has the most shots on target per match for Elche (1.5)",
           "color": "#00662D"
         },
         {

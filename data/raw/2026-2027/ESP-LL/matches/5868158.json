@@ -86,7 +86,8 @@
         "ongoing": true,
         "events": [],
         "eventTypes": [
-          "Injuries"
+          "Injuries",
+          "InternationalDuty"
         ],
         "penaltyShootoutEvents": null
       },
@@ -122,36 +123,6 @@
       },
       "teamForm": [
         [
-          {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10268.png",
-            "linkToMatch": "/matches/rayo-vallecano-vs-elche/2vf3sr#5868107",
-            "date": {
-              "utcTime": "2026-10-24T12:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/10268/overview/elche",
-            "tooltipText": {
-              "utcTime": "2026-10-24T12:00:00.000Z",
-              "homeTeam": "Rayo Vallecano",
-              "homeTeamId": 8370,
-              "homeScore": "0",
-              "awayTeam": "Elche",
-              "awayTeamId": 10268,
-              "awayScore": "3"
-            },
-            "score": "0 - 3",
-            "home": {
-              "id": "8370",
-              "name": "Rayo Vallecano",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "10268",
-              "name": "Elche",
-              "isOurTeam": false
-            }
-          },
           {
             "result": 1,
             "resultString": "W",
@@ -270,6 +241,36 @@
               "id": "10267",
               "name": "Valencia",
               "isOurTeam": false
+            }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8603.png",
+            "linkToMatch": "/matches/rayo-vallecano-vs-real-betis/2dro7q#5868141",
+            "date": {
+              "utcTime": "2026-11-28T13:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/8603/overview/real-betis",
+            "tooltipText": {
+              "utcTime": "2026-11-28T13:00:00.000Z",
+              "homeTeam": "Real Betis",
+              "homeTeamId": 8603,
+              "homeScore": "0",
+              "awayTeam": "Rayo Vallecano",
+              "awayTeamId": 8370,
+              "awayScore": "1"
+            },
+            "score": "0 - 1",
+            "home": {
+              "id": "8603",
+              "name": "Real Betis",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "8370",
+              "name": "Rayo Vallecano",
+              "isOurTeam": true
             }
           }
         ],
@@ -443,9 +444,9 @@
               "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
-                "2",
-                "0",
                 "3",
+                "0",
+                "2",
                 "away_team",
                 "1",
                 "2",
@@ -462,7 +463,7 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Rayo Vallecano have 2W, 0D, 3L in five matches while Levante have 1W, 2D, 2L."
+              "defaultText": "Rayo Vallecano have 3W, 0D, 2L in five matches while Levante have 1W, 2D, 2L."
             },
             {
               "OddsType": "bts",
@@ -473,7 +474,7 @@
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
+                "0.33",
                 "1.33"
               ],
               "DefaultLabels": [
@@ -485,7 +486,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Rayo Vallecano have an average of 1 goals in their last three matches and Levante have an average of 1.33."
+              "defaultText": "Rayo Vallecano have an average of 0.33 goals in their last three matches and Levante have an average of 1.33."
             },
             {
               "OddsType": "ou",
@@ -496,7 +497,7 @@
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
+                "0.33",
                 "1.33"
               ],
               "DefaultLabels": [
@@ -508,7 +509,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Rayo Vallecano have an average of 1 goals in their last three matches and Levante have an average of 1.33."
+              "defaultText": "Rayo Vallecano have an average of 0.33 goals in their last three matches and Levante have an average of 1.33."
             },
             {
               "OddsType": "dc",
@@ -518,7 +519,7 @@
               "TextTemplateId": "draw_streak_team",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "1x",
@@ -531,7 +532,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Rayo Vallecano haven't drawn in their last 5 matches."
+              "defaultText": "Rayo Vallecano haven't drawn in their last 6 matches."
             }
           ]
         },
@@ -551,7 +552,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 6,
+              "value": 7,
               "name": null,
               "type": "integer"
             },
@@ -561,24 +562,34 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 6 goals in their last 5 matches",
+          "text": "Have scored 7 goals in their last 5 matches",
           "color": "#EB3A32"
         },
         {
-          "type": "team",
-          "playerId": null,
+          "type": "player",
+          "playerId": 571615,
           "teamId": 8370,
-          "priority": 9,
-          "defaultText": "Haven't scored in their last {0} matches",
-          "localizedTextId": "insights_goalless_team",
+          "priority": 1,
+          "defaultText": "{0} has created the most big chances for {1} ({2})",
+          "localizedTextId": "insights_player_most_chances_for_team",
           "statValues": [
             {
-              "value": 2,
+              "value": 571615,
+              "name": "Unai López",
+              "type": "player"
+            },
+            {
+              "value": 8370,
+              "name": "Rayo Vallecano",
+              "type": "team"
+            },
+            {
+              "value": 4,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't scored in their last 2 matches",
+          "text": "Unai López has created the most big chances for Rayo Vallecano (4)",
           "color": "#EB3A32"
         },
         {
@@ -705,118 +716,165 @@
     "weather": {
       "temperature": 10,
       "windSpeed": 2,
-      "windDirectionCardinal": "WNW",
-      "iconCode": 32,
+      "windDirectionCardinal": "NW",
+      "iconCode": 30,
       "relativeHumidity": 59,
-      "precipChance": 2,
+      "precipChance": 7,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 9,
-      "description": "Sunny",
+      "cloudCover": 41,
+      "description": "Partly Cloudy",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T04:00:12Z",
-      "localizedKey": "weather_condition_sunny",
-      "defaultTitle": "Sunny"
+      "lastUpdated": "2026-11-28T16:00:18Z",
+      "localizedKey": "weather_condition_partly_cloudy",
+      "defaultTitle": "Partly Cloudy"
     },
     "lineup": {
       "matchId": 5868158,
-      "lineupType": "standard",
-      "availableFilters": [
-        "match"
-      ],
+      "lineupType": "unavailable",
+      "source": "enetpulse",
+      "availableFilters": [],
       "homeTeam": {
         "id": 8370,
         "name": "Rayo Vallecano",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
+            "id": 980422,
+            "age": 25,
+            "name": "Sergio Camello",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 7866346,
+            "unavailability": {
+              "type": "suspension",
+              "expectedReturn": "Early December 2026",
+              "expectedReturnDate": "2026-12-05T16:15:00Z"
+            },
+            "firstName": "Sergio",
+            "lastName": "Camello",
+            "nationalTeamId": 6720
+          },
+          {
             "id": 956622,
+            "age": 32,
             "name": "Óscar Valentín",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 1362301,
             "unavailability": {
               "injuryId": 14,
-              "lastUpdated": "2026-11-28T13:00:53Z",
               "type": "injury",
               "expectedReturn": "Early December 2026"
             },
             "firstName": "Óscar",
-            "lastName": "Valentín"
+            "lastName": "Valentín",
+            "nationalTeamId": 6720
           },
           {
             "id": 672840,
+            "age": 29,
             "name": "Luiz Felipe",
+            "countryName": "Italy",
+            "countryCode": "ITA",
+            "marketValue": 1187737,
             "unavailability": {
               "injuryId": 76,
-              "lastUpdated": "2026-10-17T00:25:10Z",
               "type": "injury",
               "expectedReturn": "Out for season"
             },
             "firstName": "Luiz",
-            "lastName": "Felipe"
+            "lastName": "Felipe",
+            "nationalTeamId": 8204
           },
           {
             "id": 621415,
+            "age": 30,
             "name": "Augusto Batalla",
+            "countryName": "Argentina",
+            "countryCode": "ARG",
+            "marketValue": 4980184,
             "unavailability": {
               "injuryId": 2,
-              "lastUpdated": "2026-10-02T20:28:14Z",
               "type": "injury",
               "expectedReturn": "Early January 2027"
             },
             "firstName": "Augusto",
-            "lastName": "Batalla"
+            "lastName": "Batalla",
+            "nationalTeamId": 6706
           }
         ]
       },
       "awayTeam": {
         "id": 8581,
         "name": "Levante",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 914401,
+            "age": 28,
             "name": "Oriol Rey",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 975940,
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-27T22:15:49Z",
               "type": "injury",
               "expectedReturn": "Doubtful"
             },
             "firstName": "Oriol",
-            "lastName": "Rey"
+            "lastName": "Rey",
+            "nationalTeamId": 6720
           },
           {
             "id": 1302821,
+            "age": 23,
             "name": "Petar Ratkov",
+            "countryName": "Serbia",
+            "countryCode": "SRB",
+            "marketValue": 11370104,
             "unavailability": {
               "injuryId": 121,
-              "lastUpdated": "2026-11-26T13:36:25Z",
               "type": "injury",
               "expectedReturn": "Doubtful"
             },
             "firstName": "Petar",
-            "lastName": "Ratkov"
+            "lastName": "Ratkov",
+            "nationalTeamId": 8205
           },
           {
             "id": 443966,
+            "age": 32,
             "name": "Jeremy Toljan",
+            "countryName": "Germany",
+            "countryCode": "GER",
+            "marketValue": 1339115,
             "unavailability": {
               "injuryId": 42,
-              "lastUpdated": "2026-11-25T21:56:03Z",
               "type": "injury",
               "expectedReturn": "Mid December 2026"
             },
             "firstName": "Jeremy",
-            "lastName": "Toljan"
+            "lastName": "Toljan",
+            "nationalTeamId": 8570
           },
           {
             "id": 1052330,
+            "age": 26,
             "name": "Manuel Sánchez",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 5934655,
             "unavailability": {
               "injuryId": 76,
-              "lastUpdated": "2026-11-24T10:45:49Z",
               "type": "injury",
               "expectedReturn": "Out for season"
             },
             "firstName": "Manuel",
-            "lastName": "Sánchez"
+            "lastName": "Sánchez",
+            "nationalTeamId": 6720
           }
         ]
       }

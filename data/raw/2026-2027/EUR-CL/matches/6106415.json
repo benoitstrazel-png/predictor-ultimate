@@ -124,36 +124,6 @@
           {
             "result": -1,
             "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8639.png",
-            "linkToMatch": "/matches/lens-vs-lille/2gcrq9#5802974",
-            "date": {
-              "utcTime": "2026-10-30T20:05:00.000Z"
-            },
-            "teamPageUrl": "/teams/8639/overview/lille",
-            "tooltipText": {
-              "utcTime": "2026-10-30T20:05:00.000Z",
-              "homeTeam": "Lille",
-              "homeTeamId": 8639,
-              "homeScore": "1",
-              "awayTeam": "Lens",
-              "awayTeamId": 8588,
-              "awayScore": "0"
-            },
-            "score": "1 - 0",
-            "home": {
-              "id": "8639",
-              "name": "Lille",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "8588",
-              "name": "Lens",
-              "isOurTeam": true
-            }
-          },
-          {
-            "result": -1,
-            "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10171.png",
             "linkToMatch": "/matches/lens-vs-como/2wrls8#6106416",
             "date": {
@@ -270,39 +240,39 @@
               "name": "Lens",
               "isOurTeam": true
             }
-          }
-        ],
-        [
+          },
           {
             "result": 1,
             "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8478.png",
-            "linkToMatch": "/matches/bodoglimt-vs-viking/2ctxg6#5105035",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8121.png",
+            "linkToMatch": "/matches/angers-vs-lens/2b4diz#5803000",
             "date": {
-              "utcTime": "2026-10-30T18:00:00.000Z"
+              "utcTime": "2026-11-28T16:15:00.000Z"
             },
-            "teamPageUrl": "/teams/8478/overview/viking",
+            "teamPageUrl": "/teams/8121/overview/angers",
             "tooltipText": {
-              "utcTime": "2026-10-30T18:00:00.000Z",
-              "homeTeam": "Bodø/Glimt",
-              "homeTeamId": 8402,
-              "homeScore": "3",
-              "awayTeam": "Viking",
-              "awayTeamId": 8478,
-              "awayScore": "2"
+              "utcTime": "2026-11-28T16:15:00.000Z",
+              "homeTeam": "Angers",
+              "homeTeamId": 8121,
+              "homeScore": "2",
+              "awayTeam": "Lens",
+              "awayTeamId": 8588,
+              "awayScore": "5"
             },
-            "score": "3 - 2",
+            "score": "2 - 5",
             "home": {
-              "id": "8402",
-              "name": "Bodø/Glimt",
-              "isOurTeam": true
+              "id": "8121",
+              "name": "Angers",
+              "isOurTeam": false
             },
             "away": {
-              "id": "8478",
-              "name": "Viking",
-              "isOurTeam": false
+              "id": "8588",
+              "name": "Lens",
+              "isOurTeam": true
             }
-          },
+          }
+        ],
+        [
           {
             "result": 0,
             "resultString": "D",
@@ -422,6 +392,36 @@
               "name": "LASK",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/2305.png",
+            "linkToMatch": "/matches/kfum-vs-bodoglimt/y4uy8#5105057",
+            "date": {
+              "utcTime": "2026-11-28T15:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/2305/overview/kfum",
+            "tooltipText": {
+              "utcTime": "2026-11-28T15:00:00.000Z",
+              "homeTeam": "Bodø/Glimt",
+              "homeTeamId": 8402,
+              "homeScore": "6",
+              "awayTeam": "KFUM",
+              "awayTeamId": 2305,
+              "awayScore": "0"
+            },
+            "score": "6 - 0",
+            "home": {
+              "id": "8402",
+              "name": "Bodø/Glimt",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "2305",
+              "name": "KFUM",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -438,11 +438,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost in {1} matches.",
-              "TextTemplateId": "undefeated_team",
+              "DefaultTemplate": "{0} have won their last {1} matches.",
+              "TextTemplateId": "good_form_team",
               "StatValues": [
                 "away_team",
-                "5"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -455,16 +455,18 @@
                 "label_2"
               ],
               "Icon": "poll_stat_up",
-              "defaultText": "Bodø/Glimt haven't lost in 5 matches."
+              "defaultText": "Bodø/Glimt have won their last 4 matches."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
+                "4",
+                "away_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -476,20 +478,18 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lens have scored in their last 4 home matches."
+              "defaultText": "Lens have scored in their last 4 matches and Bodø/Glimt have scored in their last 4 matches."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have scored {1} goals in their last {2} matches.",
+              "TextTemplateId": "goals_team",
               "StatValues": [
-                "home_team",
                 "away_team",
-                "3",
-                "3",
-                "7"
+                "11",
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -500,7 +500,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lens have scored 3 goals in their last 3 matches, while Bodø/Glimt have scored 7."
+              "defaultText": "Bodø/Glimt have scored 11 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -560,12 +560,12 @@
           "localizedTextId": "insights_undefeated_team",
           "statValues": [
             {
-              "value": 5,
+              "value": 6,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't lost in 5 matches",
+          "text": "Haven't lost in 6 matches",
           "color": "#e09d00"
         }
       ],

@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": 0,
-            "resultString": "D",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8524.png",
-            "linkToMatch": "/matches/atalanta-vs-frosinone/2syl2j#5749710",
-            "date": {
-              "utcTime": "2026-10-25T14:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/8524/overview/atalanta",
-            "tooltipText": {
-              "utcTime": "2026-10-25T14:00:00.000Z",
-              "homeTeam": "Atalanta",
-              "homeTeamId": 8524,
-              "homeScore": "4",
-              "awayTeam": "Frosinone",
-              "awayTeamId": 9891,
-              "awayScore": "4"
-            },
-            "score": "4 - 4",
-            "home": {
-              "id": "8524",
-              "name": "Atalanta",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "9891",
-              "name": "Frosinone",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9888.png",
@@ -423,6 +393,36 @@
               "name": "Frosinone",
               "isOurTeam": true
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10167.png",
+            "linkToMatch": "/matches/frosinone-vs-parma/3bs0pu#5749763",
+            "date": {
+              "utcTime": "2026-11-28T14:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/10167/overview/parma",
+            "tooltipText": {
+              "utcTime": "2026-11-28T14:00:00.000Z",
+              "homeTeam": "Frosinone",
+              "homeTeamId": 9891,
+              "homeScore": "3",
+              "awayTeam": "Parma",
+              "awayTeamId": 10167,
+              "awayScore": "0"
+            },
+            "score": "3 - 0",
+            "home": {
+              "id": "9891",
+              "name": "Frosinone",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "10167",
+              "name": "Parma",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -462,13 +462,14 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1.33",
-                "1"
+                "3",
+                "4",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -479,19 +480,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Udinese have an average of 1.33 goals in their last three matches and Frosinone have an average of 1."
+              "defaultText": "Udinese have scored 4 goals in their last 3 matches, while Frosinone have scored 4."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1.33",
-                "1"
+                "3",
+                "4",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -502,7 +504,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Udinese have an average of 1.33 goals in their last three matches and Frosinone have an average of 1."
+              "defaultText": "Udinese have scored 4 goals in their last 3 matches, while Frosinone have scored 4."
             },
             {
               "OddsType": "dc",
@@ -621,7 +623,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 12,
+              "value": 11,
               "name": null,
               "type": "integer"
             },
@@ -631,7 +633,34 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 12 goals in their last 5 matches",
+          "text": "Have scored 11 goals in their last 5 matches",
+          "color": "#d5a300"
+        },
+        {
+          "type": "player",
+          "playerId": 746829,
+          "teamId": 9891,
+          "priority": 9,
+          "defaultText": "{0} is ranked {1} in big chances created in the competition ({2})",
+          "localizedTextId": "insights_player_chances_created_rank_in_competition",
+          "statValues": [
+            {
+              "value": 746829,
+              "name": "Giacomo Calò",
+              "type": "player"
+            },
+            {
+              "value": 3,
+              "name": null,
+              "type": "ordinal"
+            },
+            {
+              "value": 8,
+              "name": null,
+              "type": "integer"
+            }
+          ],
+          "text": "Giacomo Calò is ranked 3 in big chances created in the competition (8)",
           "color": "#d5a300"
         },
         {
@@ -653,39 +682,12 @@
               "type": "team"
             },
             {
-              "value": 6,
+              "value": 8,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Giacomo Calò has created the most big chances for Frosinone (6)",
-          "color": "#d5a300"
-        },
-        {
-          "type": "player",
-          "playerId": 1135820,
-          "teamId": 9891,
-          "priority": 1,
-          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
-          "localizedTextId": "insights_player_most_shots_on_target_for_team",
-          "statValues": [
-            {
-              "value": 1135820,
-              "name": "Daniel Bîrligea",
-              "type": "player"
-            },
-            {
-              "value": 9891,
-              "name": "Frosinone",
-              "type": "team"
-            },
-            {
-              "value": 2.7,
-              "name": null,
-              "type": "double"
-            }
-          ],
-          "text": "Daniel Bîrligea has the most shots on target per match for Frosinone (2.7)",
+          "text": "Giacomo Calò has created the most big chances for Frosinone (8)",
           "color": "#d5a300"
         }
       ],
@@ -761,7 +763,7 @@
             "name": "Enzo Ebosse",
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-27T19:58:40Z",
+              "lastUpdated": "2026-11-28T19:16:02Z",
               "type": "injury",
               "expectedReturn": "Doubtful"
             },

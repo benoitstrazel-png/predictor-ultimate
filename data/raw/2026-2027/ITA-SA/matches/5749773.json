@@ -123,36 +123,6 @@
       "teamForm": [
         [
           {
-            "result": 0,
-            "resultString": "D",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8524.png",
-            "linkToMatch": "/matches/atalanta-vs-frosinone/2syl2j#5749710",
-            "date": {
-              "utcTime": "2026-10-25T14:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/8524/overview/atalanta",
-            "tooltipText": {
-              "utcTime": "2026-10-25T14:00:00.000Z",
-              "homeTeam": "Atalanta",
-              "homeTeamId": 8524,
-              "homeScore": "4",
-              "awayTeam": "Frosinone",
-              "awayTeamId": 9891,
-              "awayScore": "4"
-            },
-            "score": "4 - 4",
-            "home": {
-              "id": "8524",
-              "name": "Atalanta",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "9891",
-              "name": "Frosinone",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9888.png",
@@ -270,6 +240,36 @@
               "id": "9891",
               "name": "Frosinone",
               "isOurTeam": true
+            }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10167.png",
+            "linkToMatch": "/matches/frosinone-vs-parma/3bs0pu#5749763",
+            "date": {
+              "utcTime": "2026-11-28T14:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/10167/overview/parma",
+            "tooltipText": {
+              "utcTime": "2026-11-28T14:00:00.000Z",
+              "homeTeam": "Frosinone",
+              "homeTeamId": 9891,
+              "homeScore": "3",
+              "awayTeam": "Parma",
+              "awayTeamId": 10167,
+              "awayScore": "0"
+            },
+            "score": "3 - 0",
+            "home": {
+              "id": "9891",
+              "name": "Frosinone",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "10167",
+              "name": "Parma",
+              "isOurTeam": false
             }
           }
         ],
@@ -466,7 +466,7 @@
               "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -477,7 +477,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Frosinone have scored in their last 5 home matches."
+              "defaultText": "Frosinone have scored in their last 6 home matches."
             },
             {
               "OddsType": "ou",
@@ -509,7 +509,7 @@
               "TextTemplateId": "draw_streak_team",
               "StatValues": [
                 "home_team",
-                "4"
+                "5"
               ],
               "DefaultLabels": [
                 "1x",
@@ -522,7 +522,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Frosinone haven't drawn in their last 4 matches."
+              "defaultText": "Frosinone haven't drawn in their last 5 matches."
             }
           ]
         },
@@ -542,7 +542,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 12,
+              "value": 11,
               "name": null,
               "type": "integer"
             },
@@ -552,16 +552,33 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 12 goals in their last 5 matches",
+          "text": "Have scored 11 goals in their last 5 matches",
+          "color": "#d5a300"
+        },
+        {
+          "type": "team",
+          "playerId": null,
+          "teamId": 9891,
+          "priority": 7,
+          "defaultText": "Ranked {0} at home this season",
+          "localizedTextId": "insights_best_home",
+          "statValues": [
+            {
+              "value": 1,
+              "name": null,
+              "type": "ordinal"
+            }
+          ],
+          "text": "Ranked 1 at home this season",
           "color": "#d5a300"
         },
         {
           "type": "player",
           "playerId": 746829,
           "teamId": 9891,
-          "priority": 1,
-          "defaultText": "{0} has created the most big chances for {1} ({2})",
-          "localizedTextId": "insights_player_most_chances_for_team",
+          "priority": 9,
+          "defaultText": "{0} is ranked {1} in big chances created in the competition ({2})",
+          "localizedTextId": "insights_player_chances_created_rank_in_competition",
           "statValues": [
             {
               "value": 746829,
@@ -569,44 +586,17 @@
               "type": "player"
             },
             {
-              "value": 9891,
-              "name": "Frosinone",
-              "type": "team"
+              "value": 3,
+              "name": null,
+              "type": "ordinal"
             },
             {
-              "value": 6,
+              "value": 8,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Giacomo Calò has created the most big chances for Frosinone (6)",
-          "color": "#d5a300"
-        },
-        {
-          "type": "player",
-          "playerId": 1135820,
-          "teamId": 9891,
-          "priority": 1,
-          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
-          "localizedTextId": "insights_player_most_shots_on_target_for_team",
-          "statValues": [
-            {
-              "value": 1135820,
-              "name": "Daniel Bîrligea",
-              "type": "player"
-            },
-            {
-              "value": 9891,
-              "name": "Frosinone",
-              "type": "team"
-            },
-            {
-              "value": 2.7,
-              "name": null,
-              "type": "double"
-            }
-          ],
-          "text": "Daniel Bîrligea has the most shots on target per match for Frosinone (2.7)",
+          "text": "Giacomo Calò is ranked 3 in big chances created in the competition (8)",
           "color": "#d5a300"
         },
         {
@@ -714,84 +704,103 @@
       }
     },
     "weather": {
-      "temperature": 8,
+      "temperature": 7,
       "windSpeed": 2,
       "windDirectionCardinal": "SSE",
-      "iconCode": 31,
-      "relativeHumidity": 72,
-      "precipChance": 4,
+      "iconCode": 33,
+      "relativeHumidity": 70,
+      "precipChance": 7,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 17,
-      "description": "Clear",
+      "cloudCover": 25,
+      "description": "Mostly Clear",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T05:00:23Z",
+      "lastUpdated": "2026-11-28T17:00:12Z",
       "localizedKey": "weather_condition_clear",
       "defaultTitle": "Clear"
     },
     "lineup": {
       "matchId": 5749773,
-      "lineupType": "standard",
-      "availableFilters": [
-        "match"
-      ],
+      "lineupType": "unavailable",
+      "source": "enetpulse",
+      "availableFilters": [],
       "homeTeam": {
         "id": 9891,
         "name": "Frosinone",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 1135820,
+            "age": 26,
             "name": "Daniel Bîrligea",
+            "countryName": "Romania",
+            "countryCode": "ROU",
+            "marketValue": 4118202,
             "unavailability": {
               "injuryId": 69,
-              "lastUpdated": "2026-11-24T10:44:35Z",
               "type": "injury",
               "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Daniel",
-            "lastName": "Bîrligea"
+            "lastName": "Bîrligea",
+            "nationalTeamId": 9730
           }
         ]
       },
       "awayTeam": {
         "id": 8636,
         "name": "Inter",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 805451,
+            "age": 27,
             "name": "Alessandro Bastoni",
+            "countryName": "Italy",
+            "countryCode": "ITA",
+            "marketValue": 57376233,
             "unavailability": {
               "injuryId": 69,
-              "lastUpdated": "2026-11-27T20:06:49Z",
               "type": "injury",
               "expectedReturn": "Mid December 2026"
             },
             "firstName": "Alessandro",
-            "lastName": "Bastoni"
+            "lastName": "Bastoni",
+            "nationalTeamId": 8204
           },
           {
             "id": 304733,
+            "age": 32,
             "name": "Hakan Çalhanoğlu",
+            "countryName": "Turkiye",
+            "countryCode": "TUR",
+            "marketValue": 7405656,
             "unavailability": {
               "injuryId": 69,
-              "lastUpdated": "2026-11-24T17:13:10Z",
               "type": "injury",
               "expectedReturn": "Late December 2026"
             },
             "firstName": "Hakan",
-            "lastName": "Çalhanoğlu"
+            "lastName": "Çalhanoğlu",
+            "nationalTeamId": 6595
           },
           {
             "id": 1199383,
+            "age": 23,
             "name": "Ange-Yoan Bonny",
+            "countryName": "Ivory Coast",
+            "countryCode": "CIV",
+            "marketValue": 41568599,
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-27T13:07:43Z",
               "type": "injury",
               "expectedReturn": "Doubtful"
             },
             "firstName": "Ange-Yoan",
-            "lastName": "Bonny"
+            "lastName": "Bonny",
+            "nationalTeamId": 6709
           }
         ]
       }
