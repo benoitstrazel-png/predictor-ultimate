@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": 0,
-            "resultString": "D",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9864.png",
-            "linkToMatch": "/matches/malaga-vs-deportivo-alaves/37w5o5#5868101",
-            "date": {
-              "utcTime": "2026-10-23T19:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/9864/overview/malaga",
-            "tooltipText": {
-              "utcTime": "2026-10-23T19:00:00.000Z",
-              "homeTeam": "Deportivo Alavés",
-              "homeTeamId": 9866,
-              "homeScore": "1",
-              "awayTeam": "Málaga",
-              "awayTeamId": 9864,
-              "awayScore": "1"
-            },
-            "score": "1 - 1",
-            "home": {
-              "id": "9866",
-              "name": "Deportivo Alavés",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "9864",
-              "name": "Málaga",
-              "isOurTeam": false
-            }
-          },
-          {
             "result": -1,
             "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png",
@@ -423,6 +393,36 @@
               "name": "Deportivo A Coruña",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8633.png",
+            "linkToMatch": "/matches/real-madrid-vs-deportivo-alaves/2tvtdc#5868148",
+            "date": {
+              "utcTime": "2026-11-28T20:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/8633/overview/real-madrid",
+            "tooltipText": {
+              "utcTime": "2026-11-28T20:00:00.000Z",
+              "homeTeam": "Real Madrid",
+              "homeTeamId": 8633,
+              "homeScore": "1",
+              "awayTeam": "Deportivo Alavés",
+              "awayTeamId": 9866,
+              "awayScore": "2"
+            },
+            "score": "1 - 2",
+            "home": {
+              "id": "8633",
+              "name": "Real Madrid",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "9866",
+              "name": "Deportivo Alavés",
+              "isOurTeam": true
+            }
           }
         ]
       ],
@@ -439,17 +439,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
-              "TextTemplateId": "team_form_both",
+              "DefaultTemplate": "{0} haven't lost in {1} matches.",
+              "TextTemplateId": "undefeated_team",
               "StatValues": [
-                "home_team",
-                "1",
-                "2",
-                "2",
                 "away_team",
-                "2",
-                "2",
-                "1"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -461,8 +455,8 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Levante have 1W, 2D, 2L in five matches while Deportivo Alavés have 2W, 2D, 1L."
+              "Icon": "poll_stat_up",
+              "defaultText": "Deportivo Alavés haven't lost in 4 matches."
             },
             {
               "OddsType": "bts",
@@ -475,7 +469,7 @@
                 "away_team",
                 "3",
                 "4",
-                "9"
+                "11"
               ],
               "DefaultLabels": [
                 "yes",
@@ -486,7 +480,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Levante have scored 4 goals in their last 3 matches, while Deportivo Alavés have scored 9."
+              "defaultText": "Levante have scored 4 goals in their last 3 matches, while Deportivo Alavés have scored 11."
             },
             {
               "OddsType": "ou",
@@ -496,7 +490,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "away_team",
-                "9",
+                "11",
                 "3"
               ],
               "DefaultLabels": [
@@ -508,7 +502,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Deportivo Alavés have scored 9 goals in their last 3 matches."
+              "defaultText": "Deportivo Alavés have scored 11 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -522,8 +516,8 @@
                 "2",
                 "2",
                 "away_team",
-                "2",
-                "2",
+                "3",
+                "1",
                 "1"
               ],
               "DefaultLabels": [
@@ -537,7 +531,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Levante have 1W, 2D, 2L in five matches while Deportivo Alavés have 2W, 2D, 1L."
+              "defaultText": "Levante have 1W, 2D, 2L in five matches while Deportivo Alavés have 3W, 1D, 1L."
             }
           ]
         },
@@ -599,15 +593,15 @@
         },
         {
           "type": "player",
-          "playerId": 1209441,
+          "playerId": 1131957,
           "teamId": 8581,
           "priority": 1,
-          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
-          "localizedTextId": "insights_player_most_shots_on_target_for_team",
+          "defaultText": "{0} has created the most big chances for {1} ({2})",
+          "localizedTextId": "insights_player_most_chances_for_team",
           "statValues": [
             {
-              "value": 1209441,
-              "name": "Iván Romero",
+              "value": 1131957,
+              "name": "Jon Olasagasti",
               "type": "player"
             },
             {
@@ -616,12 +610,12 @@
               "type": "team"
             },
             {
-              "value": 1.2,
+              "value": 8,
               "name": null,
-              "type": "double"
+              "type": "integer"
             }
           ],
-          "text": "Iván Romero has the most shots on target per match for Levante (1.2)",
+          "text": "Jon Olasagasti has created the most big chances for Levante (8)",
           "color": "#335686"
         },
         {
@@ -633,7 +627,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 11,
+              "value": 12,
               "name": null,
               "type": "integer"
             },
@@ -643,7 +637,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 11 goals in their last 5 matches",
+          "text": "Have scored 12 goals in their last 5 matches",
           "color": "#0351A3"
         },
         {
@@ -665,12 +659,12 @@
               "type": "team"
             },
             {
-              "value": 1.8,
+              "value": 1.6,
               "name": null,
               "type": "double"
             }
           ],
-          "text": "Mariano Díaz has the most shots on target per match for Deportivo Alavés (1.8)",
+          "text": "Mariano Díaz has the most shots on target per match for Deportivo Alavés (1.6)",
           "color": "#0351A3"
         },
         {
@@ -722,17 +716,17 @@
       "temperature": 15,
       "windSpeed": 5,
       "windDirectionCardinal": "W",
-      "iconCode": 34,
-      "relativeHumidity": 46,
-      "precipChance": 0,
+      "iconCode": 30,
+      "relativeHumidity": 49,
+      "precipChance": 24,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 26,
-      "description": "Mostly Sunny",
+      "cloudCover": 49,
+      "description": "Partly Cloudy",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T13:00:27Z",
-      "localizedKey": "weather_condition_sunny",
-      "defaultTitle": "Sunny"
+      "lastUpdated": "2026-11-29T01:00:17Z",
+      "localizedKey": "weather_condition_partly_cloudy",
+      "defaultTitle": "Partly Cloudy"
     },
     "lineup": {
       "matchId": 5868166,

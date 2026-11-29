@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8564.png",
-            "linkToMatch": "/matches/milan-vs-inter/2g2t3o#5749730",
-            "date": {
-              "utcTime": "2026-10-31T19:45:00.000Z"
-            },
-            "teamPageUrl": "/teams/8564/overview/milan",
-            "tooltipText": {
-              "utcTime": "2026-10-31T19:45:00.000Z",
-              "homeTeam": "Milan",
-              "homeTeamId": 8564,
-              "homeScore": "3",
-              "awayTeam": "Inter",
-              "awayTeamId": 8636,
-              "awayScore": "1"
-            },
-            "score": "3 - 1",
-            "home": {
-              "id": "8564",
-              "name": "Milan",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "8636",
-              "name": "Inter",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10235.png",
@@ -423,6 +393,36 @@
               "name": "VfB Stuttgart",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10233.png",
+            "linkToMatch": "/matches/inter-vs-genoa/2xzyqb#5749764",
+            "date": {
+              "utcTime": "2026-11-28T19:45:00.000Z"
+            },
+            "teamPageUrl": "/teams/10233/overview/genoa",
+            "tooltipText": {
+              "utcTime": "2026-11-28T19:45:00.000Z",
+              "homeTeam": "Inter",
+              "homeTeamId": 8636,
+              "homeScore": "4",
+              "awayTeam": "Genoa",
+              "awayTeamId": 10233,
+              "awayScore": "0"
+            },
+            "score": "4 - 0",
+            "home": {
+              "id": "8636",
+              "name": "Inter",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "10233",
+              "name": "Genoa",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -443,7 +443,7 @@
               "TextTemplateId": "undefeated_team",
               "StatValues": [
                 "away_team",
-                "4"
+                "5"
               ],
               "DefaultLabels": [
                 "1",
@@ -456,7 +456,7 @@
                 "label_2"
               ],
               "Icon": "poll_stat_up",
-              "defaultText": "Inter haven't lost in 4 matches."
+              "defaultText": "Inter haven't lost in 5 matches."
             },
             {
               "OddsType": "bts",
@@ -487,7 +487,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "away_team",
-                "8",
+                "10",
                 "3"
               ],
               "DefaultLabels": [
@@ -499,7 +499,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Inter have scored 8 goals in their last 3 matches."
+              "defaultText": "Inter have scored 10 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -564,39 +564,39 @@
           "localizedTextId": "insights_best_home",
           "statValues": [
             {
-              "value": 1,
+              "value": 2,
               "name": null,
               "type": "ordinal"
             }
           ],
-          "text": "Ranked 1 at home this season",
+          "text": "Ranked 2 at home this season",
           "color": "#d5a300"
         },
         {
           "type": "player",
-          "playerId": 746829,
+          "playerId": 1135820,
           "teamId": 9891,
-          "priority": 9,
-          "defaultText": "{0} is ranked {1} in big chances created in the competition ({2})",
-          "localizedTextId": "insights_player_chances_created_rank_in_competition",
+          "priority": 1,
+          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
+          "localizedTextId": "insights_player_most_shots_on_target_for_team",
           "statValues": [
             {
-              "value": 746829,
-              "name": "Giacomo Calò",
+              "value": 1135820,
+              "name": "Daniel Bîrligea",
               "type": "player"
             },
             {
-              "value": 3,
-              "name": null,
-              "type": "ordinal"
+              "value": 9891,
+              "name": "Frosinone",
+              "type": "team"
             },
             {
-              "value": 8,
+              "value": 2.7,
               "name": null,
-              "type": "integer"
+              "type": "double"
             }
           ],
-          "text": "Giacomo Calò is ranked 3 in big chances created in the competition (8)",
+          "text": "Daniel Bîrligea has the most shots on target per match for Frosinone (2.7)",
           "color": "#d5a300"
         },
         {
@@ -608,7 +608,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 12,
+              "value": 15,
               "name": null,
               "type": "integer"
             },
@@ -618,44 +618,24 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 12 goals in their last 5 matches",
+          "text": "Have scored 15 goals in their last 5 matches",
           "color": "#010E80"
         },
         {
           "type": "team",
           "playerId": null,
           "teamId": 8636,
-          "priority": 9,
-          "defaultText": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
-          "localizedTextId": "h2h_undefeated",
+          "priority": 10,
+          "defaultText": "Have been awarded the most penalties this season ({0})",
+          "localizedTextId": "insights_penalties_awarded",
           "statValues": [
             {
-              "value": 8636,
-              "name": "Inter",
-              "type": "team"
-            },
-            {
-              "value": 9891,
-              "name": "Frosinone",
-              "type": "team"
-            },
-            {
-              "value": 6,
-              "name": null,
-              "type": "integer"
-            },
-            {
-              "value": 6,
-              "name": null,
-              "type": "integer"
-            },
-            {
-              "value": 0,
+              "value": 4,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Inter haven't lost to Frosinone in their last 6 meetings (6W, 0D).",
+          "text": "Have been awarded the most penalties this season (4)",
           "color": "#010E80"
         },
         {
@@ -754,6 +734,22 @@
         "formation": "",
         "starters": [],
         "unavailable": [
+          {
+            "id": 772168,
+            "age": 28,
+            "name": "Josep Martínez",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 10635522,
+            "unavailability": {
+              "injuryId": 69,
+              "type": "injury",
+              "expectedReturn": "Doubtful"
+            },
+            "firstName": "Josep",
+            "lastName": "Martínez",
+            "nationalTeamId": 6720
+          },
           {
             "id": 805451,
             "age": 27,
