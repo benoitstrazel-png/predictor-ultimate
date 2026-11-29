@@ -277,36 +277,6 @@
           {
             "result": -1,
             "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10171.png",
-            "linkToMatch": "/matches/sassuolo-vs-como/2popgq#5749712",
-            "date": {
-              "utcTime": "2026-10-24T13:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/10171/overview/como",
-            "tooltipText": {
-              "utcTime": "2026-10-24T13:00:00.000Z",
-              "homeTeam": "Como",
-              "homeTeamId": 10171,
-              "homeScore": "2",
-              "awayTeam": "Sassuolo",
-              "awayTeamId": 7943,
-              "awayScore": "0"
-            },
-            "score": "2 - 0",
-            "home": {
-              "id": "10171",
-              "name": "Como",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "7943",
-              "name": "Sassuolo",
-              "isOurTeam": true
-            }
-          },
-          {
-            "result": -1,
-            "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8543.png",
             "linkToMatch": "/matches/sassuolo-vs-lazio/28x1ic#5749727",
             "date": {
@@ -423,6 +393,36 @@
               "name": "Genoa",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 0,
+            "resultString": "D",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9875.png",
+            "linkToMatch": "/matches/sassuolo-vs-napoli/2mirhu#5749766",
+            "date": {
+              "utcTime": "2026-11-29T14:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/9875/overview/napoli",
+            "tooltipText": {
+              "utcTime": "2026-11-29T14:00:00.000Z",
+              "homeTeam": "Sassuolo",
+              "homeTeamId": 7943,
+              "homeScore": "0",
+              "awayTeam": "Napoli",
+              "awayTeamId": 9875,
+              "awayScore": "0"
+            },
+            "score": "0 - 0",
+            "home": {
+              "id": "7943",
+              "name": "Sassuolo",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "9875",
+              "name": "Napoli",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -439,11 +439,13 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have lost their last {1} matches.",
-              "TextTemplateId": "bad_form_team",
+              "DefaultTemplate": "{0} haven't won a match in their last {2} attempts, and {1} in their last {3}.",
+              "TextTemplateId": "not_won_both",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "6"
+                "5",
+                "9"
               ],
               "DefaultLabels": [
                 "1",
@@ -456,7 +458,7 @@
                 "label_2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Sassuolo have lost their last 6 matches."
+              "defaultText": "Lecce haven't won a match in their last 5 attempts, and Sassuolo in their last 9."
             },
             {
               "OddsType": "bts",
@@ -468,7 +470,7 @@
                 "home_team",
                 "away_team",
                 "0.67",
-                "0.67"
+                "0"
               ],
               "DefaultLabels": [
                 "yes",
@@ -479,19 +481,17 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lecce have an average of 0.67 goals in their last three matches and Sassuolo have an average of 0.67."
+              "defaultText": "Lecce have an average of 0.67 goals in their last three matches and Sassuolo have an average of 0."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} haven't scored in their last {1} matches.",
+              "TextTemplateId": "goalless_team",
               "StatValues": [
-                "home_team",
                 "away_team",
-                "0.67",
-                "0.67"
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -501,8 +501,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_goal",
-              "defaultText": "Lecce have an average of 0.67 goals in their last three matches and Sassuolo have an average of 0.67."
+              "Icon": "poll_glove",
+              "defaultText": "Sassuolo haven't scored in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -563,23 +563,6 @@
           "playerId": null,
           "teamId": 9888,
           "priority": 8,
-          "defaultText": "Haven't kept a clean sheet in {0} matches",
-          "localizedTextId": "insights_not_clean_sheet",
-          "statValues": [
-            {
-              "value": 5,
-              "name": null,
-              "type": "integer"
-            }
-          ],
-          "text": "Haven't kept a clean sheet in 5 matches",
-          "color": "#e12300"
-        },
-        {
-          "type": "team",
-          "playerId": null,
-          "teamId": 9888,
-          "priority": 8,
           "defaultText": "Haven't won a match in {0} attempts",
           "localizedTextId": "insights_not_won_team",
           "statValues": [
@@ -590,6 +573,23 @@
             }
           ],
           "text": "Haven't won a match in 5 attempts",
+          "color": "#e12300"
+        },
+        {
+          "type": "team",
+          "playerId": null,
+          "teamId": 9888,
+          "priority": 8,
+          "defaultText": "Haven't kept a clean sheet in {0} matches",
+          "localizedTextId": "insights_not_clean_sheet",
+          "statValues": [
+            {
+              "value": 5,
+              "name": null,
+              "type": "integer"
+            }
+          ],
+          "text": "Haven't kept a clean sheet in 5 matches",
           "color": "#e12300"
         },
         {
@@ -623,12 +623,12 @@
           "localizedTextId": "insights_goalless_team",
           "statValues": [
             {
-              "value": 2,
+              "value": 3,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't scored in their last 2 matches",
+          "text": "Haven't scored in their last 3 matches",
           "color": "#009A44"
         },
         {
@@ -640,12 +640,12 @@
           "localizedTextId": "insights_not_won_team",
           "statValues": [
             {
-              "value": 8,
+              "value": 9,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't won a match in 8 attempts",
+          "text": "Haven't won a match in 9 attempts",
           "color": "#009A44"
         }
       ],
@@ -669,16 +669,16 @@
     "weather": {
       "temperature": 12,
       "windSpeed": 5,
-      "windDirectionCardinal": "SSW",
+      "windDirectionCardinal": "W",
       "iconCode": 29,
-      "relativeHumidity": 74,
-      "precipChance": 22,
+      "relativeHumidity": 73,
+      "precipChance": 24,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 36,
+      "cloudCover": 47,
       "description": "Partly Cloudy",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T05:00:14Z",
+      "lastUpdated": "2026-11-29T17:00:07Z",
       "localizedKey": "weather_condition_partly_cloudy",
       "defaultTitle": "Partly Cloudy"
     },

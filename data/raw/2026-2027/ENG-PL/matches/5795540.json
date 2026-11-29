@@ -169,36 +169,6 @@
       "teamForm": [
         [
           {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9879.png",
-            "linkToMatch": "/matches/hull-city-vs-fulham/2ueh4i#5795479",
-            "date": {
-              "utcTime": "2026-10-17T14:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/9879/overview/fulham",
-            "tooltipText": {
-              "utcTime": "2026-10-17T14:00:00.000Z",
-              "homeTeam": "Fulham",
-              "homeTeamId": 9879,
-              "homeScore": "1",
-              "awayTeam": "Hull City",
-              "awayTeamId": 8667,
-              "awayScore": "0"
-            },
-            "score": "1 - 0",
-            "home": {
-              "id": "9879",
-              "name": "Fulham",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "8667",
-              "name": "Hull City",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 0,
             "resultString": "D",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9937.png",
@@ -316,6 +286,36 @@
               "id": "10204",
               "name": "Brighton & Hove Albion",
               "isOurTeam": false
+            }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9826.png",
+            "linkToMatch": "/matches/hull-city-vs-crystal-palace/2ttfph#5795527",
+            "date": {
+              "utcTime": "2026-11-29T14:05:00.000Z"
+            },
+            "teamPageUrl": "/teams/9826/overview/crystal-palace",
+            "tooltipText": {
+              "utcTime": "2026-11-29T14:05:00.000Z",
+              "homeTeam": "Crystal Palace",
+              "homeTeamId": 9826,
+              "homeScore": "2",
+              "awayTeam": "Hull City",
+              "awayTeamId": 8667,
+              "awayScore": "3"
+            },
+            "score": "2 - 3",
+            "home": {
+              "id": "9826",
+              "name": "Crystal Palace",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "8667",
+              "name": "Hull City",
+              "isOurTeam": true
             }
           }
         ],
@@ -489,9 +489,9 @@
               "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
+                "2",
+                "2",
                 "1",
-                "2",
-                "2",
                 "away_team",
                 "2",
                 "1",
@@ -508,7 +508,7 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Hull City have 1W, 2D, 2L in five matches while Nottingham Forest have 2W, 1D, 2L."
+              "defaultText": "Hull City have 2W, 2D, 1L in five matches while Nottingham Forest have 2W, 1D, 2L."
             },
             {
               "OddsType": "bts",
@@ -541,7 +541,7 @@
                 "home_team",
                 "away_team",
                 "3",
-                "4",
+                "5",
                 "6"
               ],
               "DefaultLabels": [
@@ -553,7 +553,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Hull City have scored 4 goals in their last 3 matches, while Nottingham Forest have scored 6."
+              "defaultText": "Hull City have scored 5 goals in their last 3 matches, while Nottingham Forest have scored 6."
             },
             {
               "OddsType": "dc",
@@ -596,7 +596,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 5,
+              "value": 8,
               "name": null,
               "type": "integer"
             },
@@ -606,20 +606,20 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 5 goals in their last 5 matches",
+          "text": "Have scored 8 goals in their last 5 matches",
           "color": "#ED8B00"
         },
         {
           "type": "player",
-          "playerId": 807930,
+          "playerId": 956161,
           "teamId": 8667,
           "priority": 1,
-          "defaultText": "{0} has created the most big chances for {1} ({2})",
-          "localizedTextId": "insights_player_most_chances_for_team",
+          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
+          "localizedTextId": "insights_player_most_shots_on_target_for_team",
           "statValues": [
             {
-              "value": 807930,
-              "name": "Regan Slater",
+              "value": 956161,
+              "name": "Joe Gelhardt",
               "type": "player"
             },
             {
@@ -628,12 +628,12 @@
               "type": "team"
             },
             {
-              "value": 3,
+              "value": 2.8,
               "name": null,
-              "type": "integer"
+              "type": "double"
             }
           ],
-          "text": "Regan Slater has created the most big chances for Hull City (3)",
+          "text": "Joe Gelhardt has the most shots on target per match for Hull City (2.8)",
           "color": "#ED8B00"
         },
         {
@@ -655,12 +655,12 @@
               "type": "ordinal"
             },
             {
-              "value": 4.4,
+              "value": 4.5,
               "name": null,
               "type": "double"
             }
           ],
-          "text": "Konstantinos Tzolakis is ranked 2 in saves per match in the competition (4.4)",
+          "text": "Konstantinos Tzolakis is ranked 2 in saves per match in the competition (4.5)",
           "color": "#ED8B00"
         },
         {
@@ -736,19 +736,19 @@
         "homePlayer": {
           "playerId": 509151,
           "position": 3,
-          "matchesWithRating": 11,
+          "matchesWithRating": 12,
           "lastName": "McBurnie",
           "fullName": "Oli McBurnie",
           "stats": {
-            "goals": 4,
-            "goalAssist": 2,
-            "ontargetScoringAtt": 1.4,
+            "goals": 5,
+            "goalAssist": 3,
+            "ontargetScoringAtt": 1.33,
             "motm": 1,
             "gamesPlayed": 11,
             "minsPlayed": 978,
-            "minsPlayedGoal": 245,
-            "expectedGoals": 3.36929988861084,
-            "playerRating": 7.08
+            "minsPlayedGoal": 196,
+            "expectedGoals": 3.4655001163482666,
+            "playerRating": 7.2
           }
         },
         "awayPlayer": {

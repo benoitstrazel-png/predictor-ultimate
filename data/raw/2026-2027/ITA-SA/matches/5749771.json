@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": 1,
-            "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8600.png",
-            "linkToMatch": "/matches/udinese-vs-roma/2gyldv#5749739",
-            "date": {
-              "utcTime": "2026-10-31T17:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/8600/overview/udinese",
-            "tooltipText": {
-              "utcTime": "2026-10-31T17:00:00.000Z",
-              "homeTeam": "Udinese",
-              "homeTeamId": 8600,
-              "homeScore": "2",
-              "awayTeam": "Roma",
-              "awayTeamId": 8686,
-              "awayScore": "5"
-            },
-            "score": "2 - 5",
-            "home": {
-              "id": "8600",
-              "name": "Udinese",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "8686",
-              "name": "Roma",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": -1,
             "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10260.png",
@@ -423,6 +393,36 @@
               "name": "Roma",
               "isOurTeam": true
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/6504.png",
+            "linkToMatch": "/matches/monza-vs-roma/1wp34b#5749760",
+            "date": {
+              "utcTime": "2026-11-29T17:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/6504/overview/monza",
+            "tooltipText": {
+              "utcTime": "2026-11-29T17:00:00.000Z",
+              "homeTeam": "Roma",
+              "homeTeamId": 8686,
+              "homeScore": "4",
+              "awayTeam": "Monza",
+              "awayTeamId": 6504,
+              "awayScore": "0"
+            },
+            "score": "4 - 0",
+            "home": {
+              "id": "8686",
+              "name": "Roma",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "6504",
+              "name": "Monza",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -439,11 +439,13 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost in {1} matches.",
-              "TextTemplateId": "undefeated_team",
+              "DefaultTemplate": "{0} haven't lost in their last {2} matches, and {1} in their last {3}.",
+              "TextTemplateId": "undefeated_both_unequal",
               "StatValues": [
                 "home_team",
-                "6"
+                "away_team",
+                "6",
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -456,7 +458,7 @@
                 "label_2"
               ],
               "Icon": "poll_stat_up",
-              "defaultText": "Bologna haven't lost in 6 matches."
+              "defaultText": "Bologna haven't lost in their last 6 matches, and Roma in their last 4."
             },
             {
               "OddsType": "bts",
@@ -487,7 +489,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "away_team",
-                "10",
+                "11",
                 "3"
               ],
               "DefaultLabels": [
@@ -499,7 +501,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Roma have scored 10 goals in their last 3 matches."
+              "defaultText": "Roma have scored 11 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -614,7 +616,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 17,
+              "value": 16,
               "name": null,
               "type": "integer"
             },
@@ -624,24 +626,34 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 17 goals in their last 5 matches",
+          "text": "Have scored 16 goals in their last 5 matches",
           "color": "#96092B"
         },
         {
-          "type": "team",
-          "playerId": null,
+          "type": "player",
+          "playerId": 325916,
           "teamId": 8686,
-          "priority": 10,
-          "defaultText": "Have kept the most clean sheets in the competition ({0})",
-          "localizedTextId": "insights_clean_sheets",
+          "priority": 9,
+          "defaultText": "{0} is ranked {1} in big chances created in the competition ({2})",
+          "localizedTextId": "insights_player_chances_created_rank_in_competition",
           "statValues": [
             {
-              "value": 6,
+              "value": 325916,
+              "name": "Paulo Dybala",
+              "type": "player"
+            },
+            {
+              "value": 3,
+              "name": null,
+              "type": "ordinal"
+            },
+            {
+              "value": 8,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Have kept the most clean sheets in the competition (6)",
+          "text": "Paulo Dybala is ranked 3 in big chances created in the competition (8)",
           "color": "#96092B"
         },
         {
@@ -658,12 +670,12 @@
               "type": "player"
             },
             {
-              "value": 12,
+              "value": 13,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Donyell Malen is the competition's top scorer (12)",
+          "text": "Donyell Malen is the competition's top scorer (13)",
           "color": "#96092B"
         }
       ],

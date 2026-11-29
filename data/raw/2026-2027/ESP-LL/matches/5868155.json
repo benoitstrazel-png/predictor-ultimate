@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10205.png",
-            "linkToMatch": "/matches/villarreal-vs-valencia/3grupj#5868110",
-            "date": {
-              "utcTime": "2026-10-24T16:30:00.000Z"
-            },
-            "teamPageUrl": "/teams/10205/overview/villarreal",
-            "tooltipText": {
-              "utcTime": "2026-10-24T16:30:00.000Z",
-              "homeTeam": "Valencia",
-              "homeTeamId": 10267,
-              "homeScore": "1",
-              "awayTeam": "Villarreal",
-              "awayTeamId": 10205,
-              "awayScore": "2"
-            },
-            "score": "1 - 2",
-            "home": {
-              "id": "10267",
-              "name": "Valencia",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "10205",
-              "name": "Villarreal",
-              "isOurTeam": false
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10268.png",
@@ -423,6 +393,36 @@
               "name": "Valencia",
               "isOurTeam": true
             }
+          },
+          {
+            "result": 0,
+            "resultString": "D",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8371.png",
+            "linkToMatch": "/matches/osasuna-vs-valencia/2vf3ss#5868150",
+            "date": {
+              "utcTime": "2026-11-29T13:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/8371/overview/osasuna",
+            "tooltipText": {
+              "utcTime": "2026-11-29T13:00:00.000Z",
+              "homeTeam": "Valencia",
+              "homeTeamId": 10267,
+              "homeScore": "1",
+              "awayTeam": "Osasuna",
+              "awayTeamId": 8371,
+              "awayScore": "1"
+            },
+            "score": "1 - 1",
+            "home": {
+              "id": "10267",
+              "name": "Valencia",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "8371",
+              "name": "Osasuna",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -484,11 +484,12 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} haven't scored in their last {1} matches.",
-              "TextTemplateId": "goalless_team",
+              "DefaultTemplate": "{0} have scored {1} goals in their last {2} matches.",
+              "TextTemplateId": "goals_team",
               "StatValues": [
-                "home_team",
-                "4"
+                "away_team",
+                "8",
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -498,8 +499,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Getafe haven't scored in their last 4 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Valencia have scored 8 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -694,144 +695,183 @@
       }
     },
     "weather": {
-      "temperature": 9,
+      "temperature": 8,
       "windSpeed": 2,
       "windDirectionCardinal": "N",
       "iconCode": 31,
-      "relativeHumidity": 60,
+      "relativeHumidity": 62,
       "precipChance": 3,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 14,
+      "cloudCover": 8,
       "description": "Clear",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T06:00:18Z",
+      "lastUpdated": "2026-11-29T18:00:11Z",
       "localizedKey": "weather_condition_clear",
       "defaultTitle": "Clear"
     },
     "lineup": {
       "matchId": 5868155,
-      "lineupType": "standard",
-      "availableFilters": [
-        "match"
-      ],
+      "lineupType": "unavailable",
+      "source": "enetpulse",
+      "availableFilters": [],
       "homeTeam": {
         "id": 8305,
         "name": "Getafe",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 956921,
+            "age": 27,
             "name": "Abdelkabir Abqar",
+            "countryName": "Morocco",
+            "countryCode": "MAR",
+            "marketValue": 2471922,
             "unavailability": {
               "injuryId": 14,
-              "lastUpdated": "2026-11-25T19:08:44Z",
               "type": "injury",
               "expectedReturn": "Early December 2026"
             },
             "firstName": "Abdelkabir",
-            "lastName": "Abqar"
+            "lastName": "Abqar",
+            "nationalTeamId": 6262
           },
           {
             "id": 282674,
+            "age": 34,
             "name": "Daniel Carvajal",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 1969241,
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-29T14:04:02Z",
               "type": "injury",
               "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Daniel",
-            "lastName": "Carvajal"
+            "lastName": "Carvajal",
+            "nationalTeamId": 6720
           },
           {
             "id": 1414777,
+            "age": 23,
             "name": "Sebastián Boselli",
+            "countryName": "Uruguay",
+            "countryCode": "URU",
+            "marketValue": 1578370,
             "unavailability": {
               "injuryId": 74,
-              "lastUpdated": "2026-11-29T14:02:58Z",
               "type": "injury",
               "expectedReturn": "Early December 2026"
             },
             "firstName": "Sebastián",
-            "lastName": "Boselli"
+            "lastName": "Boselli",
+            "nationalTeamId": 5796
           },
           {
             "id": 1580704,
+            "age": 23,
             "name": "Christantus Uche",
+            "countryName": "Nigeria",
+            "countryCode": "NGA",
+            "marketValue": 11118614,
             "unavailability": {
               "injuryId": 76,
-              "lastUpdated": "2026-08-19T11:50:25Z",
               "type": "injury",
               "expectedReturn": "Out for season"
             },
             "firstName": "Christantus",
-            "lastName": "Uche"
+            "lastName": "Uche",
+            "nationalTeamId": 6346
           },
           {
             "id": 191873,
+            "age": 33,
             "name": "Juanmi",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 631217,
             "unavailability": {
               "injuryId": 14,
-              "lastUpdated": "2026-09-20T11:56:34Z",
               "type": "injury",
               "expectedReturn": "Unknown"
             },
             "firstName": "",
-            "lastName": "Juanmi"
+            "lastName": "Juanmi",
+            "nationalTeamId": 6720
           }
         ]
       },
       "awayTeam": {
         "id": 10267,
         "name": "Valencia",
+        "formation": "",
+        "starters": [],
         "unavailable": [
           {
             "id": 1220187,
+            "age": 23,
             "name": "Jesús Vázquez",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 4173913,
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-10T09:19:03Z",
               "type": "injury",
               "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Jesús",
-            "lastName": "Vázquez"
+            "lastName": "Vázquez",
+            "nationalTeamId": 6720
           },
           {
             "id": 261609,
+            "age": 33,
             "name": "Dimitri Foulquier",
+            "countryName": "Guadeloupe",
+            "countryCode": "GLP",
+            "marketValue": 524019,
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-28T20:01:23Z",
               "type": "injury",
               "expectedReturn": "Back in training"
             },
             "firstName": "Dimitri",
-            "lastName": "Foulquier"
+            "lastName": "Foulquier",
+            "nationalTeamId": 5757
           },
           {
             "id": 1284434,
+            "age": 24,
             "name": "Diego López",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 10873126,
             "unavailability": {
               "injuryId": 76,
-              "lastUpdated": "2026-10-29T11:57:32Z",
               "type": "injury",
               "expectedReturn": "Mid February 2027"
             },
             "firstName": "Diego",
-            "lastName": "López"
+            "lastName": "López",
+            "nationalTeamId": 6720
           },
           {
             "id": 673937,
+            "age": 29,
             "name": "Sergi Canós",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 361861,
             "unavailability": {
               "injuryId": 76,
-              "lastUpdated": "2026-11-17T10:47:10Z",
               "type": "injury",
               "expectedReturn": "Back in training"
             },
             "firstName": "Sergi",
-            "lastName": "Canós"
+            "lastName": "Canós",
+            "nationalTeamId": 6720
           }
         ]
       }

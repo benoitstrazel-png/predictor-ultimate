@@ -123,36 +123,6 @@
       "teamForm": [
         [
           {
-            "result": 1,
-            "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10265.png",
-            "linkToMatch": "/matches/lech-poznan-vs-wisa-krakow/1a4i0m#5804025",
-            "date": {
-              "utcTime": "2026-10-31T16:30:00.000Z"
-            },
-            "teamPageUrl": "/teams/10265/overview/wisa-krakow",
-            "tooltipText": {
-              "utcTime": "2026-10-31T16:30:00.000Z",
-              "homeTeam": "Lech Poznań",
-              "homeTeamId": 2182,
-              "homeScore": "3",
-              "awayTeam": "Wisła Kraków",
-              "awayTeamId": 10265,
-              "awayScore": "1"
-            },
-            "score": "3 - 1",
-            "home": {
-              "id": "2182",
-              "name": "Lech Poznań",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "10265",
-              "name": "Wisła Kraków",
-              "isOurTeam": false
-            }
-          },
-          {
             "result": -1,
             "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9772.png",
@@ -271,39 +241,39 @@
               "name": "Lech Poznań",
               "isOurTeam": true
             }
-          }
-        ],
-        [
+          },
           {
-            "result": 1,
-            "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/7986.png",
-            "linkToMatch": "/matches/paksi-se-vs-ferencvaros/267mme#5865489",
+            "result": -1,
+            "resultString": "L",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8023.png",
+            "linkToMatch": "/matches/lech-poznan-vs-pogon-szczecin/v0cdm#5804052",
             "date": {
-              "utcTime": "2026-11-01T15:00:00.000Z"
+              "utcTime": "2026-11-29T13:45:00.000Z"
             },
-            "teamPageUrl": "/teams/7986/overview/paksi-se",
+            "teamPageUrl": "/teams/8023/overview/pogon-szczecin",
             "tooltipText": {
-              "utcTime": "2026-11-01T15:00:00.000Z",
-              "homeTeam": "Ferencváros",
-              "homeTeamId": 8222,
-              "homeScore": "2",
-              "awayTeam": "Paksi SE",
-              "awayTeamId": 7986,
-              "awayScore": "0"
+              "utcTime": "2026-11-29T13:45:00.000Z",
+              "homeTeam": "Lech Poznań",
+              "homeTeamId": 2182,
+              "homeScore": "0",
+              "awayTeam": "Pogoń Szczecin",
+              "awayTeamId": 8023,
+              "awayScore": "3"
             },
-            "score": "2 - 0",
+            "score": "0 - 3",
             "home": {
-              "id": "8222",
-              "name": "Ferencváros",
+              "id": "2182",
+              "name": "Lech Poznań",
               "isOurTeam": true
             },
             "away": {
-              "id": "7986",
-              "name": "Paksi SE",
+              "id": "8023",
+              "name": "Pogoń Szczecin",
               "isOurTeam": false
             }
-          },
+          }
+        ],
+        [
           {
             "result": 1,
             "resultString": "W",
@@ -423,6 +393,36 @@
               "name": "NK Celje",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/1667.png",
+            "linkToMatch": "/matches/zalaegerszeg-vs-ferencvaros/t4aof#5865511",
+            "date": {
+              "utcTime": "2026-11-29T13:15:00.000Z"
+            },
+            "teamPageUrl": "/teams/1667/overview/zalaegerszeg",
+            "tooltipText": {
+              "utcTime": "2026-11-29T13:15:00.000Z",
+              "homeTeam": "Ferencváros",
+              "homeTeamId": 8222,
+              "homeScore": "1",
+              "awayTeam": "Zalaegerszeg",
+              "awayTeamId": 1667,
+              "awayScore": "0"
+            },
+            "score": "1 - 0",
+            "home": {
+              "id": "8222",
+              "name": "Ferencváros",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "1667",
+              "name": "Zalaegerszeg",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -443,9 +443,9 @@
               "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
-                "2",
-                "2",
                 "1",
+                "2",
+                "2",
                 "away_team",
                 "3",
                 "1",
@@ -462,16 +462,16 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Lech Poznań have 2W, 2D, 1L in five matches while Ferencváros have 3W, 1D, 1L."
+              "defaultText": "Lech Poznań have 1W, 2D, 2L in five matches while Ferencváros have 3W, 1D, 1L."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} away matches.",
+              "TextTemplateId": "goalstreak_team_away",
               "StatValues": [
-                "home_team",
+                "away_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -483,20 +483,19 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lech Poznań have scored in their last 4 home matches."
+              "defaultText": "Ferencváros have scored in their last 4 away matches."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "5",
-                "3"
+                "1",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -507,7 +506,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lech Poznań have scored 5 goals in their last 3 matches, while Ferencváros have scored 3."
+              "defaultText": "Lech Poznań have an average of 1 goals in their last three matches and Ferencváros have an average of 0.67."
             },
             {
               "OddsType": "dc",
@@ -517,9 +516,9 @@
               "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
-                "2",
-                "2",
                 "1",
+                "2",
+                "2",
                 "away_team",
                 "3",
                 "1",
@@ -536,7 +535,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Lech Poznań have 2W, 2D, 1L in five matches while Ferencváros have 3W, 1D, 1L."
+              "defaultText": "Lech Poznań have 1W, 2D, 2L in five matches while Ferencváros have 3W, 1D, 1L."
             }
           ]
         },

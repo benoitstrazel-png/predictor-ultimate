@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": 1,
-            "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10202.png",
-            "linkToMatch": "/matches/fc-midtjylland-vs-nordsjaelland/2rv6lv#5739541",
-            "date": {
-              "utcTime": "2026-11-01T15:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/10202/overview/nordsjaelland",
-            "tooltipText": {
-              "utcTime": "2026-11-01T15:00:00.000Z",
-              "homeTeam": "Nordsjælland",
-              "homeTeamId": 10202,
-              "homeScore": "2",
-              "awayTeam": "FC Midtjylland",
-              "awayTeamId": 8113,
-              "awayScore": "3"
-            },
-            "score": "2 - 3",
-            "home": {
-              "id": "10202",
-              "name": "Nordsjælland",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "8113",
-              "name": "FC Midtjylland",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": -1,
             "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8593.png",
@@ -423,6 +393,36 @@
               "name": "FC Midtjylland",
               "isOurTeam": true
             }
+          },
+          {
+            "result": 0,
+            "resultString": "D",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8391.png",
+            "linkToMatch": "/matches/fc-midtjylland-vs-fc-kobenhavn/293ehv#5739556",
+            "date": {
+              "utcTime": "2026-11-29T15:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/8391/overview/fc-kobenhavn",
+            "tooltipText": {
+              "utcTime": "2026-11-29T15:00:00.000Z",
+              "homeTeam": "FC København",
+              "homeTeamId": 8391,
+              "homeScore": "0",
+              "awayTeam": "FC Midtjylland",
+              "awayTeamId": 8113,
+              "awayScore": "0"
+            },
+            "score": "0 - 0",
+            "home": {
+              "id": "8391",
+              "name": "FC København",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "8113",
+              "name": "FC Midtjylland",
+              "isOurTeam": true
+            }
           }
         ]
       ],
@@ -439,17 +439,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
-              "TextTemplateId": "team_form_both",
+              "DefaultTemplate": "{0} haven't lost in {1} matches.",
+              "TextTemplateId": "undefeated_team",
               "StatValues": [
-                "home_team",
-                "2",
-                "0",
-                "3",
                 "away_team",
-                "3",
-                "1",
-                "1"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -461,20 +455,20 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Lincoln Red Imps FC have 2W, 0D, 3L in five matches while FC Midtjylland have 3W, 1D, 1L."
+              "Icon": "poll_stat_up",
+              "defaultText": "FC Midtjylland haven't lost in 4 matches."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
-              "TextTemplateId": "goalstreak_team_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
-                "5",
                 "away_team",
-                "7"
+                "1",
+                "1.33"
               ],
               "DefaultLabels": [
                 "yes",
@@ -485,20 +479,19 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lincoln Red Imps FC have scored in their last 5 matches and FC Midtjylland have scored in their last 7 matches."
+              "defaultText": "Lincoln Red Imps FC have an average of 1 goals in their last three matches and FC Midtjylland have an average of 1.33."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "3",
-                "6"
+                "1",
+                "1.33"
               ],
               "DefaultLabels": [
                 "yes",
@@ -509,7 +502,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Lincoln Red Imps FC have scored 3 goals in their last 3 matches, while FC Midtjylland have scored 6."
+              "defaultText": "Lincoln Red Imps FC have an average of 1 goals in their last three matches and FC Midtjylland have an average of 1.33."
             },
             {
               "OddsType": "dc",
@@ -590,19 +583,19 @@
     },
     "weather": {
       "temperature": 15,
-      "windSpeed": 4,
-      "windDirectionCardinal": "ESE",
-      "iconCode": 29,
-      "relativeHumidity": 70,
-      "precipChance": 24,
-      "precipitation": 0,
+      "windSpeed": 5,
+      "windDirectionCardinal": "W",
+      "iconCode": 11,
+      "relativeHumidity": 71,
+      "precipChance": 30,
+      "precipitation": 0.54,
       "snow": 0,
       "cloudCover": 48,
-      "description": "Partly Cloudy",
+      "description": "Few Showers",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T06:00:23Z",
-      "localizedKey": "weather_condition_partly_cloudy",
-      "defaultTitle": "Partly Cloudy"
+      "lastUpdated": "2026-11-29T18:00:15Z",
+      "localizedKey": "weather_condition_light_rain",
+      "defaultTitle": "Light Rain"
     },
     "lineup": {
       "matchId": 6112483,
