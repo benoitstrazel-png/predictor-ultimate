@@ -132,11 +132,13 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} and {1} have drawn their last {2} matches against each other.",
-              "TextTemplateId": "h2h_draw_streak_v2",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
-                "home_team",
                 "away_team",
+                "home_team",
+                "5",
+                "2",
                 "3"
               ],
               "DefaultLabels": [
@@ -150,7 +152,7 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Lorient and Paris Saint-Germain have drawn their last 3 matches against each other."
+              "defaultText": "Paris Saint-Germain haven't lost to Lorient in their last 5 meetings (2W, 3D)."
             },
             {
               "OddsType": "bts",
@@ -207,8 +209,8 @@
                 "away_team",
                 "home_team",
                 "5",
-                "1",
-                "4"
+                "2",
+                "3"
               ],
               "DefaultLabels": [
                 "1x",
@@ -221,7 +223,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Paris Saint-Germain haven't lost to Lorient in their last 5 meetings (1W, 4D)."
+              "defaultText": "Paris Saint-Germain haven't lost to Lorient in their last 5 meetings (2W, 3D)."
             }
           ]
         },
@@ -367,7 +369,7 @@
       "summary": [
         3,
         7,
-        16
+        17
       ],
       "matches": [
         {
@@ -386,9 +388,17 @@
           },
           "status": {
             "utcTime": "2026-11-28T19:45:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "2 - 0",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {

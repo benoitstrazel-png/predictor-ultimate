@@ -133,14 +133,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
-              "TextTemplateId": "h2h_undefeated",
+              "DefaultTemplate": "{0} have lost their last {1} matches.",
+              "TextTemplateId": "bad_form_team",
               "StatValues": [
-                "home_team",
                 "away_team",
-                "8",
-                "4",
-                "4"
+                "5"
               ],
               "DefaultLabels": [
                 "1",
@@ -152,8 +149,8 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Union Berlin haven't lost to Mainz 05 in their last 8 meetings (4W, 4D)."
+              "Icon": "poll_stat_down",
+              "defaultText": "Mainz 05 have lost their last 5 matches."
             },
             {
               "OddsType": "bts",
@@ -422,7 +419,7 @@
       "summary": [
         8,
         5,
-        1
+        2
       ],
       "matches": [
         {
@@ -441,9 +438,17 @@
           },
           "status": {
             "utcTime": "2026-11-28T14:30:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "2 - 1",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {

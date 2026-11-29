@@ -171,36 +171,6 @@
           {
             "result": -1,
             "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9825.png",
-            "linkToMatch": "/matches/liverpool-vs-arsenal/2tmaz7#5795501",
-            "date": {
-              "utcTime": "2026-11-01T16:30:00.000Z"
-            },
-            "teamPageUrl": "/teams/9825/overview/arsenal",
-            "tooltipText": {
-              "utcTime": "2026-11-01T16:30:00.000Z",
-              "homeTeam": "Liverpool",
-              "homeTeamId": 8650,
-              "homeScore": "0",
-              "awayTeam": "Arsenal",
-              "awayTeamId": 9825,
-              "awayScore": "1"
-            },
-            "score": "0 - 1",
-            "home": {
-              "id": "8650",
-              "name": "Liverpool",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "9825",
-              "name": "Arsenal",
-              "isOurTeam": false
-            }
-          },
-          {
-            "result": -1,
-            "resultString": "L",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8695.png",
             "linkToMatch": "/matches/liverpool-vs-fenerbahce/2hkhp4#6106330",
             "date": {
@@ -310,6 +280,36 @@
             "home": {
               "id": "8342",
               "name": "Club Brugge",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "8650",
+              "name": "Liverpool",
+              "isOurTeam": true
+            }
+          },
+          {
+            "result": 0,
+            "resultString": "D",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8668.png",
+            "linkToMatch": "/matches/liverpool-vs-everton/2hagld#5795528",
+            "date": {
+              "utcTime": "2026-11-29T12:00:00.000Z"
+            },
+            "teamPageUrl": "/teams/8668/overview/everton",
+            "tooltipText": {
+              "utcTime": "2026-11-29T12:00:00.000Z",
+              "homeTeam": "Everton",
+              "homeTeamId": 8668,
+              "homeScore": "1",
+              "awayTeam": "Liverpool",
+              "awayTeamId": 8650,
+              "awayScore": "1"
+            },
+            "score": "1 - 1",
+            "home": {
+              "id": "8668",
+              "name": "Everton",
               "isOurTeam": false
             },
             "away": {
@@ -517,7 +517,7 @@
                 "home_team",
                 "away_team",
                 "3",
-                "10",
+                "8",
                 "2"
               ],
               "DefaultLabels": [
@@ -529,7 +529,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Liverpool have scored 10 goals in their last 3 matches, while Sunderland have scored 2."
+              "defaultText": "Liverpool have scored 8 goals in their last 3 matches, while Sunderland have scored 2."
             },
             {
               "OddsType": "ou",
@@ -539,7 +539,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "home_team",
-                "10",
+                "8",
                 "3"
               ],
               "DefaultLabels": [
@@ -551,17 +551,23 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Liverpool have scored 10 goals in their last 3 matches."
+              "defaultText": "Liverpool have scored 8 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
+              "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
-                "12"
+                "3",
+                "1",
+                "1",
+                "away_team",
+                "1",
+                "2",
+                "2"
               ],
               "DefaultLabels": [
                 "1x",
@@ -574,7 +580,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Liverpool haven't drawn in their last 12 matches."
+              "defaultText": "Liverpool have 3W, 1D, 1L in five matches while Sunderland have 1W, 2D, 2L."
             }
           ]
         },
@@ -594,7 +600,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 12,
+              "value": 13,
               "name": null,
               "type": "integer"
             },
@@ -604,7 +610,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 12 goals in their last 5 matches",
+          "text": "Have scored 13 goals in their last 5 matches",
           "color": "#911712"
         },
         {
@@ -646,15 +652,15 @@
         },
         {
           "type": "player",
-          "playerId": 1152455,
+          "playerId": 1364042,
           "teamId": 8650,
           "priority": 1,
-          "defaultText": "{0} has created the most big chances for {1} ({2})",
-          "localizedTextId": "insights_player_most_chances_for_team",
+          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
+          "localizedTextId": "insights_player_most_shots_on_target_for_team",
           "statValues": [
             {
-              "value": 1152455,
-              "name": "Florian Wirtz",
+              "value": 1364042,
+              "name": "Lewis Koumas",
               "type": "player"
             },
             {
@@ -663,12 +669,12 @@
               "type": "team"
             },
             {
-              "value": 6,
+              "value": 2,
               "name": null,
-              "type": "integer"
+              "type": "double"
             }
           ],
-          "text": "Florian Wirtz has created the most big chances for Liverpool (6)",
+          "text": "Lewis Koumas has the most shots on target per match for Liverpool (2)",
           "color": "#911712"
         },
         {
@@ -807,18 +813,18 @@
       }
     },
     "weather": {
-      "temperature": 7,
-      "windSpeed": 4,
-      "windDirectionCardinal": "NW",
+      "temperature": 6,
+      "windSpeed": 3,
+      "windDirectionCardinal": "NNW",
       "iconCode": 31,
-      "relativeHumidity": 84,
-      "precipChance": 8,
+      "relativeHumidity": 86,
+      "precipChance": 6,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 12,
+      "cloudCover": 7,
       "description": "Clear",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T20:00:06Z",
+      "lastUpdated": "2026-11-29T08:00:03Z",
       "localizedKey": "weather_condition_clear",
       "defaultTitle": "Clear"
     },

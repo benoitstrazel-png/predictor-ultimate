@@ -133,14 +133,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
-              "TextTemplateId": "h2h_undefeated",
+              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
+              "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "away_team",
-                "3",
-                "2",
-                "1"
+                "7"
               ],
               "DefaultLabels": [
                 "1",
@@ -152,8 +149,8 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Schalke 04 haven't lost to Paderborn in their last 3 meetings (2W, 1D)."
+              "Icon": "poll_stat_down",
+              "defaultText": "Schalke 04 haven't won a match in 7 attempts."
             },
             {
               "OddsType": "bts",
@@ -340,18 +337,6 @@
             "lastName": "Ulrich"
           },
           {
-            "id": 419774,
-            "name": "Sven Michel",
-            "unavailability": {
-              "injuryId": 130,
-              "lastUpdated": "2026-11-04T19:28:31Z",
-              "type": "injury",
-              "expectedReturn": "Doubtful"
-            },
-            "firstName": "Sven",
-            "lastName": "Michel"
-          },
-          {
             "id": 950822,
             "name": "Oliver Batista Meier",
             "unavailability": {
@@ -430,7 +415,7 @@
       "summary": [
         11,
         2,
-        2
+        3
       ],
       "matches": [
         {
@@ -449,9 +434,17 @@
           },
           "status": {
             "utcTime": "2026-11-28T14:30:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "8 - 1",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {

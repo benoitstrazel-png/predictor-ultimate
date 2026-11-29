@@ -275,36 +275,6 @@
         ],
         [
           {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8564.png",
-            "linkToMatch": "/matches/milan-vs-udinese/2fpjs6#5749719",
-            "date": {
-              "utcTime": "2026-10-25T19:45:00.000Z"
-            },
-            "teamPageUrl": "/teams/8564/overview/milan",
-            "tooltipText": {
-              "utcTime": "2026-10-25T19:45:00.000Z",
-              "homeTeam": "Udinese",
-              "homeTeamId": 8600,
-              "homeScore": "0",
-              "awayTeam": "Milan",
-              "awayTeamId": 8564,
-              "awayScore": "2"
-            },
-            "score": "0 - 2",
-            "home": {
-              "id": "8600",
-              "name": "Udinese",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "8564",
-              "name": "Milan",
-              "isOurTeam": false
-            }
-          },
-          {
             "result": 0,
             "resultString": "D",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10167.png",
@@ -423,6 +393,36 @@
               "name": "Udinese",
               "isOurTeam": true
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8535.png",
+            "linkToMatch": "/matches/fiorentina-vs-udinese/2few0w#5749768",
+            "date": {
+              "utcTime": "2026-11-29T11:30:00.000Z"
+            },
+            "teamPageUrl": "/teams/8535/overview/fiorentina",
+            "tooltipText": {
+              "utcTime": "2026-11-29T11:30:00.000Z",
+              "homeTeam": "Udinese",
+              "homeTeamId": 8600,
+              "homeScore": "1",
+              "awayTeam": "Fiorentina",
+              "awayTeamId": 8535,
+              "awayScore": "0"
+            },
+            "score": "1 - 0",
+            "home": {
+              "id": "8600",
+              "name": "Udinese",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "8535",
+              "name": "Fiorentina",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -463,10 +463,12 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
+                "5",
+                "away_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -478,7 +480,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Juventus have scored in their last 4 home matches."
+              "defaultText": "Juventus have scored in their last 5 matches and Udinese have scored in their last 4 matches."
             },
             {
               "OddsType": "ou",
@@ -506,11 +508,14 @@
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "10"
+                "5",
+                "5",
+                "0"
               ],
               "DefaultLabels": [
                 "1x",
@@ -522,8 +527,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Udinese haven't won a match in 10 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Juventus haven't lost to Udinese in their last 5 meetings (5W, 0D)."
             }
           ]
         },
@@ -619,7 +624,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 4,
+              "value": 5,
               "name": null,
               "type": "integer"
             },
@@ -629,24 +634,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 4 goals in their last 5 matches",
-          "color": "#101010"
-        },
-        {
-          "type": "team",
-          "playerId": null,
-          "teamId": 8600,
-          "priority": 8,
-          "defaultText": "Haven't won a match in {0} attempts",
-          "localizedTextId": "insights_not_won_team",
-          "statValues": [
-            {
-              "value": 10,
-              "name": null,
-              "type": "integer"
-            }
-          ],
-          "text": "Haven't won a match in 10 attempts",
+          "text": "Have scored 5 goals in their last 5 matches",
           "color": "#101010"
         },
         {
@@ -675,6 +663,33 @@
           ],
           "text": "Keinan Davis has created the most big chances for Udinese (4)",
           "color": "#101010"
+        },
+        {
+          "type": "player",
+          "playerId": 934156,
+          "teamId": 8600,
+          "priority": 1,
+          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
+          "localizedTextId": "insights_player_most_shots_on_target_for_team",
+          "statValues": [
+            {
+              "value": 934156,
+              "name": "Jurgen Ekkelenkamp",
+              "type": "player"
+            },
+            {
+              "value": 8600,
+              "name": "Udinese",
+              "type": "team"
+            },
+            {
+              "value": 0.9,
+              "name": null,
+              "type": "double"
+            }
+          ],
+          "text": "Jurgen Ekkelenkamp has the most shots on target per match for Udinese (0.9)",
+          "color": "#101010"
         }
       ],
       "countryCode": "ITA",
@@ -698,15 +713,15 @@
       "temperature": 4,
       "windSpeed": 2,
       "windDirectionCardinal": "WNW",
-      "iconCode": 33,
-      "relativeHumidity": 75,
-      "precipChance": 4,
+      "iconCode": 31,
+      "relativeHumidity": 77,
+      "precipChance": 5,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 20,
-      "description": "Mostly Clear",
+      "cloudCover": 19,
+      "description": "Clear",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T17:00:12Z",
+      "lastUpdated": "2026-11-29T05:00:14Z",
       "localizedKey": "weather_condition_clear",
       "defaultTitle": "Clear"
     },
@@ -791,7 +806,7 @@
             "name": "Matteo Palma",
             "unavailability": {
               "injuryId": 121,
-              "lastUpdated": "2026-11-27T19:59:45Z",
+              "lastUpdated": "2026-11-29T11:52:07Z",
               "type": "injury",
               "expectedReturn": "Doubtful"
             },
@@ -803,9 +818,9 @@
             "name": "Jakub Piotrowski",
             "unavailability": {
               "injuryId": 87,
-              "lastUpdated": "2026-11-27T19:59:06Z",
+              "lastUpdated": "2026-11-29T14:01:54Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Jakub",
             "lastName": "Piotrowski"

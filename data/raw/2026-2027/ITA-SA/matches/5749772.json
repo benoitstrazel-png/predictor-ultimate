@@ -124,36 +124,6 @@
       "teamForm": [
         [
           {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8636.png",
-            "linkToMatch": "/matches/fiorentina-vs-inter/2fs4je#5749714",
-            "date": {
-              "utcTime": "2026-10-25T11:30:00.000Z"
-            },
-            "teamPageUrl": "/teams/8636/overview/inter",
-            "tooltipText": {
-              "utcTime": "2026-10-25T11:30:00.000Z",
-              "homeTeam": "Inter",
-              "homeTeamId": 8636,
-              "homeScore": "2",
-              "awayTeam": "Fiorentina",
-              "awayTeamId": 8535,
-              "awayScore": "1"
-            },
-            "score": "2 - 1",
-            "home": {
-              "id": "8636",
-              "name": "Inter",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "8535",
-              "name": "Fiorentina",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 0,
             "resultString": "D",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8524.png",
@@ -265,6 +235,36 @@
             "home": {
               "id": "6504",
               "name": "Monza",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "8535",
+              "name": "Fiorentina",
+              "isOurTeam": true
+            }
+          },
+          {
+            "result": -1,
+            "resultString": "L",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8600.png",
+            "linkToMatch": "/matches/fiorentina-vs-udinese/2few0w#5749768",
+            "date": {
+              "utcTime": "2026-11-29T11:30:00.000Z"
+            },
+            "teamPageUrl": "/teams/8600/overview/udinese",
+            "tooltipText": {
+              "utcTime": "2026-11-29T11:30:00.000Z",
+              "homeTeam": "Udinese",
+              "homeTeamId": 8600,
+              "homeScore": "1",
+              "awayTeam": "Fiorentina",
+              "awayTeamId": 8535,
+              "awayScore": "0"
+            },
+            "score": "1 - 0",
+            "home": {
+              "id": "8600",
+              "name": "Udinese",
               "isOurTeam": false
             },
             "away": {
@@ -490,14 +490,13 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "6",
-                "2"
+                "0.67",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -508,7 +507,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Fiorentina have scored 6 goals in their last 3 matches, while Cagliari have scored 2."
+              "defaultText": "Fiorentina have an average of 0.67 goals in their last three matches and Cagliari have an average of 0.67."
             },
             {
               "OddsType": "dc",
@@ -551,7 +550,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 9,
+              "value": 8,
               "name": null,
               "type": "integer"
             },
@@ -561,7 +560,24 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 9 goals in their last 5 matches",
+          "text": "Have scored 8 goals in their last 5 matches",
+          "color": "#5F259F"
+        },
+        {
+          "type": "team",
+          "playerId": null,
+          "teamId": 8535,
+          "priority": 9,
+          "defaultText": "Haven't scored in their last {0} matches",
+          "localizedTextId": "insights_goalless_team",
+          "statValues": [
+            {
+              "value": 2,
+              "name": null,
+              "type": "integer"
+            }
+          ],
+          "text": "Haven't scored in their last 2 matches",
           "color": "#5F259F"
         },
         {
@@ -573,39 +589,12 @@
           "localizedTextId": "insights_not_clean_sheet",
           "statValues": [
             {
-              "value": 8,
+              "value": 9,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't kept a clean sheet in 8 matches",
-          "color": "#5F259F"
-        },
-        {
-          "type": "player",
-          "playerId": 1526689,
-          "teamId": 8535,
-          "priority": 1,
-          "defaultText": "{0} has created the most big chances for {1} ({2})",
-          "localizedTextId": "insights_player_most_chances_for_team",
-          "statValues": [
-            {
-              "value": 1526689,
-              "name": "Álex Jiménez",
-              "type": "player"
-            },
-            {
-              "value": 8535,
-              "name": "Fiorentina",
-              "type": "team"
-            },
-            {
-              "value": 4,
-              "name": null,
-              "type": "integer"
-            }
-          ],
-          "text": "Álex Jiménez has created the most big chances for Fiorentina (4)",
+          "text": "Haven't kept a clean sheet in 9 matches",
           "color": "#5F259F"
         },
         {
@@ -703,18 +692,18 @@
       }
     },
     "weather": {
-      "temperature": 4,
+      "temperature": 3,
       "windSpeed": 2,
-      "windDirectionCardinal": "ENE",
+      "windDirectionCardinal": "NE",
       "iconCode": 33,
-      "relativeHumidity": 79,
-      "precipChance": 9,
+      "relativeHumidity": 76,
+      "precipChance": 5,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 21,
+      "cloudCover": 20,
       "description": "Mostly Clear",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T20:00:19Z",
+      "lastUpdated": "2026-11-29T08:00:23Z",
       "localizedKey": "weather_condition_clear",
       "defaultTitle": "Clear"
     },
@@ -732,12 +721,24 @@
             "id": 2018923,
             "name": "Federico Croci",
             "unavailability": {
-              "lastUpdated": "2026-11-27T21:51:30Z",
+              "lastUpdated": "2026-11-29T14:30:09Z",
               "type": "internationalDuty",
               "expectedReturn": ""
             },
             "firstName": "Federico",
             "lastName": "Croci"
+          },
+          {
+            "id": 182917,
+            "name": "David de Gea",
+            "unavailability": {
+              "injuryId": 101,
+              "lastUpdated": "2026-11-29T14:03:33Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "David",
+            "lastName": "de Gea"
           },
           {
             "id": 1501917,
@@ -798,7 +799,7 @@
             "name": "Harry Winks",
             "unavailability": {
               "injuryId": 45,
-              "lastUpdated": "2026-11-18T21:11:48Z",
+              "lastUpdated": "2026-11-29T14:04:31Z",
               "type": "injury",
               "expectedReturn": "Early December 2026"
             },
