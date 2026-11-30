@@ -278,36 +278,6 @@
           {
             "result": 1,
             "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/7881.png",
-            "linkToMatch": "/matches/venezia-vs-como/2p0ob7#5749733",
-            "date": {
-              "utcTime": "2026-11-01T11:30:00.000Z"
-            },
-            "teamPageUrl": "/teams/7881/overview/venezia",
-            "tooltipText": {
-              "utcTime": "2026-11-01T11:30:00.000Z",
-              "homeTeam": "Como",
-              "homeTeamId": 10171,
-              "homeScore": "1",
-              "awayTeam": "Venezia",
-              "awayTeamId": 7881,
-              "awayScore": "0"
-            },
-            "score": "1 - 0",
-            "home": {
-              "id": "10171",
-              "name": "Como",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "7881",
-              "name": "Venezia",
-              "isOurTeam": false
-            }
-          },
-          {
-            "result": 1,
-            "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8588.png",
             "linkToMatch": "/matches/lens-vs-como/2wrls8#6106416",
             "date": {
@@ -424,6 +394,36 @@
               "name": "AEK Athens",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 1,
+            "resultString": "W",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9885.png",
+            "linkToMatch": "/matches/juventus-vs-como/3br5rd#5749762",
+            "date": {
+              "utcTime": "2026-11-29T19:45:00.000Z"
+            },
+            "teamPageUrl": "/teams/9885/overview/juventus",
+            "tooltipText": {
+              "utcTime": "2026-11-29T19:45:00.000Z",
+              "homeTeam": "Como",
+              "homeTeamId": 10171,
+              "homeScore": "3",
+              "awayTeam": "Juventus",
+              "awayTeamId": 9885,
+              "awayScore": "0"
+            },
+            "score": "3 - 0",
+            "home": {
+              "id": "10171",
+              "name": "Como",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "9885",
+              "name": "Juventus",
+              "isOurTeam": false
+            }
           }
         ]
       ],
@@ -469,13 +469,14 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
-                "1"
+                "3",
+                "3",
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -486,19 +487,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Monza have an average of 1 goals in their last three matches and Como have an average of 1."
+              "defaultText": "Monza have scored 3 goals in their last 3 matches, while Como have scored 6."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
-                "1"
+                "3",
+                "3",
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -509,7 +511,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Monza have an average of 1 goals in their last three matches and Como have an average of 1."
+              "defaultText": "Monza have scored 3 goals in their last 3 matches, while Como have scored 6."
             },
             {
               "OddsType": "dc",
@@ -521,7 +523,7 @@
                 "home_team",
                 "away_team",
                 "8",
-                "10"
+                "11"
               ],
               "DefaultLabels": [
                 "1x",
@@ -534,7 +536,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Monza haven't drawn in their last 8 matches and Como in their last 10."
+              "defaultText": "Monza haven't drawn in their last 8 matches and Como in their last 11."
             }
           ]
         },
@@ -569,6 +571,33 @@
         },
         {
           "type": "player",
+          "playerId": 824655,
+          "teamId": 6504,
+          "priority": 1,
+          "defaultText": "{0} has created the most big chances for {1} ({2})",
+          "localizedTextId": "insights_player_most_chances_for_team",
+          "statValues": [
+            {
+              "value": 824655,
+              "name": "Ricardo Mangas",
+              "type": "player"
+            },
+            {
+              "value": 6504,
+              "name": "Monza",
+              "type": "team"
+            },
+            {
+              "value": 4,
+              "name": null,
+              "type": "integer"
+            }
+          ],
+          "text": "Ricardo Mangas has created the most big chances for Monza (4)",
+          "color": "#e10032"
+        },
+        {
+          "type": "player",
           "playerId": 1122424,
           "teamId": 6504,
           "priority": 4,
@@ -595,33 +624,6 @@
           "color": "#e10032"
         },
         {
-          "type": "player",
-          "playerId": 1585676,
-          "teamId": 6504,
-          "priority": 1,
-          "defaultText": "{0} has the most shots on target per match for {1} ({2})",
-          "localizedTextId": "insights_player_most_shots_on_target_for_team",
-          "statValues": [
-            {
-              "value": 1585676,
-              "name": "Gustavo Varela",
-              "type": "player"
-            },
-            {
-              "value": 6504,
-              "name": "Monza",
-              "type": "team"
-            },
-            {
-              "value": 1.6,
-              "name": null,
-              "type": "double"
-            }
-          ],
-          "text": "Gustavo Varela has the most shots on target per match for Monza (1.6)",
-          "color": "#e10032"
-        },
-        {
           "type": "team",
           "playerId": null,
           "teamId": 10171,
@@ -630,7 +632,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 13,
+              "value": 15,
               "name": null,
               "type": "integer"
             },
@@ -640,7 +642,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 13 goals in their last 5 matches",
+          "text": "Have scored 15 goals in their last 5 matches",
           "color": "#005ea9"
         },
         {
@@ -758,7 +760,7 @@
             "unavailability": {
               "injuryId": 101,
               "type": "injury",
-              "expectedReturn": "Early December 2026"
+              "expectedReturn": "Mid December 2026"
             },
             "firstName": "Michael",
             "lastName": "Folorunsho",
@@ -804,6 +806,38 @@
             "nationalTeamId": 8204
           },
           {
+            "id": 1384881,
+            "age": 22,
+            "name": "Álex Valle",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 17683274,
+            "unavailability": {
+              "injuryId": 87,
+              "type": "injury",
+              "expectedReturn": "About 1-2 weeks"
+            },
+            "firstName": "Álex",
+            "lastName": "Valle",
+            "nationalTeamId": 6720
+          },
+          {
+            "id": 638090,
+            "age": 32,
+            "name": "Luis Milla",
+            "countryName": "Spain",
+            "countryCode": "ESP",
+            "marketValue": 6018215,
+            "unavailability": {
+              "injuryId": 87,
+              "type": "injury",
+              "expectedReturn": "About 1-2 weeks"
+            },
+            "firstName": "Luis",
+            "lastName": "Milla",
+            "nationalTeamId": 6720
+          },
+          {
             "id": 1344550,
             "age": 22,
             "name": "Willy Kambwala",
@@ -829,7 +863,7 @@
             "unavailability": {
               "injuryId": 87,
               "type": "injury",
-              "expectedReturn": "Early December 2026"
+              "expectedReturn": "Mid December 2026"
             },
             "firstName": "Jesús",
             "lastName": "Rodríguez",

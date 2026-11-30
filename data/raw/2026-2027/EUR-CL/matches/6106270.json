@@ -123,36 +123,6 @@
       "teamForm": [
         [
           {
-            "result": 0,
-            "resultString": "D",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9823.png",
-            "linkToMatch": "/matches/borussia-dortmund-vs-bayern-munchen/36iek5#5881208",
-            "date": {
-              "utcTime": "2026-10-31T17:30:00.000Z"
-            },
-            "teamPageUrl": "/teams/9823/overview/bayern-munchen",
-            "tooltipText": {
-              "utcTime": "2026-10-31T17:30:00.000Z",
-              "homeTeam": "Bayern München",
-              "homeTeamId": 9823,
-              "homeScore": "2",
-              "awayTeam": "Borussia Dortmund",
-              "awayTeamId": 9789,
-              "awayScore": "2"
-            },
-            "score": "2 - 2",
-            "home": {
-              "id": "9823",
-              "name": "Bayern München",
-              "isOurTeam": false
-            },
-            "away": {
-              "id": "9789",
-              "name": "Borussia Dortmund",
-              "isOurTeam": true
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8603.png",
@@ -270,6 +240,36 @@
               "id": "9789",
               "name": "Borussia Dortmund",
               "isOurTeam": true
+            }
+          },
+          {
+            "result": -1,
+            "resultString": "L",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8178.png",
+            "linkToMatch": "/matches/bayer-leverkusen-vs-borussia-dortmund/2o3wkl#5881233",
+            "date": {
+              "utcTime": "2026-11-29T18:30:00.000Z"
+            },
+            "teamPageUrl": "/teams/8178/overview/bayer-leverkusen",
+            "tooltipText": {
+              "utcTime": "2026-11-29T18:30:00.000Z",
+              "homeTeam": "Borussia Dortmund",
+              "homeTeamId": 9789,
+              "homeScore": "1",
+              "awayTeam": "Bayer Leverkusen",
+              "awayTeamId": 8178,
+              "awayScore": "2"
+            },
+            "score": "1 - 2",
+            "home": {
+              "id": "9789",
+              "name": "Borussia Dortmund",
+              "isOurTeam": true
+            },
+            "away": {
+              "id": "8178",
+              "name": "Bayer Leverkusen",
+              "isOurTeam": false
             }
           }
         ],
@@ -439,12 +439,10 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost in their last {2} matches, and {1} in their last {3}.",
-              "TextTemplateId": "undefeated_both_unequal",
+              "DefaultTemplate": "{0} haven't lost in {1} matches.",
+              "TextTemplateId": "undefeated_team",
               "StatValues": [
-                "home_team",
                 "away_team",
-                "9",
                 "5"
               ],
               "DefaultLabels": [
@@ -458,7 +456,7 @@
                 "label_2"
               ],
               "Icon": "poll_stat_up",
-              "defaultText": "Borussia Dortmund haven't lost in their last 9 matches, and Inter in their last 5."
+              "defaultText": "Inter haven't lost in 5 matches."
             },
             {
               "OddsType": "bts",
@@ -468,7 +466,7 @@
               "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
-                "8",
+                "9",
                 "away_team",
                 "12"
               ],
@@ -481,7 +479,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Borussia Dortmund have scored in their last 8 matches and Inter have scored in their last 12 matches."
+              "defaultText": "Borussia Dortmund have scored in their last 9 matches and Inter have scored in their last 12 matches."
             },
             {
               "OddsType": "ou",
@@ -514,8 +512,8 @@
               "StatValues": [
                 "home_team",
                 "3",
-                "2",
-                "0",
+                "1",
+                "1",
                 "away_team",
                 "4",
                 "1",
@@ -532,7 +530,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Borussia Dortmund have 3W, 2D, 0L in five matches while Inter have 4W, 1D, 0L."
+              "defaultText": "Borussia Dortmund have 3W, 1D, 1L in five matches while Inter have 4W, 1D, 0L."
             }
           ]
         },
@@ -548,16 +546,26 @@
           "playerId": null,
           "teamId": 9789,
           "priority": 1343,
-          "defaultText": "Haven't lost in {0} matches",
-          "localizedTextId": "insights_undefeated_team",
+          "defaultText": "{0} and {1} have not drawn any of their last {2} matches against each other.",
+          "localizedTextId": "h2h_no_draws_v2",
           "statValues": [
             {
-              "value": 9,
+              "value": 9789,
+              "name": "Borussia Dortmund",
+              "type": "team"
+            },
+            {
+              "value": 8636,
+              "name": "Inter",
+              "type": "team"
+            },
+            {
+              "value": 3,
               "name": null,
               "type": "integer"
             }
           ],
-          "text": "Haven't lost in 9 matches",
+          "text": "Borussia Dortmund and Inter have not drawn any of their last 3 matches against each other.",
           "color": "#d8a000"
         },
         {
@@ -596,18 +604,18 @@
       }
     },
     "weather": {
-      "temperature": -1,
+      "temperature": 0,
       "windSpeed": 3,
-      "windDirectionCardinal": "SW",
+      "windDirectionCardinal": "WSW",
       "iconCode": 27,
-      "relativeHumidity": 84,
+      "relativeHumidity": 90,
       "precipChance": 24,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 78,
+      "cloudCover": 63,
       "description": "Mostly Cloudy",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T08:00:34Z",
+      "lastUpdated": "2026-11-29T20:00:32Z",
       "localizedKey": "weather_condition_cloudy",
       "defaultTitle": "Cloudy"
     },

@@ -125,36 +125,6 @@
           {
             "result": 1,
             "resultString": "W",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/9875.png",
-            "linkToMatch": "/matches/napoli-vs-juventus/388ur9#5749735",
-            "date": {
-              "utcTime": "2026-11-01T19:45:00.000Z"
-            },
-            "teamPageUrl": "/teams/9875/overview/napoli",
-            "tooltipText": {
-              "utcTime": "2026-11-01T19:45:00.000Z",
-              "homeTeam": "Juventus",
-              "homeTeamId": 9885,
-              "homeScore": "2",
-              "awayTeam": "Napoli",
-              "awayTeamId": 9875,
-              "awayScore": "0"
-            },
-            "score": "2 - 0",
-            "home": {
-              "id": "9885",
-              "name": "Juventus",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "9875",
-              "name": "Napoli",
-              "isOurTeam": false
-            }
-          },
-          {
-            "result": 1,
-            "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10229.png",
             "linkToMatch": "/matches/juventus-vs-az-alkmaar/3cg4nc#6112262",
             "date": {
@@ -270,6 +240,36 @@
               "id": "8044",
               "name": "Omonia Nicosia",
               "isOurTeam": false
+            }
+          },
+          {
+            "result": -1,
+            "resultString": "L",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/10171.png",
+            "linkToMatch": "/matches/juventus-vs-como/3br5rd#5749762",
+            "date": {
+              "utcTime": "2026-11-29T19:45:00.000Z"
+            },
+            "teamPageUrl": "/teams/10171/overview/como",
+            "tooltipText": {
+              "utcTime": "2026-11-29T19:45:00.000Z",
+              "homeTeam": "Como",
+              "homeTeamId": 10171,
+              "homeScore": "3",
+              "awayTeam": "Juventus",
+              "awayTeamId": 9885,
+              "awayScore": "0"
+            },
+            "score": "3 - 0",
+            "home": {
+              "id": "10171",
+              "name": "Como",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "9885",
+              "name": "Juventus",
+              "isOurTeam": true
             }
           }
         ],
@@ -463,12 +463,10 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
-              "TextTemplateId": "goalstreak_team_both",
+              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
+              "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "5",
-                "away_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -480,7 +478,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Juventus have scored in their last 5 matches and Udinese have scored in their last 4 matches."
+              "defaultText": "Juventus have scored in their last 4 home matches."
             },
             {
               "OddsType": "ou",
@@ -490,7 +488,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "home_team",
-                "10",
+                "8",
                 "3"
               ],
               "DefaultLabels": [
@@ -502,7 +500,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Juventus have scored 10 goals in their last 3 matches."
+              "defaultText": "Juventus have scored 8 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
@@ -548,7 +546,7 @@
           "localizedTextId": "insights_goals_team",
           "statValues": [
             {
-              "value": 14,
+              "value": 12,
               "name": null,
               "type": "integer"
             },
@@ -558,24 +556,7 @@
               "type": "integer"
             }
           ],
-          "text": "Have scored 14 goals in their last 5 matches",
-          "color": "#000001"
-        },
-        {
-          "type": "team",
-          "playerId": null,
-          "teamId": 9885,
-          "priority": 10,
-          "defaultText": "Have kept the most clean sheets in the competition ({0})",
-          "localizedTextId": "insights_clean_sheets",
-          "statValues": [
-            {
-              "value": 6,
-              "name": null,
-              "type": "integer"
-            }
-          ],
-          "text": "Have kept the most clean sheets in the competition (6)",
+          "text": "Have scored 12 goals in their last 5 matches",
           "color": "#000001"
         },
         {
@@ -613,6 +594,33 @@
             }
           ],
           "text": "Juventus haven't lost to Udinese in their last 5 meetings (5W, 0D).",
+          "color": "#000001"
+        },
+        {
+          "type": "player",
+          "playerId": 787350,
+          "teamId": 9885,
+          "priority": 1,
+          "defaultText": "{0} has created the most big chances for {1} ({2})",
+          "localizedTextId": "insights_player_most_chances_for_team",
+          "statValues": [
+            {
+              "value": 787350,
+              "name": "Douglas Luiz",
+              "type": "player"
+            },
+            {
+              "value": 9885,
+              "name": "Juventus",
+              "type": "team"
+            },
+            {
+              "value": 5,
+              "name": null,
+              "type": "integer"
+            }
+          ],
+          "text": "Douglas Luiz has created the most big chances for Juventus (5)",
           "color": "#000001"
         },
         {
@@ -825,22 +833,6 @@
         "starters": [],
         "unavailable": [
           {
-            "id": 1645922,
-            "age": 18,
-            "name": "Matteo Palma",
-            "countryName": "Italy",
-            "countryCode": "ITA",
-            "marketValue": 10405243,
-            "unavailability": {
-              "injuryId": 121,
-              "type": "injury",
-              "expectedReturn": "Doubtful"
-            },
-            "firstName": "Matteo",
-            "lastName": "Palma",
-            "nationalTeamId": 8204
-          },
-          {
             "id": 689987,
             "age": 29,
             "name": "Jakub Piotrowski",
@@ -882,7 +874,7 @@
             "unavailability": {
               "injuryId": 69,
               "type": "injury",
-              "expectedReturn": "Early December 2026"
+              "expectedReturn": "Mid December 2026"
             },
             "firstName": "Nicolò",
             "lastName": "Bertola",

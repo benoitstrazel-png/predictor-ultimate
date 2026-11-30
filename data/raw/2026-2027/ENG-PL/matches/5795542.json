@@ -71,9 +71,9 @@
   },
   "nav": [
     "matchfacts",
+    "lineup",
     "table",
-    "head to head",
-    "injured"
+    "head to head"
   ],
   "ongoing": false,
   "hasPendingVAR": false,
@@ -131,10 +131,10 @@
               "type": "yellowCards",
               "value": 4.2,
               "valueType": "perMatch",
-              "average": 3.87,
+              "average": 3.88,
               "total": 231,
               "averageType": "above",
-              "fillPercentage": 71.61,
+              "fillPercentage": 70.56,
               "averagePercentage": 50
             },
             {
@@ -156,10 +156,10 @@
               "type": "fouls",
               "value": 22.62,
               "valueType": "perMatch",
-              "average": 21.98,
+              "average": 21.99,
               "total": 1244,
               "averageType": "above",
-              "fillPercentage": 57.16,
+              "fillPercentage": 57.05,
               "averagePercentage": 50
             }
           ]
@@ -515,7 +515,7 @@
                 "home_team",
                 "away_team",
                 "3",
-                "4",
+                "5",
                 "8"
               ],
               "DefaultLabels": [
@@ -527,7 +527,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Manchester City have scored 4 goals in their last 3 matches, while Leeds United have scored 8."
+              "defaultText": "Manchester City have scored 5 goals in their last 3 matches, while Leeds United have scored 8."
             },
             {
               "OddsType": "ou",
@@ -555,10 +555,10 @@
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
+              "TextTemplateId": "not_won_team",
               "StatValues": [
-                "away_team",
+                "home_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -571,8 +571,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Leeds United haven't drawn in their last 4 matches."
+              "Icon": "poll_stat_down",
+              "defaultText": "Manchester City haven't won a match in 4 attempts."
             }
           ]
         },
@@ -747,19 +747,19 @@
         "homePlayer": {
           "playerId": 737066,
           "position": 3,
-          "matchesWithRating": 11,
+          "matchesWithRating": 12,
           "lastName": "Haaland",
           "fullName": "Erling Haaland",
           "stats": {
-            "goals": 9,
+            "goals": 10,
             "goalAssist": 0,
-            "ontargetScoringAtt": 1.73,
-            "motm": 1,
-            "gamesPlayed": 11,
-            "minsPlayed": 980,
-            "minsPlayedGoal": 109,
-            "expectedGoals": 8.093099594116211,
-            "playerRating": 7.59
+            "ontargetScoringAtt": 1.75,
+            "motm": 2,
+            "gamesPlayed": 12,
+            "minsPlayed": 1070,
+            "minsPlayedGoal": 107,
+            "expectedGoals": 8.464699745178223,
+            "playerRating": 7.63
           }
         },
         "awayPlayer": {
@@ -814,21 +814,21 @@
       "windSpeed": 1,
       "windDirectionCardinal": "NW",
       "iconCode": 31,
-      "relativeHumidity": 90,
+      "relativeHumidity": 92,
       "precipChance": 7,
       "precipitation": 0,
       "snow": 0,
-      "cloudCover": 9,
+      "cloudCover": 2,
       "description": "Clear",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T08:00:04Z",
+      "lastUpdated": "2026-11-29T20:00:03Z",
       "localizedKey": "weather_condition_clear",
       "defaultTitle": "Clear"
     },
     "lineup": {
       "matchId": 5795542,
-      "lineupType": "lastStarting11",
-      "source": "lastStartingLineups",
+      "lineupType": "predicted",
+      "source": "enetpulse",
       "availableFilters": [
         "marketValue",
         "age",
@@ -894,14 +894,14 @@
             "rankings": null
           },
           {
-            "id": 844425,
-            "age": 26,
-            "name": "Marc Guéhi",
+            "id": 1362998,
+            "age": 22,
+            "name": "Abdukodir Khusanov",
             "positionId": 34,
             "usualPlayingPositionId": 1,
-            "shirtNumber": "6",
-            "countryName": "England",
-            "countryCode": "ENG",
+            "shirtNumber": "45",
+            "countryName": "Uzbekistan",
+            "countryCode": "UZB",
             "horizontalLayout": {
               "x": 0.292,
               "y": 0.625,
@@ -910,6 +910,33 @@
             },
             "verticalLayout": {
               "x": 0.375,
+              "y": 0.292,
+              "height": 0.192,
+              "width": 0.25
+            },
+            "marketValue": 62584275,
+            "firstName": "Abdukodir",
+            "lastName": "Khusanov",
+            "nationalTeamId": 8700,
+            "rankings": null
+          },
+          {
+            "id": 844425,
+            "age": 26,
+            "name": "Marc Guéhi",
+            "positionId": 36,
+            "usualPlayingPositionId": 1,
+            "shirtNumber": "6",
+            "countryName": "England",
+            "countryCode": "ENG",
+            "horizontalLayout": {
+              "x": 0.292,
+              "y": 0.375,
+              "height": 0.25,
+              "width": 0.192
+            },
+            "verticalLayout": {
+              "x": 0.625,
               "y": 0.292,
               "height": 0.192,
               "width": 0.25
@@ -924,38 +951,11 @@
             "id": 1070712,
             "age": 24,
             "name": "Joško Gvardiol",
-            "positionId": 36,
+            "positionId": 38,
             "usualPlayingPositionId": 1,
             "shirtNumber": "24",
             "countryName": "Croatia",
             "countryCode": "CRO",
-            "horizontalLayout": {
-              "x": 0.292,
-              "y": 0.375,
-              "height": 0.25,
-              "width": 0.192
-            },
-            "verticalLayout": {
-              "x": 0.625,
-              "y": 0.292,
-              "height": 0.192,
-              "width": 0.25
-            },
-            "marketValue": 74194213,
-            "firstName": "Joško",
-            "lastName": "Gvardiol",
-            "nationalTeamId": 10155,
-            "rankings": null
-          },
-          {
-            "id": 1300526,
-            "age": 21,
-            "name": "Nico O'Reilly",
-            "positionId": 38,
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "33",
-            "countryName": "England",
-            "countryCode": "ENG",
             "horizontalLayout": {
               "x": 0.292,
               "y": 0.125,
@@ -968,21 +968,21 @@
               "height": 0.192,
               "width": 0.25
             },
-            "marketValue": 79054889,
-            "firstName": "Nico",
-            "lastName": "O'Reilly",
-            "nationalTeamId": 8491,
+            "marketValue": 74194213,
+            "firstName": "Joško",
+            "lastName": "Gvardiol",
+            "nationalTeamId": 10155,
             "rankings": null
           },
           {
-            "id": 1089691,
-            "age": 24,
-            "name": "Elliot Anderson",
+            "id": 1561552,
+            "age": 19,
+            "name": "Ayyoub Bouaddi",
             "positionId": 64,
             "usualPlayingPositionId": 2,
-            "shirtNumber": "5",
-            "countryName": "England",
-            "countryCode": "ENG",
+            "shirtNumber": "32",
+            "countryName": "Morocco",
+            "countryCode": "MAR",
             "horizontalLayout": {
               "x": 0.485,
               "y": 0.7,
@@ -995,21 +995,21 @@
               "height": 0.192,
               "width": 0.4
             },
-            "marketValue": 101632035,
-            "firstName": "Elliot",
-            "lastName": "Anderson",
-            "nationalTeamId": 8491,
+            "marketValue": 128310574,
+            "firstName": "Ayyoub",
+            "lastName": "Bouaddi",
+            "nationalTeamId": 6262,
             "rankings": null
           },
           {
-            "id": 1561552,
-            "age": 19,
-            "name": "Ayyoub Bouaddi",
+            "id": 1089691,
+            "age": 24,
+            "name": "Elliot Anderson",
             "positionId": 66,
             "usualPlayingPositionId": 2,
-            "shirtNumber": "32",
-            "countryName": "Morocco",
-            "countryCode": "MAR",
+            "shirtNumber": "5",
+            "countryName": "England",
+            "countryCode": "ENG",
             "horizontalLayout": {
               "x": 0.485,
               "y": 0.3,
@@ -1022,21 +1022,21 @@
               "height": 0.192,
               "width": 0.4
             },
-            "marketValue": 128310574,
-            "firstName": "Ayyoub",
-            "lastName": "Bouaddi",
-            "nationalTeamId": 6262,
+            "marketValue": 101632035,
+            "firstName": "Elliot",
+            "lastName": "Anderson",
+            "nationalTeamId": 8491,
             "rankings": null
           },
           {
-            "id": 1104053,
-            "age": 23,
-            "name": "Rayan Cherki",
+            "id": 965764,
+            "age": 26,
+            "name": "Iliman Ndiaye",
             "positionId": 83,
-            "usualPlayingPositionId": 2,
-            "shirtNumber": "10",
-            "countryName": "France",
-            "countryCode": "FRA",
+            "usualPlayingPositionId": 3,
+            "shirtNumber": "7",
+            "countryName": "Senegal",
+            "countryCode": "SEN",
             "horizontalLayout": {
               "x": 0.678,
               "y": 0.837,
@@ -1049,10 +1049,10 @@
               "height": 0.192,
               "width": 0.325
             },
-            "marketValue": 99250133,
-            "firstName": "Rayan",
-            "lastName": "Cherki",
-            "nationalTeamId": 6723,
+            "marketValue": 71236064,
+            "firstName": "Iliman",
+            "lastName": "Ndiaye",
+            "nationalTeamId": 6395,
             "rankings": null
           },
           {
@@ -1083,14 +1083,14 @@
             "rankings": null
           },
           {
-            "id": 1721789,
-            "age": 22,
-            "name": "Allan",
+            "id": 942368,
+            "age": 24,
+            "name": "Jérémy Doku",
             "positionId": 87,
             "usualPlayingPositionId": 3,
-            "shirtNumber": "37",
-            "countryName": "Brazil",
-            "countryCode": "BRA",
+            "shirtNumber": "11",
+            "countryName": "Belgium",
+            "countryCode": "BEL",
             "horizontalLayout": {
               "x": 0.678,
               "y": 0.163,
@@ -1103,10 +1103,10 @@
               "height": 0.192,
               "width": 0.325
             },
-            "marketValue": 39932789,
-            "firstName": "",
-            "lastName": "Allan",
-            "nationalTeamId": 8256,
+            "marketValue": 79205637,
+            "firstName": "Jérémy",
+            "lastName": "Doku",
+            "nationalTeamId": 8263,
             "rankings": null
           },
           {
@@ -1116,7 +1116,6 @@
             "positionId": 115,
             "usualPlayingPositionId": 3,
             "shirtNumber": "9",
-            "isCaptain": true,
             "countryName": "Norway",
             "countryCode": "NOR",
             "horizontalLayout": {
@@ -1152,175 +1151,6 @@
           "usualPlayingPositionId": null,
           "isCoach": true
         },
-        "subs": [
-          {
-            "id": 245555,
-            "age": 34,
-            "name": "Gerónimo Rulli",
-            "usualPlayingPositionId": 0,
-            "shirtNumber": "28",
-            "countryName": "Argentina",
-            "countryCode": "ARG",
-            "marketValue": 4416180,
-            "firstName": "Gerónimo",
-            "lastName": "Rulli",
-            "nationalTeamId": 6706,
-            "rankings": null
-          },
-          {
-            "id": 1362998,
-            "age": 22,
-            "name": "Abdukodir Khusanov",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "45",
-            "countryName": "Uzbekistan",
-            "countryCode": "UZB",
-            "marketValue": 62584275,
-            "firstName": "Abdukodir",
-            "lastName": "Khusanov",
-            "nationalTeamId": 8700,
-            "rankings": null
-          },
-          {
-            "id": 933845,
-            "age": 25,
-            "name": "Rayan Aït-Nouri",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "21",
-            "countryName": "Algeria",
-            "countryCode": "ALG",
-            "marketValue": 43901077,
-            "firstName": "Rayan",
-            "lastName": "Aït-Nouri",
-            "nationalTeamId": 6317,
-            "rankings": null
-          },
-          {
-            "id": 1288450,
-            "age": 22,
-            "name": "Rico Lewis",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "82",
-            "countryName": "England",
-            "countryCode": "ENG",
-            "marketValue": 31149312,
-            "firstName": "Rico",
-            "lastName": "Lewis",
-            "nationalTeamId": 8491,
-            "rankings": null
-          },
-          {
-            "id": 614006,
-            "age": 29,
-            "name": "Rúben Dias",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "3",
-            "countryName": "Portugal",
-            "countryCode": "POR",
-            "marketValue": 57716633,
-            "firstName": "Rúben",
-            "lastName": "Dias",
-            "nationalTeamId": 8361,
-            "rankings": null
-          },
-          {
-            "id": 1580952,
-            "age": 20,
-            "name": "Vitor Reis",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "22",
-            "countryName": "Brazil",
-            "countryCode": "BRA",
-            "marketValue": 40784433,
-            "firstName": "Vitor",
-            "lastName": "Reis",
-            "nationalTeamId": 8256,
-            "rankings": null
-          },
-          {
-            "id": 1726962,
-            "age": 17,
-            "name": "Floyd Samba",
-            "usualPlayingPositionId": 2,
-            "shirtNumber": "75",
-            "countryName": "England",
-            "countryCode": "ENG",
-            "firstName": "Floyd",
-            "lastName": "Samba",
-            "nationalTeamId": 8491,
-            "rankings": null
-          },
-          {
-            "id": 239219,
-            "age": 32,
-            "name": "Mateo Kovačić",
-            "usualPlayingPositionId": 2,
-            "shirtNumber": "8",
-            "countryName": "Croatia",
-            "countryCode": "CRO",
-            "marketValue": 6074649,
-            "firstName": "Mateo",
-            "lastName": "Kovačić",
-            "nationalTeamId": 10155,
-            "rankings": null
-          },
-          {
-            "id": 815006,
-            "age": 26,
-            "name": "Phil Foden",
-            "usualPlayingPositionId": 2,
-            "shirtNumber": "47",
-            "countryName": "England",
-            "countryCode": "ENG",
-            "marketValue": 63414204,
-            "firstName": "Phil",
-            "lastName": "Foden",
-            "nationalTeamId": 8491,
-            "rankings": null
-          },
-          {
-            "id": 965764,
-            "age": 26,
-            "name": "Iliman Ndiaye",
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "7",
-            "countryName": "Senegal",
-            "countryCode": "SEN",
-            "marketValue": 71236064,
-            "firstName": "Iliman",
-            "lastName": "Ndiaye",
-            "nationalTeamId": 6395,
-            "rankings": null
-          },
-          {
-            "id": 942368,
-            "age": 24,
-            "name": "Jérémy Doku",
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "11",
-            "countryName": "Belgium",
-            "countryCode": "BEL",
-            "marketValue": 79205637,
-            "firstName": "Jérémy",
-            "lastName": "Doku",
-            "nationalTeamId": 8263,
-            "rankings": null
-          },
-          {
-            "id": 1680328,
-            "age": 18,
-            "name": "Ryan McAidoo",
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "56",
-            "countryName": "England",
-            "countryCode": "ENG",
-            "marketValue": 14061399,
-            "firstName": "Ryan",
-            "lastName": "McAidoo",
-            "nationalTeamId": 8491,
-            "rankings": null
-          }
-        ],
         "unavailable": [
           {
             "id": 933576,
@@ -1340,18 +1170,8 @@
             "nationalTeamId": 6714
           }
         ],
-        "averageStarterAge": 24.6,
-        "totalStarterMarketValue": 962286170,
-        "lastMatch": {
-          "matchId": 6106256,
-          "homeTeamId": 8456,
-          "awayTeamId": 9875,
-          "homeTeamName": "Manchester City",
-          "awayTeamName": "Napoli",
-          "homeScore": 2,
-          "awayScore": 2,
-          "matchDate": "2026-11-24T21:00:00"
-        }
+        "averageStarterAge": 25.2,
+        "totalStarterMarketValue": 957074335
       },
       "awayTeam": {
         "id": 8463,
@@ -1500,7 +1320,6 @@
             "positionId": 64,
             "usualPlayingPositionId": 2,
             "shirtNumber": "4",
-            "isCaptain": true,
             "countryName": "Wales",
             "countryCode": "WAL",
             "horizontalLayout": {
@@ -1671,134 +1490,6 @@
           "usualPlayingPositionId": null,
           "isCoach": true
         },
-        "subs": [
-          {
-            "id": 432435,
-            "age": 31,
-            "name": "Michael Zetterer",
-            "usualPlayingPositionId": 0,
-            "shirtNumber": "16",
-            "countryName": "Germany",
-            "countryCode": "GER",
-            "marketValue": 2696610,
-            "firstName": "Michael",
-            "lastName": "Zetterer",
-            "nationalTeamId": 8570,
-            "rankings": null
-          },
-          {
-            "id": 861805,
-            "age": 27,
-            "name": "Jaka Bijol",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "15",
-            "countryName": "Slovenia",
-            "countryCode": "SVN",
-            "marketValue": 23468249,
-            "firstName": "Jaka",
-            "lastName": "Bijol",
-            "nationalTeamId": 5787,
-            "rankings": null
-          },
-          {
-            "id": 717174,
-            "age": 29,
-            "name": "Joe Rodon",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "6",
-            "countryName": "Wales",
-            "countryCode": "WAL",
-            "marketValue": 20033359,
-            "firstName": "Joe",
-            "lastName": "Rodon",
-            "nationalTeamId": 5790,
-            "rankings": null
-          },
-          {
-            "id": 1092403,
-            "age": 26,
-            "name": "Melvin Bard",
-            "usualPlayingPositionId": 1,
-            "shirtNumber": "26",
-            "countryName": "France",
-            "countryCode": "FRA",
-            "marketValue": 12248973,
-            "firstName": "Melvin",
-            "lastName": "Bard",
-            "nationalTeamId": 6723,
-            "rankings": null
-          },
-          {
-            "id": 881735,
-            "age": 28,
-            "name": "Anton Stach",
-            "usualPlayingPositionId": 2,
-            "shirtNumber": "18",
-            "countryName": "Germany",
-            "countryCode": "GER",
-            "marketValue": 38630151,
-            "firstName": "Anton",
-            "lastName": "Stach",
-            "nationalTeamId": 8570,
-            "rankings": null
-          },
-          {
-            "id": 952322,
-            "age": 26,
-            "name": "Brenden Aaronson",
-            "usualPlayingPositionId": 2,
-            "shirtNumber": "11",
-            "countryName": "USA",
-            "countryCode": "USA",
-            "marketValue": 25270962,
-            "firstName": "Brenden",
-            "lastName": "Aaronson",
-            "nationalTeamId": 6713,
-            "rankings": null
-          },
-          {
-            "id": 717176,
-            "age": 29,
-            "name": "Daniel James",
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "7",
-            "countryName": "Wales",
-            "countryCode": "WAL",
-            "marketValue": 11789560,
-            "firstName": "Daniel",
-            "lastName": "James",
-            "nationalTeamId": 5790,
-            "rankings": null
-          },
-          {
-            "id": 494417,
-            "age": 29,
-            "name": "Harry Wilson",
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "10",
-            "countryName": "Wales",
-            "countryCode": "WAL",
-            "marketValue": 23283948,
-            "firstName": "Harry",
-            "lastName": "Wilson",
-            "nationalTeamId": 5790,
-            "rankings": null
-          },
-          {
-            "id": 861197,
-            "age": 27,
-            "name": "Lukas Nmecha",
-            "usualPlayingPositionId": 3,
-            "shirtNumber": "14",
-            "countryName": "Germany",
-            "countryCode": "GER",
-            "marketValue": 8424982,
-            "firstName": "Lukas",
-            "lastName": "Nmecha",
-            "nationalTeamId": 8570,
-            "rankings": null
-          }
-        ],
         "unavailable": [
           {
             "id": 1344677,
@@ -1819,17 +1510,7 @@
           }
         ],
         "averageStarterAge": 27.3,
-        "totalStarterMarketValue": 310243156,
-        "lastMatch": {
-          "matchId": 5795531,
-          "homeTeamId": 8463,
-          "awayTeamId": 8669,
-          "homeTeamName": "Leeds United",
-          "awayTeamName": "Coventry City",
-          "homeScore": 3,
-          "awayScore": 0,
-          "matchDate": "2026-11-28T16:00:00"
-        }
+        "totalStarterMarketValue": 310243156
       }
     },
     "hasPlayoff": false,

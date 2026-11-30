@@ -467,10 +467,12 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
+                "7",
+                "away_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -482,7 +484,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Marseille have scored in their last 4 home matches."
+              "defaultText": "Marseille have scored in their last 7 matches and Celta Vigo have scored in their last 4 matches."
             },
             {
               "OddsType": "ou",
@@ -495,7 +497,7 @@
                 "away_team",
                 "3",
                 "5",
-                "7"
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -506,17 +508,19 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Marseille have scored 5 goals in their last 3 matches, while Celta Vigo have scored 7."
+              "defaultText": "Marseille have scored 5 goals in their last 3 matches, while Celta Vigo have scored 3."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't drawn in their last {2} matches and {1} in their last {3}.",
+              "TextTemplateId": "draw_streak_both",
               "StatValues": [
                 "home_team",
-                "12"
+                "away_team",
+                "12",
+                "4"
               ],
               "DefaultLabels": [
                 "1x",
@@ -529,7 +533,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Marseille haven't drawn in their last 12 matches."
+              "defaultText": "Marseille haven't drawn in their last 12 matches and Celta Vigo in their last 4."
             }
           ]
         },

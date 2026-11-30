@@ -439,11 +439,17 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
+              "TextTemplateId": "team_form_both",
               "StatValues": [
+                "home_team",
+                "2",
+                "1",
+                "2",
                 "away_team",
-                "6"
+                "1",
+                "1",
+                "3"
               ],
               "DefaultLabels": [
                 "1",
@@ -455,8 +461,8 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Sparta Prague haven't won a match in 6 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Salzburg have 2W, 1D, 2L in five matches while Sparta Prague have 1W, 1D, 3L."
             },
             {
               "OddsType": "bts",
@@ -483,13 +489,14 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
-                "1.33"
+                "3",
+                "3",
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -500,17 +507,23 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Salzburg have an average of 1 goals in their last three matches and Sparta Prague have an average of 1.33."
+              "defaultText": "Salzburg have scored 3 goals in their last 3 matches, while Sparta Prague have scored 6."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
+              "TextTemplateId": "team_form_both",
               "StatValues": [
+                "home_team",
+                "2",
+                "1",
+                "2",
                 "away_team",
-                "6"
+                "1",
+                "1",
+                "3"
               ],
               "DefaultLabels": [
                 "1x",
@@ -522,8 +535,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Sparta Prague haven't won a match in 6 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Salzburg have 2W, 1D, 2L in five matches while Sparta Prague have 1W, 1D, 3L."
             }
           ]
         },
@@ -556,13 +569,13 @@
       "windDirectionCardinal": "WSW",
       "iconCode": 14,
       "relativeHumidity": 89,
-      "precipChance": 45,
-      "precipitation": 0.2,
-      "snow": 0.2,
-      "cloudCover": 58,
-      "description": "Snow Showers",
+      "precipChance": 32,
+      "precipitation": 0.1,
+      "snow": 0.1,
+      "cloudCover": 64,
+      "description": "Few Snow Showers",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T08:00:34Z",
+      "lastUpdated": "2026-11-29T20:00:31Z",
       "localizedKey": "weather_condition_snowy",
       "defaultTitle": "Snowy"
     },
@@ -654,18 +667,6 @@
         "id": 10247,
         "name": "Sparta Prague",
         "unavailable": [
-          {
-            "id": 1559847,
-            "name": "Adam Sevínsky",
-            "unavailability": {
-              "injuryId": 6,
-              "lastUpdated": "2026-11-29T18:29:46Z",
-              "type": "injury",
-              "expectedReturn": "Late December 2026"
-            },
-            "firstName": "Adam",
-            "lastName": "Sevínsky"
-          },
           {
             "id": 1215062,
             "name": "Matěj Ryneš",
