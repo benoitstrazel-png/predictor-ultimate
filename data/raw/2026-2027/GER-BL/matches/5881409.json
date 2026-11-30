@@ -159,11 +159,13 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
-                "7"
+                "8",
+                "away_team",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -174,7 +176,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Freiburg have scored in their last 7 home matches."
+              "defaultText": "Freiburg have scored in their last 8 matches and Mainz 05 have scored in their last 4 matches."
             },
             {
               "OddsType": "ou",
@@ -187,7 +189,7 @@
                 "away_team",
                 "3",
                 "5",
-                "3"
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -198,17 +200,17 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Freiburg have scored 5 goals in their last 3 matches, while Mainz 05 have scored 3."
+              "defaultText": "Freiburg have scored 5 goals in their last 3 matches, while Mainz 05 have scored 4."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
+              "TextTemplateId": "draw_streak_team",
               "StatValues": [
                 "away_team",
-                "5"
+                "12"
               ],
               "DefaultLabels": [
                 "1x",
@@ -220,8 +222,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Mainz 05 haven't won a match in 5 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Mainz 05 haven't drawn in their last 12 matches."
             }
           ]
         },
@@ -264,6 +266,18 @@
         "id": 8358,
         "name": "Freiburg",
         "unavailable": [
+          {
+            "id": 1281108,
+            "name": "Jordy Makengo",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T20:43:40Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Jordy",
+            "lastName": "Makengo"
+          },
           {
             "id": 848666,
             "name": "Florent Muslija",

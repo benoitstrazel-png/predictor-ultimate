@@ -180,13 +180,14 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "0.67",
-                "1.67"
+                "3",
+                "4",
+                "5"
               ],
               "DefaultLabels": [
                 "yes",
@@ -197,17 +198,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Borussia Mönchengladbach have an average of 0.67 goals in their last three matches and Freiburg have an average of 1.67."
+              "defaultText": "Borussia Mönchengladbach have scored 4 goals in their last 3 matches, while Freiburg have scored 5."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
                 "away_team",
-                "12"
+                "home_team",
+                "8",
+                "5",
+                "3"
               ],
               "DefaultLabels": [
                 "1x",
@@ -220,7 +224,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Freiburg haven't drawn in their last 12 matches."
+              "defaultText": "Freiburg haven't lost to Borussia Mönchengladbach in their last 8 meetings (5W, 3D)."
             }
           ]
         },
@@ -341,6 +345,18 @@
         "id": 8358,
         "name": "Freiburg",
         "unavailable": [
+          {
+            "id": 1281108,
+            "name": "Jordy Makengo",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T20:43:40Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Jordy",
+            "lastName": "Makengo"
+          },
           {
             "id": 848666,
             "name": "Florent Muslija",

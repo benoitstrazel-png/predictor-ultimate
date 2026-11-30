@@ -131,11 +131,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} have lost their last {1} matches.",
+              "TextTemplateId": "bad_form_team",
               "StatValues": [
                 "away_team",
-                "7"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -148,17 +148,19 @@
                 "label_2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Union Berlin haven't won a match in 7 attempts."
+              "defaultText": "Union Berlin have lost their last 4 matches."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} haven't scored away for {1} matches.",
-              "TextTemplateId": "goalless_away",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "3"
+                "1.33",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -168,18 +170,20 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Union Berlin haven't scored away for 3 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Borussia Mönchengladbach have an average of 1.33 goals in their last three matches and Union Berlin have an average of 0.67."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} haven't scored away for {1} matches.",
-              "TextTemplateId": "goalless_away",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "3"
+                "1.33",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -189,8 +193,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Union Berlin haven't scored away for 3 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Borussia Mönchengladbach have an average of 1.33 goals in their last three matches and Union Berlin have an average of 0.67."
             },
             {
               "OddsType": "dc",
@@ -200,7 +204,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "away_team",
-                "7"
+                "8"
               ],
               "DefaultLabels": [
                 "1x",
@@ -213,7 +217,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Union Berlin haven't won a match in 7 attempts."
+              "defaultText": "Union Berlin haven't won a match in 8 attempts."
             }
           ]
         },

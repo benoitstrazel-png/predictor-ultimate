@@ -435,11 +435,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} have lost their last {1} matches.",
+              "TextTemplateId": "bad_form_team",
               "StatValues": [
                 "home_team",
-                "6"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -452,17 +452,19 @@
                 "label_2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Angers haven't won a match in 6 attempts."
+              "defaultText": "Angers have lost their last 4 matches."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} haven't scored in their last {1} matches.",
-              "TextTemplateId": "goalless_team",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
-                "4"
+                "away_team",
+                "0.67",
+                "1.33"
               ],
               "DefaultLabels": [
                 "yes",
@@ -472,18 +474,20 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Angers haven't scored in their last 4 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Angers have an average of 0.67 goals in their last three matches and Strasbourg have an average of 1.33."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} haven't scored in their last {1} matches.",
-              "TextTemplateId": "goalless_team",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
-                "4"
+                "away_team",
+                "0.67",
+                "1.33"
               ],
               "DefaultLabels": [
                 "yes",
@@ -493,8 +497,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Angers haven't scored in their last 4 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Angers have an average of 0.67 goals in their last three matches and Strasbourg have an average of 1.33."
             },
             {
               "OddsType": "dc",
@@ -504,7 +508,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "6"
+                "7"
               ],
               "DefaultLabels": [
                 "1x",
@@ -517,7 +521,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Angers haven't won a match in 6 attempts."
+              "defaultText": "Angers haven't won a match in 7 attempts."
             }
           ]
         },
@@ -546,17 +550,17 @@
     },
     "weather": {
       "temperature": 6,
-      "windSpeed": 3,
-      "windDirectionCardinal": "SW",
+      "windSpeed": 4,
+      "windDirectionCardinal": "W",
       "iconCode": 11,
-      "relativeHumidity": 92,
-      "precipChance": 30,
-      "precipitation": 0.1,
+      "relativeHumidity": 90,
+      "precipChance": 42,
+      "precipitation": 0.2,
       "snow": 0,
-      "cloudCover": 71,
-      "description": "Few Showers",
+      "cloudCover": 52,
+      "description": "Showers",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T20:00:24Z",
+      "lastUpdated": "2026-11-29T20:00:25Z",
       "localizedKey": "weather_condition_light_rain",
       "defaultTitle": "Light Rain"
     },

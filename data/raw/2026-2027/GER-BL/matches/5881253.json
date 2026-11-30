@@ -272,36 +272,6 @@
         ],
         [
           {
-            "result": -1,
-            "resultString": "L",
-            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8456.png",
-            "linkToMatch": "/matches/manchester-city-vs-rb-leipzig/80y7706#6106322",
-            "date": {
-              "utcTime": "2026-11-04T20:00:00.000Z"
-            },
-            "teamPageUrl": "/teams/8456/overview/manchester-city",
-            "tooltipText": {
-              "utcTime": "2026-11-04T20:00:00.000Z",
-              "homeTeam": "RB Leipzig",
-              "homeTeamId": 178475,
-              "homeScore": "2",
-              "awayTeam": "Manchester City",
-              "awayTeamId": 8456,
-              "awayScore": "3"
-            },
-            "score": "2 - 3",
-            "home": {
-              "id": "178475",
-              "name": "RB Leipzig",
-              "isOurTeam": true
-            },
-            "away": {
-              "id": "8456",
-              "name": "Manchester City",
-              "isOurTeam": false
-            }
-          },
-          {
             "result": 1,
             "resultString": "W",
             "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8406.png",
@@ -420,6 +390,36 @@
               "name": "Lens",
               "isOurTeam": false
             }
+          },
+          {
+            "result": 0,
+            "resultString": "D",
+            "imageUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/8358.png",
+            "linkToMatch": "/matches/freiburg-vs-rb-leipzig/80nandr#5881235",
+            "date": {
+              "utcTime": "2026-11-29T14:30:00.000Z"
+            },
+            "teamPageUrl": "/teams/8358/overview/freiburg",
+            "tooltipText": {
+              "utcTime": "2026-11-29T14:30:00.000Z",
+              "homeTeam": "Freiburg",
+              "homeTeamId": 8358,
+              "homeScore": "2",
+              "awayTeam": "RB Leipzig",
+              "awayTeamId": 178475,
+              "awayScore": "2"
+            },
+            "score": "2 - 2",
+            "home": {
+              "id": "8358",
+              "name": "Freiburg",
+              "isOurTeam": false
+            },
+            "away": {
+              "id": "178475",
+              "name": "RB Leipzig",
+              "isOurTeam": true
+            }
           }
         ]
       ],
@@ -464,7 +464,7 @@
               "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
-                "4",
+                "5",
                 "away_team",
                 "12"
               ],
@@ -477,7 +477,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "1. FC Köln have scored in their last 4 matches and RB Leipzig have scored in their last 12 matches."
+              "defaultText": "1. FC Köln have scored in their last 5 matches and RB Leipzig have scored in their last 12 matches."
             },
             {
               "OddsType": "ou",
@@ -487,7 +487,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "away_team",
-                "12",
+                "10",
                 "3"
               ],
               "DefaultLabels": [
@@ -499,17 +499,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "RB Leipzig have scored 12 goals in their last 3 matches."
+              "defaultText": "RB Leipzig have scored 10 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
                 "away_team",
-                "12"
+                "home_team",
+                "5",
+                "4",
+                "1"
               ],
               "DefaultLabels": [
                 "1x",
@@ -522,7 +525,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "RB Leipzig haven't drawn in their last 12 matches."
+              "defaultText": "RB Leipzig haven't lost to 1. FC Köln in their last 5 meetings (4W, 1D)."
             }
           ]
         },
@@ -556,18 +559,18 @@
       }
     },
     "weather": {
-      "temperature": 3,
-      "windSpeed": 4,
-      "windDirectionCardinal": "SW",
+      "temperature": 2,
+      "windSpeed": 3,
+      "windDirectionCardinal": "W",
       "iconCode": 11,
-      "relativeHumidity": 77,
-      "precipChance": 43,
-      "precipitation": 0.2,
+      "relativeHumidity": 76,
+      "precipChance": 38,
+      "precipitation": 0.1,
       "snow": 0,
-      "cloudCover": 59,
+      "cloudCover": 70,
       "description": "Showers",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-29T03:00:17Z",
+      "lastUpdated": "2026-11-30T03:00:19Z",
       "localizedKey": "weather_condition_light_rain",
       "defaultTitle": "Light Rain"
     },

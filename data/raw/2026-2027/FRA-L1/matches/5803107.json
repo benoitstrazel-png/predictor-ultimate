@@ -140,9 +140,9 @@
                 "1",
                 "2",
                 "away_team",
+                "1",
                 "2",
-                "2",
-                "1"
+                "2"
               ],
               "DefaultLabels": [
                 "1",
@@ -155,7 +155,7 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Troyes have 2W, 1D, 2L in five matches while Lorient have 2W, 2D, 1L."
+              "defaultText": "Troyes have 2W, 1D, 2L in five matches while Lorient have 1W, 2D, 2L."
             },
             {
               "OddsType": "bts",
@@ -182,14 +182,13 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "5",
-                "3"
+                "1.33",
+                "1"
               ],
               "DefaultLabels": [
                 "yes",
@@ -200,17 +199,16 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Troyes have scored 5 goals in their last 3 matches, while Lorient have scored 3."
+              "defaultText": "Troyes have an average of 1.33 goals in their last three matches and Lorient have an average of 1."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} and {1} have not drawn any of their last {2} matches against each other.",
-              "TextTemplateId": "h2h_no_draws_v2",
+              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
+              "TextTemplateId": "draw_streak_team",
               "StatValues": [
                 "home_team",
-                "away_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -224,7 +222,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Troyes and Lorient have not drawn any of their last 4 matches against each other."
+              "defaultText": "Troyes haven't drawn in their last 4 matches."
             }
           ]
         },

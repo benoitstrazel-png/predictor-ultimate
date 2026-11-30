@@ -132,14 +132,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
-              "TextTemplateId": "h2h_undefeated",
+              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
+              "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "away_team",
-                "3",
-                "1",
-                "2"
+                "6"
               ],
               "DefaultLabels": [
                 "1",
@@ -151,20 +148,21 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Rennes haven't lost to Toulouse in their last 3 meetings (1W, 2D)."
+              "Icon": "poll_stat_down",
+              "defaultText": "Rennes haven't won a match in 6 attempts."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
-                "1.33"
+                "3",
+                "4",
+                "7"
               ],
               "DefaultLabels": [
                 "yes",
@@ -175,19 +173,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Rennes have an average of 1 goals in their last three matches and Toulouse have an average of 1.33."
+              "defaultText": "Rennes have scored 4 goals in their last 3 matches, while Toulouse have scored 7."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1",
-                "1.33"
+                "3",
+                "4",
+                "7"
               ],
               "DefaultLabels": [
                 "yes",
@@ -198,7 +197,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Rennes have an average of 1 goals in their last three matches and Toulouse have an average of 1.33."
+              "defaultText": "Rennes have scored 4 goals in their last 3 matches, while Toulouse have scored 7."
             },
             {
               "OddsType": "dc",
@@ -208,7 +207,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "1x",
@@ -221,7 +220,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Rennes haven't won a match in 5 attempts."
+              "defaultText": "Rennes haven't won a match in 6 attempts."
             }
           ]
         },
@@ -259,13 +258,25 @@
         "name": "Rennes",
         "unavailable": [
           {
+            "id": 1553515,
+            "name": "Djaoui Cissé",
+            "unavailability": {
+              "injuryId": 6,
+              "lastUpdated": "2026-11-29T11:26:25Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Djaoui",
+            "lastName": "Cissé"
+          },
+          {
             "id": 279714,
             "name": "Brice Samba",
             "unavailability": {
               "injuryId": 31,
-              "lastUpdated": "2026-11-28T17:06:04Z",
+              "lastUpdated": "2026-11-29T10:48:00Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Brice",
             "lastName": "Samba"
@@ -275,24 +286,12 @@
             "name": "Mahdi Camara",
             "unavailability": {
               "injuryId": 30,
-              "lastUpdated": "2026-11-28T17:06:16Z",
+              "lastUpdated": "2026-11-29T10:48:04Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Mahdi",
             "lastName": "Camara"
-          },
-          {
-            "id": 562719,
-            "name": "Valentin Rongier",
-            "unavailability": {
-              "injuryId": 69,
-              "lastUpdated": "2026-11-28T17:06:11Z",
-              "type": "injury",
-              "expectedReturn": "Doubtful"
-            },
-            "firstName": "Valentin",
-            "lastName": "Rongier"
           }
         ]
       },
@@ -331,7 +330,7 @@
       "summary": [
         13,
         6,
-        11
+        12
       ],
       "matches": [
         {
@@ -350,9 +349,17 @@
           },
           "status": {
             "utcTime": "2026-11-29T16:15:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "3 - 2",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {

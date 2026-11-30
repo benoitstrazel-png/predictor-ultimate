@@ -435,17 +435,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
-              "TextTemplateId": "team_form_both",
+              "DefaultTemplate": "{0} have won their last {1} matches.",
+              "TextTemplateId": "good_form_team",
               "StatValues": [
                 "home_team",
-                "3",
-                "1",
-                "1",
-                "away_team",
-                "2",
-                "1",
-                "2"
+                "4"
               ],
               "DefaultLabels": [
                 "1",
@@ -457,8 +451,8 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_teams",
-              "defaultText": "Brest have 3W, 1D, 1L in five matches while Troyes have 2W, 1D, 2L."
+              "Icon": "poll_stat_up",
+              "defaultText": "Brest have won their last 4 matches."
             },
             {
               "OddsType": "bts",
@@ -468,30 +462,6 @@
               "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "4"
-              ],
-              "DefaultLabels": [
-                "yes",
-                "no"
-              ],
-              "LabelTemplates": [
-                "label_yes",
-                "label_no"
-              ],
-              "Icon": "poll_goal",
-              "defaultText": "Brest have scored in their last 4 home matches."
-            },
-            {
-              "OddsType": "ou",
-              "DefaultLabel": "Will there be more than 2.5 goals?",
-              "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
-              "StatValues": [
-                "home_team",
-                "away_team",
-                "3",
-                "5",
                 "5"
               ],
               "DefaultLabels": [
@@ -503,16 +473,42 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Brest have scored 5 goals in their last 3 matches, while Troyes have scored 5."
+              "defaultText": "Brest have scored in their last 5 home matches."
+            },
+            {
+              "OddsType": "ou",
+              "DefaultLabel": "Will there be more than 2.5 goals?",
+              "TextLabelId": "over_under",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
+              "StatValues": [
+                "home_team",
+                "away_team",
+                "3",
+                "4",
+                "4"
+              ],
+              "DefaultLabels": [
+                "yes",
+                "no"
+              ],
+              "LabelTemplates": [
+                "label_yes",
+                "label_no"
+              ],
+              "Icon": "poll_goal",
+              "defaultText": "Brest have scored 4 goals in their last 3 matches, while Troyes have scored 4."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't drawn in their last {2} matches and {1} in their last {3}.",
+              "TextTemplateId": "draw_streak_both",
               "StatValues": [
                 "home_team",
+                "away_team",
+                "5",
                 "4"
               ],
               "DefaultLabels": [
@@ -526,7 +522,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Brest haven't drawn in their last 4 matches."
+              "defaultText": "Brest haven't drawn in their last 5 matches and Troyes in their last 4."
             }
           ]
         },
@@ -554,20 +550,20 @@
       }
     },
     "weather": {
-      "temperature": 7,
+      "temperature": 8,
       "windSpeed": 5,
-      "windDirectionCardinal": "SSW",
-      "iconCode": 29,
-      "relativeHumidity": 90,
-      "precipChance": 24,
-      "precipitation": 0,
+      "windDirectionCardinal": "SW",
+      "iconCode": 11,
+      "relativeHumidity": 91,
+      "precipChance": 45,
+      "precipitation": 0.4,
       "snow": 0,
-      "cloudCover": 56,
-      "description": "Partly Cloudy",
+      "cloudCover": 55,
+      "description": "Showers",
       "apiUsed": "forecast",
-      "lastUpdated": "2026-11-28T20:00:24Z",
-      "localizedKey": "weather_condition_partly_cloudy",
-      "defaultTitle": "Partly Cloudy"
+      "lastUpdated": "2026-11-29T20:00:25Z",
+      "localizedKey": "weather_condition_light_rain",
+      "defaultTitle": "Light Rain"
     },
     "lineup": {
       "matchId": 5803020,

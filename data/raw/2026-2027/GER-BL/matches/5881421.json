@@ -163,7 +163,7 @@
               "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -174,7 +174,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Werder Bremen have scored in their last 5 home matches."
+              "defaultText": "Werder Bremen have scored in their last 6 home matches."
             },
             {
               "OddsType": "ou",
@@ -186,8 +186,8 @@
                 "home_team",
                 "away_team",
                 "3",
-                "6",
-                "4"
+                "7",
+                "2"
               ],
               "DefaultLabels": [
                 "yes",
@@ -198,17 +198,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Werder Bremen have scored 6 goals in their last 3 matches, while Bayern München have scored 4."
+              "defaultText": "Werder Bremen have scored 7 goals in their last 3 matches, while Bayern München have scored 2."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
+                "away_team",
                 "home_team",
-                "5"
+                "5",
+                "4",
+                "1"
               ],
               "DefaultLabels": [
                 "1x",
@@ -221,7 +224,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Werder Bremen haven't drawn in their last 5 matches."
+              "defaultText": "Bayern München haven't lost to Werder Bremen in their last 5 meetings (4W, 1D)."
             }
           ]
         },
@@ -366,6 +369,18 @@
         "id": 9823,
         "name": "Bayern München",
         "unavailable": [
+          {
+            "id": 526827,
+            "name": "Konrad Laimer",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T18:13:18Z",
+              "type": "injury",
+              "expectedReturn": "Late January 2027"
+            },
+            "firstName": "Konrad",
+            "lastName": "Laimer"
+          },
           {
             "id": 1156141,
             "name": "Jamal Musiala",

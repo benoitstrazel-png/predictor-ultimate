@@ -163,7 +163,7 @@
               "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -174,17 +174,19 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Borussia Dortmund have scored in their last 5 home matches."
+              "defaultText": "Borussia Dortmund have scored in their last 6 home matches."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} haven't scored away for {1} matches.",
-              "TextTemplateId": "goalless_away",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "3"
+                "1",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -194,8 +196,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Union Berlin haven't scored away for 3 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Borussia Dortmund have an average of 1 goals in their last three matches and Union Berlin have an average of 0.67."
             },
             {
               "OddsType": "dc",
@@ -205,7 +207,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "away_team",
-                "7"
+                "8"
               ],
               "DefaultLabels": [
                 "1x",
@@ -218,7 +220,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Union Berlin haven't won a match in 7 attempts."
+              "defaultText": "Union Berlin haven't won a match in 8 attempts."
             }
           ]
         },
@@ -261,6 +263,18 @@
         "id": 9789,
         "name": "Borussia Dortmund",
         "unavailable": [
+          {
+            "id": 1536436,
+            "name": "Konstantinos Karetsas",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-30T10:08:17Z",
+              "type": "injury",
+              "expectedReturn": "Doubtful"
+            },
+            "firstName": "Konstantinos",
+            "lastName": "Karetsas"
+          },
           {
             "id": 1761151,
             "name": "Samuele Inácio",

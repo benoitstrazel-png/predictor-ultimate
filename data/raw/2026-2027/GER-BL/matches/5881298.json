@@ -176,11 +176,13 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} haven't scored away for {1} matches.",
-              "TextTemplateId": "goalless_away",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "3"
+                "1.67",
+                "0.67"
               ],
               "DefaultLabels": [
                 "yes",
@@ -190,8 +192,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Union Berlin haven't scored away for 3 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Eintracht Frankfurt have an average of 1.67 goals in their last three matches and Union Berlin have an average of 0.67."
             },
             {
               "OddsType": "dc",
@@ -201,7 +203,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "away_team",
-                "7"
+                "8"
               ],
               "DefaultLabels": [
                 "1x",
@@ -214,7 +216,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Union Berlin haven't won a match in 7 attempts."
+              "defaultText": "Union Berlin haven't won a match in 8 attempts."
             }
           ]
         },
@@ -257,6 +259,18 @@
         "id": 9810,
         "name": "Eintracht Frankfurt",
         "unavailable": [
+          {
+            "id": 1367924,
+            "name": "Can Uzun",
+            "unavailability": {
+              "injuryId": 92,
+              "lastUpdated": "2026-11-30T10:09:43Z",
+              "type": "injury",
+              "expectedReturn": "Doubtful"
+            },
+            "firstName": "Can",
+            "lastName": "Uzun"
+          },
           {
             "id": 1083717,
             "name": "Jessic Ngankam",

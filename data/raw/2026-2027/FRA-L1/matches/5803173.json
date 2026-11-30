@@ -136,9 +136,9 @@
               "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
+                "2",
+                "2",
                 "1",
-                "2",
-                "2",
                 "away_team",
                 "2",
                 "1",
@@ -155,16 +155,19 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Le Mans have 1W, 2D, 2L in five matches while Troyes have 2W, 1D, 2L."
+              "defaultText": "Le Mans have 2W, 2D, 1L in five matches while Troyes have 2W, 1D, 2L."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} haven't scored away for {1} matches.",
-              "TextTemplateId": "goalless_away",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
+                "home_team",
                 "away_team",
+                "3",
+                "6",
                 "4"
               ],
               "DefaultLabels": [
@@ -175,8 +178,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Troyes haven't scored away for 4 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Le Mans have scored 6 goals in their last 3 matches, while Troyes have scored 4."
             },
             {
               "OddsType": "ou",
@@ -188,8 +191,8 @@
                 "home_team",
                 "away_team",
                 "3",
-                "4",
-                "5"
+                "6",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -200,23 +203,17 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Le Mans have scored 4 goals in their last 3 matches, while Troyes have scored 5."
+              "defaultText": "Le Mans have scored 6 goals in their last 3 matches, while Troyes have scored 4."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
-              "TextTemplateId": "team_form_both",
+              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
+              "TextTemplateId": "draw_streak_team",
               "StatValues": [
-                "home_team",
-                "1",
-                "2",
-                "2",
                 "away_team",
-                "2",
-                "1",
-                "2"
+                "4"
               ],
               "DefaultLabels": [
                 "1x",
@@ -229,7 +226,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Le Mans have 1W, 2D, 2L in five matches while Troyes have 2W, 1D, 2L."
+              "defaultText": "Troyes haven't drawn in their last 4 matches."
             }
           ]
         },

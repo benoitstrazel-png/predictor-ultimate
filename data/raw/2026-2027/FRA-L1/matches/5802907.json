@@ -156,11 +156,13 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
-                "5"
+                "12",
+                "away_team",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -171,7 +173,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Paris Saint-Germain have scored in their last 5 home matches."
+              "defaultText": "Paris Saint-Germain have scored in their last 12 matches and Rennes have scored in their last 4 matches."
             },
             {
               "OddsType": "ou",
@@ -183,8 +185,8 @@
                 "home_team",
                 "away_team",
                 "3",
-                "6",
-                "3"
+                "7",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -195,7 +197,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Paris Saint-Germain have scored 6 goals in their last 3 matches, while Rennes have scored 3."
+              "defaultText": "Paris Saint-Germain have scored 7 goals in their last 3 matches, while Rennes have scored 4."
             },
             {
               "OddsType": "dc",
@@ -205,7 +207,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "away_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "1x",
@@ -218,7 +220,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Rennes haven't won a match in 5 attempts."
+              "defaultText": "Rennes haven't won a match in 6 attempts."
             }
           ]
         },
@@ -638,13 +640,25 @@
         "name": "Rennes",
         "unavailable": [
           {
+            "id": 1553515,
+            "name": "Djaoui Cissé",
+            "unavailability": {
+              "injuryId": 6,
+              "lastUpdated": "2026-11-29T11:26:25Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Djaoui",
+            "lastName": "Cissé"
+          },
+          {
             "id": 279714,
             "name": "Brice Samba",
             "unavailability": {
               "injuryId": 31,
-              "lastUpdated": "2026-11-28T17:06:04Z",
+              "lastUpdated": "2026-11-29T10:48:00Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Brice",
             "lastName": "Samba"
@@ -654,24 +668,12 @@
             "name": "Mahdi Camara",
             "unavailability": {
               "injuryId": 30,
-              "lastUpdated": "2026-11-28T17:06:16Z",
+              "lastUpdated": "2026-11-29T10:48:04Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Mahdi",
             "lastName": "Camara"
-          },
-          {
-            "id": 562719,
-            "name": "Valentin Rongier",
-            "unavailability": {
-              "injuryId": 69,
-              "lastUpdated": "2026-11-28T17:06:11Z",
-              "type": "injury",
-              "expectedReturn": "Doubtful"
-            },
-            "firstName": "Valentin",
-            "lastName": "Rongier"
           }
         ]
       }

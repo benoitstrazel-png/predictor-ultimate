@@ -133,11 +133,17 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have lost their last {1} matches.",
-              "TextTemplateId": "bad_form_team",
+              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
+              "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
-                "5"
+                "1",
+                "0",
+                "4",
+                "away_team",
+                "3",
+                "0",
+                "2"
               ],
               "DefaultLabels": [
                 "1",
@@ -149,18 +155,20 @@
                 "label_x",
                 "label_2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Mainz 05 have lost their last 5 matches."
+              "Icon": "poll_teams",
+              "defaultText": "Mainz 05 have 1W, 0D, 4L in five matches while Augsburg have 3W, 0D, 2L."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
                 "home_team",
-                "4"
+                "4",
+                "away_team",
+                "12"
               ],
               "DefaultLabels": [
                 "yes",
@@ -171,20 +179,18 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Mainz 05 have scored in their last 4 home matches."
+              "defaultText": "Mainz 05 have scored in their last 4 matches and Augsburg have scored in their last 12 matches."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have scored {1} goals in their last {2} matches.",
+              "TextTemplateId": "goals_team",
               "StatValues": [
-                "home_team",
                 "away_team",
-                "3",
-                "3",
-                "6"
+                "9",
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -195,16 +201,18 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Mainz 05 have scored 3 goals in their last 3 matches, while Augsburg have scored 6."
+              "defaultText": "Augsburg have scored 9 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} haven't drawn in their last {2} matches and {1} in their last {3}.",
+              "TextTemplateId": "draw_streak_both",
               "StatValues": [
                 "home_team",
+                "away_team",
+                "12",
                 "5"
               ],
               "DefaultLabels": [
@@ -217,8 +225,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Mainz 05 haven't won a match in 5 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Mainz 05 haven't drawn in their last 12 matches and Augsburg in their last 5."
             }
           ]
         },

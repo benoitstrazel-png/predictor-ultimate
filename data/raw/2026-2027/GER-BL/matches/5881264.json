@@ -131,11 +131,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have won their last {1} matches.",
-              "TextTemplateId": "good_form_team",
+              "DefaultTemplate": "{0} haven't lost in {1} matches.",
+              "TextTemplateId": "undefeated_team",
               "StatValues": [
                 "home_team",
-                "6"
+                "7"
               ],
               "DefaultLabels": [
                 "1",
@@ -148,7 +148,7 @@
                 "label_2"
               ],
               "Icon": "poll_stat_up",
-              "defaultText": "Freiburg have won their last 6 matches."
+              "defaultText": "Freiburg haven't lost in 7 matches."
             },
             {
               "OddsType": "bts",
@@ -196,11 +196,12 @@
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} and {1} have not drawn any of their last {2} matches against each other.",
+              "TextTemplateId": "h2h_no_draws_v2",
               "StatValues": [
                 "home_team",
-                "12"
+                "away_team",
+                "8"
               ],
               "DefaultLabels": [
                 "1x",
@@ -213,7 +214,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Freiburg haven't drawn in their last 12 matches."
+              "defaultText": "Freiburg and VfB Stuttgart have not drawn any of their last 8 matches against each other."
             }
           ]
         },
@@ -256,6 +257,18 @@
         "id": 8358,
         "name": "Freiburg",
         "unavailable": [
+          {
+            "id": 1281108,
+            "name": "Jordy Makengo",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T20:43:40Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Jordy",
+            "lastName": "Makengo"
+          },
           {
             "id": 848666,
             "name": "Florent Muslija",

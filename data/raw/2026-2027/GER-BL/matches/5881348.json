@@ -157,13 +157,11 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
-              "TextTemplateId": "goalstreak_team_both",
+              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
+              "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "12",
-                "away_team",
-                "12"
+                "6"
               ],
               "DefaultLabels": [
                 "yes",
@@ -174,7 +172,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "RB Leipzig have scored in their last 12 matches and Bayern München have scored in their last 12 matches."
+              "defaultText": "RB Leipzig have scored in their last 6 home matches."
             },
             {
               "OddsType": "ou",
@@ -184,7 +182,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "home_team",
-                "12",
+                "10",
                 "3"
               ],
               "DefaultLabels": [
@@ -196,17 +194,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "RB Leipzig have scored 12 goals in their last 3 matches."
+              "defaultText": "RB Leipzig have scored 10 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
+                "away_team",
                 "home_team",
-                "12"
+                "9",
+                "7",
+                "2"
               ],
               "DefaultLabels": [
                 "1x",
@@ -219,7 +220,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "RB Leipzig haven't drawn in their last 12 matches."
+              "defaultText": "Bayern München haven't lost to RB Leipzig in their last 9 meetings (7W, 2D)."
             }
           ]
         },
@@ -304,6 +305,18 @@
         "id": 9823,
         "name": "Bayern München",
         "unavailable": [
+          {
+            "id": 526827,
+            "name": "Konrad Laimer",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T18:13:18Z",
+              "type": "injury",
+              "expectedReturn": "Late January 2027"
+            },
+            "firstName": "Konrad",
+            "lastName": "Laimer"
+          },
           {
             "id": 1156141,
             "name": "Jamal Musiala",

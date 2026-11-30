@@ -133,11 +133,11 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} have won their last {1} matches.",
-              "TextTemplateId": "good_form_team",
+              "DefaultTemplate": "{0} haven't lost in {1} matches.",
+              "TextTemplateId": "undefeated_team",
               "StatValues": [
                 "away_team",
-                "6"
+                "7"
               ],
               "DefaultLabels": [
                 "1",
@@ -150,7 +150,7 @@
                 "label_2"
               ],
               "Icon": "poll_stat_up",
-              "defaultText": "Freiburg have won their last 6 matches."
+              "defaultText": "Freiburg haven't lost in 7 matches."
             },
             {
               "OddsType": "bts",
@@ -162,7 +162,7 @@
                 "home_team",
                 "12",
                 "away_team",
-                "7"
+                "8"
               ],
               "DefaultLabels": [
                 "yes",
@@ -173,7 +173,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "RB Leipzig have scored in their last 12 matches and Freiburg have scored in their last 7 matches."
+              "defaultText": "RB Leipzig have scored in their last 12 matches and Freiburg have scored in their last 8 matches."
             },
             {
               "OddsType": "ou",
@@ -183,7 +183,7 @@
               "TextTemplateId": "goals_team",
               "StatValues": [
                 "home_team",
-                "12",
+                "10",
                 "3"
               ],
               "DefaultLabels": [
@@ -195,19 +195,23 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "RB Leipzig have scored 12 goals in their last 3 matches."
+              "defaultText": "RB Leipzig have scored 10 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {2} matches and {1} in their last {3}.",
-              "TextTemplateId": "draw_streak_both",
+              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
+              "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
+                "3",
+                "1",
+                "1",
                 "away_team",
-                "12",
-                "12"
+                "4",
+                "1",
+                "0"
               ],
               "DefaultLabels": [
                 "1x",
@@ -220,7 +224,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "RB Leipzig haven't drawn in their last 12 matches and Freiburg in their last 12."
+              "defaultText": "RB Leipzig have 3W, 1D, 1L in five matches while Freiburg have 4W, 1D, 0L."
             }
           ]
         },
@@ -306,6 +310,18 @@
         "name": "Freiburg",
         "unavailable": [
           {
+            "id": 1281108,
+            "name": "Jordy Makengo",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T20:43:40Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Jordy",
+            "lastName": "Makengo"
+          },
+          {
             "id": 848666,
             "name": "Florent Muslija",
             "unavailability": {
@@ -335,7 +351,7 @@
     "h2h": {
       "summary": [
         13,
-        6,
+        7,
         5
       ],
       "matches": [
@@ -355,9 +371,17 @@
           },
           "status": {
             "utcTime": "2026-11-29T14:30:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "2 - 2",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {

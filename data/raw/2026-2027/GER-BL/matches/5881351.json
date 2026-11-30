@@ -156,36 +156,10 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
-              "TextTemplateId": "goalstreak_team_both",
+              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
+              "TextTemplateId": "goalstreak_team_home",
               "StatValues": [
                 "home_team",
-                "12",
-                "away_team",
-                "7"
-              ],
-              "DefaultLabels": [
-                "yes",
-                "no"
-              ],
-              "LabelTemplates": [
-                "label_yes",
-                "label_no"
-              ],
-              "Icon": "poll_goal",
-              "defaultText": "Bayern München have scored in their last 12 matches and Freiburg have scored in their last 7 matches."
-            },
-            {
-              "OddsType": "ou",
-              "DefaultLabel": "Will there be more than 2.5 goals?",
-              "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
-              "StatValues": [
-                "home_team",
-                "away_team",
-                "3",
-                "4",
                 "5"
               ],
               "DefaultLabels": [
@@ -197,17 +171,43 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Bayern München have scored 4 goals in their last 3 matches, while Freiburg have scored 5."
+              "defaultText": "Bayern München have scored in their last 5 home matches."
+            },
+            {
+              "OddsType": "ou",
+              "DefaultLabel": "Will there be more than 2.5 goals?",
+              "TextLabelId": "over_under",
+              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
+              "TextTemplateId": "average_goals_last3_both",
+              "StatValues": [
+                "home_team",
+                "away_team",
+                "0.67",
+                "1.67"
+              ],
+              "DefaultLabels": [
+                "yes",
+                "no"
+              ],
+              "LabelTemplates": [
+                "label_yes",
+                "label_no"
+              ],
+              "Icon": "poll_goal",
+              "defaultText": "Bayern München have an average of 0.67 goals in their last three matches and Freiburg have an average of 1.67."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
+                "home_team",
                 "away_team",
-                "12"
+                "8",
+                "7",
+                "1"
               ],
               "DefaultLabels": [
                 "1x",
@@ -220,7 +220,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Freiburg haven't drawn in their last 12 matches."
+              "defaultText": "Bayern München haven't lost to Freiburg in their last 8 meetings (7W, 1D)."
             }
           ]
         },
@@ -257,6 +257,18 @@
         "id": 9823,
         "name": "Bayern München",
         "unavailable": [
+          {
+            "id": 526827,
+            "name": "Konrad Laimer",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T18:13:18Z",
+              "type": "injury",
+              "expectedReturn": "Late January 2027"
+            },
+            "firstName": "Konrad",
+            "lastName": "Laimer"
+          },
           {
             "id": 1156141,
             "name": "Jamal Musiala",
@@ -347,6 +359,18 @@
         "id": 8358,
         "name": "Freiburg",
         "unavailable": [
+          {
+            "id": 1281108,
+            "name": "Jordy Makengo",
+            "unavailability": {
+              "injuryId": 30,
+              "lastUpdated": "2026-11-29T20:43:40Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Jordy",
+            "lastName": "Makengo"
+          },
           {
             "id": 848666,
             "name": "Florent Muslija",

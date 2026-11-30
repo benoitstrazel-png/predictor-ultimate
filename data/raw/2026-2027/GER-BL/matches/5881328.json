@@ -162,11 +162,14 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} home matches.",
-              "TextTemplateId": "goalstreak_team_home",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
-                "6"
+                "away_team",
+                "3",
+                "3",
+                "10"
               ],
               "DefaultLabels": [
                 "yes",
@@ -177,19 +180,18 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Hoffenheim have scored in their last 6 home matches."
+              "defaultText": "Hoffenheim have scored 3 goals in their last 3 matches, while Paderborn have scored 10."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {1} goals in their last {2} matches.",
+              "TextTemplateId": "goals_team",
               "StatValues": [
-                "home_team",
                 "away_team",
-                "1.67",
-                "0.67"
+                "10",
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -200,16 +202,16 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Hoffenheim have an average of 1.67 goals in their last three matches and Paderborn have an average of 0.67."
+              "defaultText": "Paderborn have scored 10 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
+              "TextTemplateId": "draw_streak_team",
               "StatValues": [
-                "away_team",
+                "home_team",
                 "4"
               ],
               "DefaultLabels": [
@@ -222,8 +224,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Paderborn haven't won a match in 4 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Hoffenheim haven't drawn in their last 4 matches."
             }
           ]
         },

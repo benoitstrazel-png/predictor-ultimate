@@ -136,7 +136,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "1",
@@ -149,16 +149,19 @@
                 "label_2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Rennes haven't won a match in 5 attempts."
+              "defaultText": "Rennes haven't won a match in 6 attempts."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} haven't scored away for {1} matches.",
-              "TextTemplateId": "goalless_away",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
+                "home_team",
                 "away_team",
+                "3",
+                "4",
                 "4"
               ],
               "DefaultLabels": [
@@ -169,8 +172,8 @@
                 "label_yes",
                 "label_no"
               ],
-              "Icon": "poll_glove",
-              "defaultText": "Troyes haven't scored away for 4 matches."
+              "Icon": "poll_goal",
+              "defaultText": "Rennes have scored 4 goals in their last 3 matches, while Troyes have scored 4."
             },
             {
               "OddsType": "ou",
@@ -182,8 +185,8 @@
                 "home_team",
                 "away_team",
                 "3",
-                "3",
-                "5"
+                "4",
+                "4"
               ],
               "DefaultLabels": [
                 "yes",
@@ -194,7 +197,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Rennes have scored 3 goals in their last 3 matches, while Troyes have scored 5."
+              "defaultText": "Rennes have scored 4 goals in their last 3 matches, while Troyes have scored 4."
             },
             {
               "OddsType": "dc",
@@ -204,7 +207,7 @@
               "TextTemplateId": "not_won_team",
               "StatValues": [
                 "home_team",
-                "5"
+                "6"
               ],
               "DefaultLabels": [
                 "1x",
@@ -217,7 +220,7 @@
                 "label_x2"
               ],
               "Icon": "poll_stat_down",
-              "defaultText": "Rennes haven't won a match in 5 attempts."
+              "defaultText": "Rennes haven't won a match in 6 attempts."
             }
           ]
         },
@@ -255,13 +258,25 @@
         "name": "Rennes",
         "unavailable": [
           {
+            "id": 1553515,
+            "name": "Djaoui Cissé",
+            "unavailability": {
+              "injuryId": 6,
+              "lastUpdated": "2026-11-29T11:26:25Z",
+              "type": "injury",
+              "expectedReturn": "Mid December 2026"
+            },
+            "firstName": "Djaoui",
+            "lastName": "Cissé"
+          },
+          {
             "id": 279714,
             "name": "Brice Samba",
             "unavailability": {
               "injuryId": 31,
-              "lastUpdated": "2026-11-28T17:06:04Z",
+              "lastUpdated": "2026-11-29T10:48:00Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Brice",
             "lastName": "Samba"
@@ -271,24 +286,12 @@
             "name": "Mahdi Camara",
             "unavailability": {
               "injuryId": 30,
-              "lastUpdated": "2026-11-28T17:06:16Z",
+              "lastUpdated": "2026-11-29T10:48:04Z",
               "type": "injury",
-              "expectedReturn": "Doubtful"
+              "expectedReturn": "About 1-2 weeks"
             },
             "firstName": "Mahdi",
             "lastName": "Camara"
-          },
-          {
-            "id": 562719,
-            "name": "Valentin Rongier",
-            "unavailability": {
-              "injuryId": 69,
-              "lastUpdated": "2026-11-28T17:06:11Z",
-              "type": "injury",
-              "expectedReturn": "Doubtful"
-            },
-            "firstName": "Valentin",
-            "lastName": "Rongier"
           }
         ]
       },

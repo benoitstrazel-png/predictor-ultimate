@@ -133,11 +133,16 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} and {1} have drawn their last {2} matches against each other.",
-              "TextTemplateId": "h2h_draw_streak_v2",
+              "DefaultTemplate": "{0} have {1}W, {2}D, {3}L in five matches while {4} have {5}W, {6}D, {7}L.",
+              "TextTemplateId": "team_form_both",
               "StatValues": [
                 "home_team",
+                "3",
+                "0",
+                "2",
                 "away_team",
+                "2",
+                "1",
                 "2"
               ],
               "DefaultLabels": [
@@ -151,7 +156,7 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Augsburg and Hoffenheim have drawn their last 2 matches against each other."
+              "defaultText": "Augsburg have 3W, 0D, 2L in five matches while Hoffenheim have 2W, 1D, 2L."
             },
             {
               "OddsType": "bts",
@@ -178,14 +183,12 @@
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
-              "TextTemplateId": "goals_total_last_3_both",
+              "DefaultTemplate": "{0} have scored {1} goals in their last {2} matches.",
+              "TextTemplateId": "goals_team",
               "StatValues": [
                 "home_team",
-                "away_team",
-                "3",
-                "6",
-                "5"
+                "9",
+                "3"
               ],
               "DefaultLabels": [
                 "yes",
@@ -196,16 +199,18 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Augsburg have scored 6 goals in their last 3 matches, while Hoffenheim have scored 5."
+              "defaultText": "Augsburg have scored 9 goals in their last 3 matches."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't drawn in their last {1} matches.",
-              "TextTemplateId": "draw_streak_team",
+              "DefaultTemplate": "{0} haven't drawn in their last {2} matches and {1} in their last {3}.",
+              "TextTemplateId": "draw_streak_both",
               "StatValues": [
                 "home_team",
+                "away_team",
+                "5",
                 "4"
               ],
               "DefaultLabels": [
@@ -219,7 +224,7 @@
                 "label_x2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Augsburg haven't drawn in their last 4 matches."
+              "defaultText": "Augsburg haven't drawn in their last 5 matches and Hoffenheim in their last 4."
             }
           ]
         },
@@ -417,7 +422,7 @@
     },
     "h2h": {
       "summary": [
-        7,
+        8,
         8,
         17
       ],
@@ -438,9 +443,17 @@
           },
           "status": {
             "utcTime": "2026-11-29T16:30:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "0 - 4",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {

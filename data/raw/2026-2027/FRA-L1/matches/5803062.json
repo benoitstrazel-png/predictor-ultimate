@@ -156,13 +156,14 @@
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1.33",
-                "1"
+                "3",
+                "7",
+                "7"
               ],
               "DefaultLabels": [
                 "yes",
@@ -173,19 +174,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Toulouse have an average of 1.33 goals in their last three matches and Lens have an average of 1."
+              "defaultText": "Toulouse have scored 7 goals in their last 3 matches, while Lens have scored 7."
             },
             {
               "OddsType": "ou",
               "DefaultLabel": "Will there be more than 2.5 goals?",
               "TextLabelId": "over_under",
-              "DefaultTemplate": "{0} have an average of {2} goals in their last three matches and {1} have an average of {3}.",
-              "TextTemplateId": "average_goals_last3_both",
+              "DefaultTemplate": "{0} have scored {3} goals in their last {2} matches, while {1} have scored {4}.",
+              "TextTemplateId": "goals_total_last_3_both",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "1.33",
-                "1"
+                "3",
+                "7",
+                "7"
               ],
               "DefaultLabels": [
                 "yes",
@@ -196,17 +198,20 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Toulouse have an average of 1.33 goals in their last three matches and Lens have an average of 1."
+              "defaultText": "Toulouse have scored 7 goals in their last 3 matches, while Lens have scored 7."
             },
             {
               "OddsType": "dc",
               "DefaultLabel": "Double chance",
               "TextLabelId": "double_chance",
-              "DefaultTemplate": "{0} haven't won a match in {1} attempts.",
-              "TextTemplateId": "not_won_team",
+              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
+              "TextTemplateId": "h2h_undefeated",
               "StatValues": [
                 "away_team",
-                "5"
+                "home_team",
+                "5",
+                "3",
+                "2"
               ],
               "DefaultLabels": [
                 "1x",
@@ -218,8 +223,8 @@
                 "label_12",
                 "label_x2"
               ],
-              "Icon": "poll_stat_down",
-              "defaultText": "Lens haven't won a match in 5 attempts."
+              "Icon": "poll_teams",
+              "defaultText": "Lens haven't lost to Toulouse in their last 5 meetings (3W, 2D)."
             }
           ]
         },

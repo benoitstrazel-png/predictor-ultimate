@@ -133,14 +133,12 @@
               "OddsType": "1x2",
               "DefaultLabel": "Who will win?",
               "TextLabelId": "who_will_win",
-              "DefaultTemplate": "{0} haven't lost to {1} in their last {2} meetings ({3}W, {4}D).",
-              "TextTemplateId": "h2h_undefeated",
+              "DefaultTemplate": "{0} have won the previous {2} matches against {1}.",
+              "TextTemplateId": "h2h_winstreak",
               "StatValues": [
                 "home_team",
                 "away_team",
-                "3",
-                "2",
-                "1"
+                "3"
               ],
               "DefaultLabels": [
                 "1",
@@ -153,17 +151,19 @@
                 "label_2"
               ],
               "Icon": "poll_teams",
-              "defaultText": "Bayer Leverkusen haven't lost to Borussia Dortmund in their last 3 meetings (2W, 1D)."
+              "defaultText": "Bayer Leverkusen have won the previous 3 matches against Borussia Dortmund."
             },
             {
               "OddsType": "bts",
               "DefaultLabel": "Will both teams score?",
               "TextLabelId": "both_score",
-              "DefaultTemplate": "{0} have scored in their last {1} away matches.",
-              "TextTemplateId": "goalstreak_team_away",
+              "DefaultTemplate": "{0} have scored in their last {1} matches and {2} have scored in their last {3} matches.",
+              "TextTemplateId": "goalstreak_team_both",
               "StatValues": [
+                "home_team",
+                "4",
                 "away_team",
-                "4"
+                "9"
               ],
               "DefaultLabels": [
                 "yes",
@@ -174,7 +174,7 @@
                 "label_no"
               ],
               "Icon": "poll_goal",
-              "defaultText": "Borussia Dortmund have scored in their last 4 away matches."
+              "defaultText": "Bayer Leverkusen have scored in their last 4 matches and Borussia Dortmund have scored in their last 9 matches."
             },
             {
               "OddsType": "ou",
@@ -262,6 +262,18 @@
         "id": 8178,
         "name": "Bayer Leverkusen",
         "unavailable": [
+          {
+            "id": 411851,
+            "name": "Robert Andrich",
+            "unavailability": {
+              "injuryId": 101,
+              "lastUpdated": "2026-11-29T19:33:05Z",
+              "type": "injury",
+              "expectedReturn": "Early January 2027"
+            },
+            "firstName": "Robert",
+            "lastName": "Andrich"
+          },
           {
             "id": 359193,
             "name": "Lucas Vázquez",
@@ -369,7 +381,7 @@
     },
     "h2h": {
       "summary": [
-        10,
+        11,
         6,
         17
       ],
@@ -390,9 +402,17 @@
           },
           "status": {
             "utcTime": "2026-11-29T18:30:00.000Z",
-            "started": false,
+            "finished": true,
+            "started": true,
             "cancelled": false,
-            "finished": false
+            "awarded": false,
+            "scoreStr": "1 - 2",
+            "reason": {
+              "short": "FT",
+              "shortKey": "fulltime_short",
+              "long": "Full-Time",
+              "longKey": "finished"
+            }
           },
           "finished": false,
           "away": {
