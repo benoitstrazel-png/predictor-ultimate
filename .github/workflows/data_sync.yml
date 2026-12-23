@@ -56,17 +56,17 @@ jobs:
 
       - name: Ingest Real Betclic Odds (1N2)
         run: |
-          npx puppeteer browsers install chrome || true
-          python scripts/pipeline/extractors/betclic_collector.py || true
+          python scripts/pipeline/extractors/betclic_collector.py
 
       - name: Ingest Betclic Deep Multi-Markets & Init Schema (8 Sections)
         run: |
           python scripts/db/init_betclic_markets_schema.py
-          node scripts/pipeline/extractors/scrape_betclic_real_match_markets.cjs ALL || true
           python scripts/pipeline/extractors/betclic_deep_markets_collector.py || true
 
       - name: Ingest Master Coaches & SCD2 Contracts
-        run: python scripts/pipeline/ingest_master_coaches.py
+        run: |
+          python scripts/db/init_coaches_schema.py
+          python scripts/pipeline/ingest_master_coaches.py
 
       - name: Synchronize Multi-Season Squads & Transfermarkt Database
         run: python scripts/pipeline/sync_full_squads_and_transfers.py

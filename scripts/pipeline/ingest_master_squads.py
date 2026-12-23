@@ -365,6 +365,10 @@ def main():
         v_to = m.get('valid_to')
         is_curr = 1 if m.get('is_current') else 0
         m_seasons = m.get('seasons') or []
+        if is_curr == 0 and not v_to:
+            last_season = sorted(m_seasons)[-1] if m_seasons else '2025-2026'
+            end_year = last_season.split('-')[-1] if '-' in last_season else '2026'
+            v_to = f"{end_year}-06-30"
         
         contract_sk = f"cnt_{matched_p_id}_{m_team_id}_{v_from.replace('-', '_')}"
         contracts_list.append({

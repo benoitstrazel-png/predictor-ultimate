@@ -24,6 +24,8 @@ if sys.platform == "win32":
         pass
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 DB_PATH = os.path.join(ROOT_DIR, "predictor_v2.db")
 
 def normalize_text(text):
@@ -103,6 +105,8 @@ print(" 🚀 INGESTION & CONSOLIDATION DES ENTRAÎNEURS (dim_coaches & SCD2)")
 print("=" * 75)
 
 conn = sqlite3.connect(DB_PATH)
+from scripts.pipeline.ingest_historical_and_live_matches import init_db_schema_if_needed
+init_db_schema_if_needed(conn)
 cursor = conn.cursor()
 
 # 1. Preload Dim Teams

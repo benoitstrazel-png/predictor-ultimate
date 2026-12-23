@@ -397,6 +397,8 @@ def persist_normalized_matches(conn, normalized_batch):
         """, team_stats_data)
 
     if events_data:
+        updated_mids = list({ev[1] for ev in events_data})
+        cursor.executemany("DELETE FROM fact_match_events WHERE match_id = ?;", [(mid,) for mid in updated_mids])
         cursor.executemany("""
         INSERT OR REPLACE INTO fact_match_events (
             event_id, match_id, minute, added_time, team_id, team_name, event_type,
@@ -500,6 +502,11 @@ def main():
     print(f"⚡ Concurrency  : {args.workers} workers")
     if args.sample:
         print(f"🧪 Mode Test    : Échantillon limité à {args.sample} matchs par ligue")
+
+    # Garantir systématiquement l'initialisation du schéma SQLite dès le démarrage
+    # (indispensable sur un runner CI vierge où predictor_v2.db n'existe pas encore)
+    init_conn = get_db_connection()
+    init_conn.close()
 
     client = SportsApiClient(rate_limit=10.0)
     total_ingested = 0

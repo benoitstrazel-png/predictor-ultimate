@@ -275,9 +275,104 @@ def normalize_team_name(raw_name: str) -> str:
         return CLEAN_CANONICAL_MAP[clean]
     return raw_name.strip()
 
+def extract_betclic_ssr_http() -> List[Dict[str, Any]]:
+    """
+    Extracteur SSR HTTP ultra-rapide et sans navigateur :
+    Lit directement le JSON hydraté <script id="ng-state"> des pages Betclic
+    sur les 8 compétitions (Top 5 + 3 Coupes d'Europe).
+    """
+    import requests
+
+    competitions = [
+        ('EUR-CL', 'https://www.betclic.fr/football-sfootball/ligue-des-champions-c8'),
+        ('EUR-EL', 'https://www.betclic.fr/football-sfootball/ligue-europa-c3453'),
+        ('EUR-ECL', 'https://www.betclic.fr/football-sfootball/ligue-conference-c28946'),
+        ('FRA-L1', 'https://www.betclic.fr/football-sfootball/ligue-1-mcdonald-s-c4'),
+        ('ENG-PL', 'https://www.betclic.fr/football-sfootball/angl-premier-league-c3'),
+        ('ESP-LL', 'https://www.betclic.fr/football-sfootball/espagne-laliga-c7'),
+        ('ITA-SA', 'https://www.betclic.fr/football-sfootball/italie-serie-a-c6'),
+        ('GER-BL', 'https://www.betclic.fr/football-sfootball/allemagne-bundesliga-c5'),
+        ('TOP-EU', 'https://www.betclic.fr/football-sfootball/top-football-europeen-p0'),
+    ]
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7',
+    }
+
+    results: List[Dict[str, Any]] = []
+    seen_keys = set()
+
+    for comp_code, url in competitions:
+        try:
+            resp = requests.get(url, headers=headers, timeout=15)
+            if resp.status_code != 200:
+                continue
+            m = re.search(r'<script[^>]+id=["\']ng-state["\'][^>]*>([\s\S]*?)</script>', resp.text)
+            if not m:
+                continue
+            state = json.loads(m.group(1))
+        except Exception as e:
+            print(f"[BetclicCollector:SSR] Avertissement {comp_code}: {e}")
+            continue
+
+        def walk(node):
+            if isinstance(node, list):
+                for item in node:
+                    walk(item)
+                return
+            if not isinstance(node, dict):
+                return
+            if node.get('matchId') and isinstance(node.get('contestants'), list) and len(node['contestants']) >= 2:
+                home = str(node['contestants'][0].get('name') or '').strip()
+                away = str(node['contestants'][1].get('name') or '').strip()
+                selections = None
+                if isinstance(node.get('market'), dict) and isinstance(node['market'].get('mainSelections'), list) and len(node['market']['mainSelections']) >= 3:
+                    selections = node['market']['mainSelections']
+                elif isinstance(node.get('markets'), list):
+                    for mk in node['markets']:
+                        if isinstance(mk, dict) and isinstance(mk.get('mainSelections'), list) and len(mk['mainSelections']) >= 3:
+                            selections = mk['mainSelections']
+                            break
+                if home and away and home != away and selections:
+                    try:
+                        h_odd = float(selections[0].get('odds'))
+                        d_odd = float(selections[1].get('odds'))
+                        a_odd = float(selections[2].get('odds'))
+                        if h_odd >= 1.015 and d_odd >= 1.015 and a_odd >= 1.015:
+                            inv_sum = (1.0 / h_odd) + (1.0 / d_odd) + (1.0 / a_odd)
+                            if 1.015 <= inv_sum <= 1.25:
+                                dedup_key = f"{home}_vs_{away}"
+                                if dedup_key not in seen_keys:
+                                    seen_keys.add(dedup_key)
+                                    results.append({
+                                        'competition': comp_code,
+                                        'homeTeam': home,
+                                        'awayTeam': away,
+                                        'matchDateUtc': node.get('matchDateUtc') or '',
+                                        'odds': {'home': h_odd, 'draw': d_odd, 'away': a_odd},
+                                    })
+                    except (TypeError, ValueError):
+                        pass
+            for v in node.values():
+                if isinstance(v, (dict, list)):
+                    walk(v)
+
+        walk(state)
+
+    print(f"[BetclicCollector:SSR] {len(results)} rencontres Betclic récupérées via HTTP ng-state.")
+    return results
+
+
 def extract_live_betclic_odds() -> List[Dict[str, Any]]:
+    # 1. Extracteur SSR HTTP direct (rapide, fiable, sans dépendance Chrome)
+    ssr_matches = extract_betclic_ssr_http()
+    if len(ssr_matches) >= 15:
+        return ssr_matches
+
+    # 2. Fallback Puppeteer Stealth si SSR incomplet
     script_path = os.path.join(ROOT_DIR, 'scripts', 'pipeline', 'extractors', 'run_puppeteer_extractor.cjs')
-    print(f"[BetclicCollector] Lancement du scraping haute performance multi-ligues...")
+    print(f"[BetclicCollector] Fallback Puppeteer multi-ligues ({len(ssr_matches)} matchs SSR)...")
     try:
         proc = subprocess.run(['node', script_path], capture_output=True, text=True, encoding='utf-8', timeout=300, check=True)
         raw_output = proc.stdout.strip()
@@ -289,14 +384,21 @@ def extract_live_betclic_odds() -> List[Dict[str, Any]]:
                 break
         if json_line:
             matches = json.loads(json_line)
-            print(f"[BetclicCollector] {len(matches)} rencontres Betclic récupérées avec succès.")
-            return matches
+            print(f"[BetclicCollector] {len(matches)} rencontres Betclic récupérées via Puppeteer.")
+            # Fusionner avec SSR
+            seen = {f"{m['homeTeam']}_vs_{m['awayTeam']}" for m in ssr_matches}
+            for m in matches:
+                k = f"{m['homeTeam']}_vs_{m['awayTeam']}"
+                if k not in seen:
+                    seen.add(k)
+                    ssr_matches.append(m)
+            return ssr_matches
         else:
             print(f"[BetclicCollector] Aucun JSON trouvé dans la sortie : {raw_output[:200]}")
-            return []
+            return ssr_matches
     except Exception as e:
-        print(f"[BetclicCollector] Erreur d'exécution de l'extracteur : {e}")
-        return []
+        print(f"[BetclicCollector] Erreur d'exécution de l'extracteur Puppeteer : {e}")
+        return ssr_matches
 
 def ingest_betclic_odds_to_database_and_app_data():
     init_odds_schema()
