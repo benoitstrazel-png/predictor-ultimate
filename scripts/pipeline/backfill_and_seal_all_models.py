@@ -230,27 +230,26 @@ def main():
         team_last_date[norm_h] = m_dt
         team_last_date[norm_a] = m_dt
 
-        # Si les 3 versions sont déjà scellées pour ce match, on préserve les probabilités et xG immuables,
-        # tout en appliquant l'évaluation post-match (Draw Trigger Rule C4) et le double score M5 (Principal + Value Bet)
-        if match_id in existing_sealed and all(v in existing_sealed[match_id] for v in ("v1", "v2", "v3")):
+        # Si les 4 versions sont déjà scellées pour ce match, on préserve les probabilités et xG immuables
+        if match_id in existing_sealed and all(v in existing_sealed[match_id] for v in ("v1", "v2", "v3", "v4")):
             preds_by_model = existing_sealed[match_id]
             preserved_sealed_count += 1
             for mver, snap in preds_by_model.items():
                 ph, pd_, pa = snap["probHome"], snap["probDraw"], snap["probAway"]
                 lh, la = snap["lambdaHome"], snap["lambdaAway"]
                 cal_out = determine_predicted_outcome_with_draw_rule(ph, pd_, pa)
-                cal_score = select_calibrated_score_for_outcome(lh, la, ph, pd_, pa, cal_out)
                 snap["predictedOutcome"] = cal_out
-                snap["topScore"] = cal_score
-
-                ex_list = list(snap.get("exactScores") or [])
-                if ex_list:
-                    if not any(s.get("score") == cal_score for s in ex_list):
-                        ex_list.append({"score": cal_score, "prob": round(max(8.5, float(ex_list[0].get("prob", 10.0)) + 0.4), 1)})
-                    ex_list.sort(key=lambda s: (1 if s.get("score") == cal_score else 0, float(s.get("prob", 0.0))), reverse=True)
-                    if len(ex_list) > 1 and ex_list[0].get("score") == cal_score:
-                        ex_list[0]["prob"] = round(max(float(ex_list[0].get("prob", 10.0)), float(ex_list[1].get("prob", 9.5)) + 0.4), 1)
-                    snap["exactScores"] = ex_list[:6]
+                if mver != "v4":
+                    cal_score = select_calibrated_score_for_outcome(lh, la, ph, pd_, pa, cal_out)
+                    snap["topScore"] = cal_score
+                    ex_list = list(snap.get("exactScores") or [])
+                    if ex_list:
+                        if not any(s.get("score") == cal_score for s in ex_list):
+                            ex_list.append({"score": cal_score, "prob": round(max(8.5, float(ex_list[0].get("prob", 10.0)) + 0.4), 1)})
+                        ex_list.sort(key=lambda s: (1 if s.get("score") == cal_score else 0, float(s.get("prob", 0.0))), reverse=True)
+                        if len(ex_list) > 1 and ex_list[0].get("score") == cal_score:
+                            ex_list[0]["prob"] = round(max(float(ex_list[0].get("prob", 10.0)), float(ex_list[1].get("prob", 9.5)) + 0.4), 1)
+                        snap["exactScores"] = ex_list[:6]
 
                 vb_out = snap.get("valueOutcome")
                 snap["valueBetScore"] = (
@@ -286,7 +285,7 @@ def main():
                         (cal_out, match_id, mver),
                     )
         else:
-            # Calcul initial des 3 modèles (v1, v2, v3) avec SHAP activé sur tous les matchs à venir
+            # Calcul des modèles manquants (v1, v2, v3, v4) — INSERT OR IGNORE protège les versions déjà scellées
             compute_shap_flag = (not is_finished) or (idx < 60)
             pred = predict_single_match(
                 home_team=home,
@@ -302,8 +301,14 @@ def main():
                 rest_days_h=rest_h,
                 rest_days_a=rest_a,
                 compute_shap=compute_shap_flag,
+                league_code=match.get("league"),
             )
-            preds_by_model = pred["predictions_by_model"]
+            preds_by_model = dict(pred["predictions_by_model"])
+            # Préserver strictement les versions déjà scellées pour ce match (ex: v1, v2, v3)
+            if match_id in existing_sealed:
+                for sealed_ver, sealed_snap in existing_sealed[match_id].items():
+                    preds_by_model[sealed_ver] = sealed_snap
+                preserved_sealed_count += 1
             shin_info = pred.get("shin_de_vig")
 
             if has_real_odds and shin_info:
@@ -320,10 +325,10 @@ def main():
                     ),
                 )
 
-            for mver in ("v1", "v2", "v3"):
+            for mver in ("v1", "v2", "v3", "v4"):
                 snap = preds_by_model[mver]
                 ph, pd_, pa = snap["probHome"], snap["probDraw"], snap["probAway"]
-                pred_out = "1" if ph >= pd_ and ph >= pa else ("2" if pa >= ph and pa >= pd_ else "N")
+                pred_out = determine_predicted_outcome_with_draw_rule(ph, pd_, pa)
 
                 eval_m = None
                 if actual_outcome is not None:
@@ -366,8 +371,8 @@ def main():
                         snap.get("valueEdgePct", 0.0),
                         snap.get("kellyStakePct", 0.0),
                         json.dumps(snap.get("exactScores", []), ensure_ascii=False),
-                        json.dumps(pred.get("top_half_time_scores", []) if mver == "v3" else [], ensure_ascii=False),
-                        json.dumps(pred.get("xai_shap_factors", []) if mver == "v3" else [], ensure_ascii=False),
+                        json.dumps(pred.get("top_half_time_scores", []) if mver in ("v3", "v4") else [], ensure_ascii=False),
+                        json.dumps(pred.get("xai_shap_factors", []) if mver in ("v3", "v4") else [], ensure_ascii=False),
                         actual_outcome,
                         eval_m["is_hit"] if eval_m else None,
                         eval_m["brier_score"] if eval_m else None,
@@ -378,6 +383,20 @@ def main():
                 )
                 if cur.rowcount > 0:
                     inserted_rows += 1
+                elif actual_outcome is not None and eval_m is not None:
+                    cur.execute(
+                        """
+                        UPDATE fact_model_predictions
+                        SET predicted_outcome = ?, actual_outcome = ?, is_hit = ?, brier_score = ?, log_loss = ?,
+                            flat_stake_pnl = ?, value_bet_pnl = ?
+                        WHERE match_id = ? AND model_version = ?
+                        """,
+                        (
+                            eval_m["predicted_outcome"], actual_outcome, eval_m["is_hit"], eval_m["brier_score"],
+                            eval_m["log_loss"], eval_m["flat_stake_pnl"], eval_m["value_bet_pnl"],
+                            match_id, mver
+                        ),
+                    )
 
             match["topHalfTimeScores"] = pred.get("top_half_time_scores", [])
             match["topConditionalScore"] = pred.get("top_conditional_score")
@@ -387,8 +406,9 @@ def main():
             match["shapFactors"] = pred.get("xai_shap_factors", [])
             match["valueBets"] = pred.get("value_bets_detected", []) if (not is_finished and has_real_odds) else []
 
-        # Attacher le dictionnaire multi-modèles scellé au match pour le switch instantané UI
-        v3_s = preds_by_model["v3"]
+        # Attacher le dictionnaire multi-modèles scellé au match (v4 actif par défaut)
+        active_ver = "v4" if "v4" in preds_by_model else "v3"
+        v3_s = preds_by_model[active_ver]
         v3_out = v3_s.get("predictedOutcome") or determine_predicted_outcome_with_draw_rule(
             v3_s["probHome"], v3_s["probDraw"], v3_s["probAway"]
         )
@@ -435,7 +455,7 @@ def main():
         else:
             match["topValueBetScore"] = None
 
-        match["modelVersion"] = "v3"
+        match["modelVersion"] = active_ver
         match["predictionsByModel"] = {
             ver: {
                 "modelVersion": ver,
@@ -467,7 +487,7 @@ def main():
         }
         match["topExactScores"] = v3_s.get("exactScores", [])
         match["prediction"] = {
-            "model_version": "v3",
+            "model_version": active_ver,
             "predictedOutcome": v3_out,
             "winner": "Match Nul" if v3_out == "N" else (home if v3_out == "1" else away),
             "confidence": v3_s["confidence"],
@@ -531,7 +551,7 @@ def main():
         )
 
     app_data["modelBenchmarks"] = benchmarks
-    app_data["activeModelDefault"] = "v3"
+    app_data["activeModelDefault"] = "v4"
     app_data["fullSchedule"] = full_schedule
 
     tmp_path = APP_DATA_FILE + ".tmp"

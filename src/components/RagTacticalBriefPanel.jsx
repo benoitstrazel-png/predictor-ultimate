@@ -40,7 +40,7 @@ function formatCacheRelativeAge(isoTimestamp) {
  * Construit l'objet structuré d'en-tête "Action-First" (avec rétrocompatibilité
  * si un brief provient du cache SQLite sans `summaryHeader` ou avec `JJournée`).
  */
-function resolveActionSummaryHeader(activeBrief, match, modelVersion = 'v3') {
+function resolveActionSummaryHeader(activeBrief, match, modelVersion = 'v4') {
   if (activeBrief?.summaryHeader) {
     const sh = activeBrief.summaryHeader;
     return {
@@ -109,7 +109,7 @@ function resolveActionSummaryHeader(activeBrief, match, modelVersion = 'v3') {
  * Construit un brief structuré local déterministe (<5ms) utilisé en fallback
  * instantané ou pendant que le stream SSE / cache SQLite/KV répond.
  */
-export function buildInstantClientBrief(match, modelVersion = 'v3') {
+export function buildInstantClientBrief(match, modelVersion = 'v4') {
   if (!match) return null;
   const home = match.homeTeam || 'Domicile';
   const away = match.awayTeam || 'Extérieur';
@@ -137,7 +137,18 @@ export function buildInstantClientBrief(match, modelVersion = 'v3') {
     },
   ];
 
-  if (byModel.v2 && byModel.v3) {
+  if (byModel.v4 && byModel.v3) {
+    const divH = +(parseFloat(byModel.v4.probHome) - parseFloat(byModel.v3.probHome)).toFixed(1);
+    const lamDelta = +((parseFloat(byModel.v4.lambdaHome) + parseFloat(byModel.v4.lambdaAway)) - (parseFloat(byModel.v3.lambdaHome) + parseFloat(byModel.v3.lambdaAway))).toFixed(2);
+    weakSignals.push({
+      tag: 'CALIBRATION V4 NB+TEMPO vs V3 LGBM',
+      metricDelta: `Δλ ${lamDelta >= 0 ? '+' : ''}${lamDelta} | Δ1 ${divH >= 0 ? '+' : ''}${divH} pts`,
+      explanation:
+        Math.abs(lamDelta) >= 0.25
+          ? `Recalibration tempo offensif V4 (${lamDelta >= 0 ? '+' : ''}${lamDelta} but attendu) avec loi Binomiale Négative.`
+          : 'Convergence forte entre V4 Calibré NB et V3 Hybrid LGBM.',
+    });
+  } else if (byModel.v2 && byModel.v3) {
     const divH = +(parseFloat(byModel.v3.probHome) - parseFloat(byModel.v2.probHome)).toFixed(1);
     weakSignals.push({
       tag: 'CONVERGENCE V3 LGBM vs V2 DIXON-COLES',
@@ -275,7 +286,7 @@ export function buildInstantClientBrief(match, modelVersion = 'v3') {
   };
 }
 
-export default function RagTacticalBriefPanel({ match, modelVersion = 'v3', compact = false }) {
+export default function RagTacticalBriefPanel({ match, modelVersion = 'v4', compact = false }) {
   const [brief, setBrief] = useState(null);
   const [loadingStage, setLoadingStage] = useState(0); // 0=skeleton, 1=verdict, 2=signals, 3=absences, 4=done
   const [isRefreshing, setIsRefreshing] = useState(false);

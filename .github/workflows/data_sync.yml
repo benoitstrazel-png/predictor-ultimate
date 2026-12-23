@@ -78,7 +78,9 @@ jobs:
         run: python scripts/pipeline/compile_unified_history_and_app_data.py
 
       - name: Enrich Matches with Quant ML and Entities
-        run: python scripts/pipeline/enrich_matches_with_ml_and_entities.py
+        run: |
+          python scripts/pipeline/enrich_matches_with_ml_and_entities.py
+          python scripts/pipeline/backfill_and_seal_all_models.py
 
       - name: Build RAG Analytics Store
         run: node scripts/pipeline/build_rag_analytics_store.cjs

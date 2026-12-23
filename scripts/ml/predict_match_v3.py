@@ -16,7 +16,7 @@ import argparse
 import numpy as np
 import pandas as pd
 import joblib
-from scipy.stats import poisson
+from scipy.stats import poisson, nbinom
 
 if sys.platform == "win32":
     try:
@@ -797,6 +797,192 @@ def predict_match_v2_dixon_coles(home_team, away_team, odd_home=None, odd_draw=N
     }
 
 
+LEAGUE_TEMPO_MULTIPLIERS_V4 = {
+    "EUR-CL": 1.22,
+    "ITA-SA": 1.18,
+    "GER-BL": 1.15,
+    "ESP-LL": 1.13,
+    "EUR-EL": 1.10,
+    "ENG-PL": 1.05,
+    "EUR-ECL": 1.04,
+    "FRA-L1": 1.00,
+}
+
+
+def generate_exact_score_matrix_nb(
+    lambda_h, lambda_a, rho=-0.05, dispersion_r=6.5, max_goals=7, probs_1n2=None
+):
+    """
+    Matrice de scores exacts V4 basée sur une loi Binomiale Négative (Poisson-Gamma
+    sur-dispersée avec paramètre r) + correction bivariée de Dixon-Coles sur scores bas
+    et renormalisation exacte sur les probabilités 1N2 calibrées.
+    """
+    lh = max(0.20, float(lambda_h))
+    la = max(0.20, float(lambda_a))
+    r = max(2.0, float(dispersion_r))
+    p_nb_h = r / (r + lh)
+    p_nb_a = r / (r + la)
+
+    def tau(x, y):
+        if x == 0 and y == 0:
+            return max(1e-5, 1.0 - lh * la * rho)
+        elif x == 0 and y == 1:
+            return max(1e-5, 1.0 + lh * rho)
+        elif x == 1 and y == 0:
+            return max(1e-5, 1.0 + la * rho)
+        elif x == 1 and y == 1:
+            return max(1e-5, 1.0 - rho)
+        return 1.0
+
+    raw_matrix = np.zeros((max_goals + 1, max_goals + 1))
+    for x in range(max_goals + 1):
+        px = nbinom.pmf(x, r, p_nb_h)
+        for y in range(max_goals + 1):
+            py = nbinom.pmf(y, r, p_nb_a)
+            raw_matrix[x, y] = max(0.0, px * py * tau(x, y))
+
+    adj_matrix = np.copy(raw_matrix)
+    if probs_1n2 is not None and len(probs_1n2) == 3:
+        p_h = max(0.01, float(probs_1n2[0]))
+        p_d = max(0.01, float(probs_1n2[1]))
+        p_a = max(0.01, float(probs_1n2[2]))
+
+        p_nb_home = float(np.sum(np.tril(raw_matrix, -1)))
+        p_nb_draw = float(np.sum(np.diag(raw_matrix)))
+        p_nb_away = float(np.sum(np.triu(raw_matrix, 1)))
+
+        ratio_h = p_h / max(1e-4, p_nb_home)
+        ratio_d = p_d / max(1e-4, p_nb_draw)
+        ratio_a = p_a / max(1e-4, p_nb_away)
+
+        for x in range(max_goals + 1):
+            for y in range(max_goals + 1):
+                if x > y:
+                    adj_matrix[x, y] = raw_matrix[x, y] * ratio_h
+                elif x == y:
+                    adj_matrix[x, y] = raw_matrix[x, y] * ratio_d
+                else:
+                    adj_matrix[x, y] = raw_matrix[x, y] * ratio_a
+
+    total_p = adj_matrix.sum()
+    if total_p > 0:
+        adj_matrix /= total_p
+
+    scores = []
+    for x in range(max_goals + 1):
+        for y in range(max_goals + 1):
+            scores.append(
+                {"score": f"{x}-{y}", "prob": round(float(adj_matrix[x, y] * 100), 1)}
+            )
+    scores.sort(key=lambda s: s["prob"], reverse=True)
+    return scores[:6]
+
+
+def predict_match_v4_calibrated(
+    home_team,
+    away_team,
+    v2_snap,
+    v3_probs_1n2,
+    v3_lambda_h,
+    v3_lambda_a,
+    rho=-0.05,
+    league_code=None,
+    odd_home=None,
+    odd_draw=None,
+    odd_away=None,
+    absentees_total=0,
+):
+    """
+    Modèle V4 (Calibrated NB + League Tempo + Anti-Shrinkage) :
+    1. Ensemble 1N2 optimisé (55% Dixon-Coles V2 + 45% LightGBM V3)
+    2. Recalibration du tempo offensif par compétition (corrige le biais -0.36 but/match)
+    3. Dé-compression des lambdas sur les affiches déséquilibrées (contraste favori/outsider)
+    4. Matrice de scores exacts en Binomiale Négative (r=6.5) pour capturer les scores 3+/4+ buts
+    """
+    v2_p = [
+        float(v2_snap["probHome"]) / 100.0,
+        float(v2_snap["probDraw"]) / 100.0,
+        float(v2_snap["probAway"]) / 100.0,
+    ]
+    v3_p = [float(v3_probs_1n2[0]), float(v3_probs_1n2[1]), float(v3_probs_1n2[2])]
+
+    blend_p = [
+        0.55 * v2_p[0] + 0.45 * v3_p[0],
+        0.55 * v2_p[1] + 0.45 * v3_p[1],
+        0.55 * v2_p[2] + 0.45 * v3_p[2],
+    ]
+    s_p = sum(blend_p) or 1.0
+    probs_v4 = [x / s_p for x in blend_p]
+
+    p_h = round(probs_v4[0] * 100.0, 1)
+    p_d = round(probs_v4[1] * 100.0, 1)
+    p_a = round(max(0.1, 100.0 - p_h - p_d), 1)
+
+    # Blend lambdas (55% V2 moins comprimé + 45% V3) + Tempo ligue
+    base_lh = 0.55 * float(v2_snap["lambdaHome"]) + 0.45 * float(v3_lambda_h)
+    base_la = 0.55 * float(v2_snap["lambdaAway"]) + 0.45 * float(v3_lambda_a)
+    tempo = LEAGUE_TEMPO_MULTIPLIERS_V4.get(league_code or "", 1.08)
+
+    lh_cal = base_lh * tempo
+    la_cal = base_la * tempo
+
+    # Anti-shrinkage directionnel sur les écarts nets de force
+    delta_p = probs_v4[0] - probs_v4[2]
+    if abs(delta_p) > 0.14:
+        mag = abs(delta_p) - 0.14
+        if delta_p > 0:
+            lh_cal *= 1.0 + 0.42 * mag
+            la_cal *= max(0.75, 1.0 - 0.22 * mag)
+        else:
+            la_cal *= 1.0 + 0.42 * mag
+            lh_cal *= max(0.75, 1.0 - 0.22 * mag)
+
+    lam_h = round(float(min(3.85, max(0.35, lh_cal))), 2)
+    lam_a = round(float(min(3.60, max(0.30, la_cal))), 2)
+
+    scores_nb = generate_exact_score_matrix_nb(
+        lam_h, lam_a, rho=rho, dispersion_r=6.5, max_goals=7, probs_1n2=probs_v4
+    )
+    pred_out = determine_predicted_outcome_with_draw_rule(p_h, p_d, p_a)
+
+    # Top score issu directement de la matrice NB (cohérent avec l'issue si très proche, sinon mode NB pur)
+    top_score_nb = scores_nb[0]["score"] if scores_nb else "1-1"
+
+    vbs, shin = evaluate_value_bets_with_shin(
+        probs_v4, home_team, away_team, odd_home, odd_draw, odd_away
+    )
+    best_vb = vbs[0] if vbs else None
+    conf_v4 = compute_epistemic_confidence(
+        probs_v4,
+        dc_probs=v2_p,
+        has_real_odds=bool(shin),
+        absentees_total=absentees_total,
+    )
+    vb_score = (
+        select_calibrated_score_for_outcome(lam_h, lam_a, p_h, p_d, p_a, best_vb["outcome"])
+        if best_vb
+        else None
+    )
+
+    return {
+        "modelVersion": "v4",
+        "probHome": p_h,
+        "probDraw": p_d,
+        "probAway": p_a,
+        "predictedOutcome": pred_out,
+        "lambdaHome": lam_h,
+        "lambdaAway": lam_a,
+        "confidence": conf_v4,
+        "topScore": top_score_nb,
+        "valueBetScore": vb_score,
+        "exactScores": scores_nb[:6],
+        "valueOutcome": best_vb["outcome"] if best_vb else None,
+        "valueEdgePct": best_vb["edge_val"] if best_vb else 0.0,
+        "kellyStakePct": best_vb["kelly_pct"] if best_vb else 0.0,
+        "overroundPct": shin["overround_pct"] if shin else None,
+    }
+
+
 def predict_single_match(
     home_team,
     away_team,
@@ -814,6 +1000,7 @@ def predict_single_match(
     rest_days_h=7,
     rest_days_a=7,
     compute_shap=True,
+    league_code=None,
 ):
     bundle = load_bundle()
     dc_model = bundle["dixon_coles"]
@@ -1050,6 +1237,21 @@ def predict_single_match(
         "overroundPct": shin_info["overround_pct"] if shin_info else None,
     }
 
+    v4_snap = predict_match_v4_calibrated(
+        home_team=home_team,
+        away_team=away_team,
+        v2_snap=v2_snap,
+        v3_probs_1n2=probs_1n2,
+        v3_lambda_h=lambda_h,
+        v3_lambda_a=lambda_a,
+        rho=dc_model.rho,
+        league_code=league_code,
+        odd_home=odd_home,
+        odd_draw=odd_draw,
+        odd_away=odd_away,
+        absentees_total=(h_absentees + a_absentees),
+    )
+
     # 6. Tree-SHAP Factor Attributions
     b_lgb = base_lgb.estimator if hasattr(base_lgb, "estimator") else base_lgb
     booster = b_lgb.booster_ if hasattr(b_lgb, "booster_") else None
@@ -1130,6 +1332,7 @@ def predict_single_match(
             "v1": v1_snap,
             "v2": v2_snap,
             "v3": v3_snap,
+            "v4": v4_snap,
         },
     }
 

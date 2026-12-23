@@ -11,7 +11,7 @@ import APP_DATA from '../data/app_data.json';
 
 const MatchContext = createContext(null);
 
-export function resolveMatchForModel(match, modelVersion = 'v3') {
+export function resolveMatchForModel(match, modelVersion = 'v4') {
   if (!match) return null;
   const byModel = match.predictionsByModel || {};
   const snap = byModel[modelVersion];
@@ -68,7 +68,7 @@ export function resolveMatchForModel(match, modelVersion = 'v3') {
 
 export const MatchProvider = ({ children }) => {
   const [rawMatches, setRawMatches] = useState(() => APP_DATA?.fullSchedule || []);
-  const [modelVersion, setModelVersion] = useState(() => APP_DATA?.activeModelDefault || 'v3');
+  const [modelVersion, setModelVersion] = useState(() => APP_DATA?.activeModelDefault || 'v4');
 
   const allMatches = useMemo(() => {
     return rawMatches.map((m) => resolveMatchForModel(m, modelVersion));

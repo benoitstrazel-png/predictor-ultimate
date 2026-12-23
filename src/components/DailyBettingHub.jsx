@@ -27,7 +27,8 @@ const ALL_LEAGUES = [
 const LEAGUE_META = Object.fromEntries(ALL_LEAGUES.map((l) => [l.code, l]));
 
 const MODEL_VERSIONS = [
-  { id: 'v3', label: 'v3 · Hybrid DC+LGBM', short: 'V3 PROD' },
+  { id: 'v4', label: 'v4 · Calib NB + Tempo', short: 'V4 PROD' },
+  { id: 'v3', label: 'v3 · Hybrid DC+LGBM', short: 'V3 LGBM' },
   { id: 'v2', label: 'v2 · Dixon-Coles Pur', short: 'V2 BASE' },
   { id: 'v1', label: 'v1 · Monte-Carlo LCG', short: 'V1 ARCH' },
 ];
@@ -182,7 +183,7 @@ function getModelSnapshotForMatch(match, modelVersion) {
 export default function DailyBettingHub({ APP_DATA, selectedMatch, setSelectedMatch }) {
   const {
     updateMatch,
-    modelVersion = 'v3',
+    modelVersion = 'v4',
     setModelVersion,
     modelBenchmarks = {},
   } = useMatch();
@@ -1106,7 +1107,7 @@ export default function DailyBettingHub({ APP_DATA, selectedMatch, setSelectedMa
                   <span style={{ textAlign: 'right' }}>Conf.</span>
                 </div>
 
-                {['v3', 'v2', 'v1'].map((ver) => {
+                {['v4', 'v3', 'v2', 'v1'].map((ver) => {
                   const snap = getModelSnapshotForMatch(activeFocusMatch, ver);
                   const isAct = modelVersion === ver;
                   return (
@@ -1130,7 +1131,7 @@ export default function DailyBettingHub({ APP_DATA, selectedMatch, setSelectedMa
                       }}
                     >
                       <span style={{ textAlign: 'left', fontWeight: 700, color: isAct ? '#06b6d4' : '#e4e4e7' }}>
-                        {ver.toUpperCase()} {ver === 'v3' ? '· LGBM' : ver === 'v2' ? '· DC' : '· MC'}
+                        {ver.toUpperCase()} {ver === 'v4' ? '· NB' : ver === 'v3' ? '· LGBM' : ver === 'v2' ? '· DC' : '· MC'}
                       </span>
                       <span style={{ color: '#fafafa' }}>{snap.probHome.toFixed(1)}%</span>
                       <span style={{ color: '#a1a1aa' }}>{snap.probDraw.toFixed(1)}%</span>

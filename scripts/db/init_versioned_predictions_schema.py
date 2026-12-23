@@ -177,8 +177,18 @@ def init_versioned_schema(db_path: str = DB_PATH):
             53,
             v3_sha,
             now_iso,
-            1,
+            0,
             "Moteur hybride combinant les priors structurels Dixon-Coles, le gradient boosting calibré (LightGBM), la pondération dynamique EWMA xG/absences et la dé-margination de Shin.",
+        ),
+        (
+            "v4",
+            "Quant V4 (Calib NB + League Tempo)",
+            "Ensemble DC+LGBM + League Tempo + Anti-Shrinkage + Negative Binomial (r=6.5)",
+            54,
+            v3_sha,
+            now_iso,
+            1,
+            "Modèle v4 corrigé des biais de buts par ligue, avec dé-compression des lambdas sur affiches déséquilibrées et distribution Binomiale Négative (r=6.5) pour mieux capter les scores 3+/4+ buts.",
         ),
     ]
 

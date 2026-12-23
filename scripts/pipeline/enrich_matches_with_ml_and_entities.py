@@ -393,7 +393,8 @@ def main():
                 a_absentees=a_abs_count,
                 rest_days_h=rest_h,
                 rest_days_a=rest_a,
-                compute_shap=(idx < 30)
+                compute_shap=(idx < 30),
+                league_code=match.get('league')
             )
             
             p1n2 = pred.get('probabilities_1n2', {})
@@ -446,13 +447,17 @@ def main():
             match['shapFactors'] = pred.get('xai_shap_factors', [])
 
             match_id_str = str(match.get('id') or f"M_{idx}")
-            if match_id_str in sealed_by_match and all(v in sealed_by_match[match_id_str] for v in ("v1", "v2", "v3")):
+            if match_id_str in sealed_by_match and all(v in sealed_by_match[match_id_str] for v in ("v1", "v2", "v3", "v4")):
                 preds_by_model = sealed_by_match[match_id_str]
             else:
                 preds_by_model = pred.get("predictions_by_model", {})
+                if match_id_str in sealed_by_match:
+                    for sv, ss in sealed_by_match[match_id_str].items():
+                        preds_by_model[sv] = ss
 
+            active_ver = "v4" if (preds_by_model and "v4" in preds_by_model) else "v3"
             if preds_by_model:
-                match["modelVersion"] = "v3"
+                match["modelVersion"] = active_ver
                 match["predictionsByModel"] = {
                     ver: {
                         "modelVersion": ver,
@@ -470,23 +475,23 @@ def main():
                     }
                     for ver, s in preds_by_model.items()
                 }
-                if "v3" in preds_by_model:
-                    v3_s = preds_by_model["v3"]
-                    p_h = f"{v3_s['probHome']}%"
-                    p_d = f"{v3_s['probDraw']}%"
-                    p_a = f"{v3_s['probAway']}%"
-                    h_xg = v3_s["lambdaHome"]
-                    a_xg = v3_s["lambdaAway"]
+                if active_ver in preds_by_model:
+                    act_s = preds_by_model[active_ver]
+                    p_h = f"{act_s['probHome']}%"
+                    p_d = f"{act_s['probDraw']}%"
+                    p_a = f"{act_s['probAway']}%"
+                    h_xg = act_s["lambdaHome"]
+                    a_xg = act_s["lambdaAway"]
                     match['probabilities'] = {"home": p_h, "draw": p_d, "away": p_a}
                     match['expectedGoals'] = {"home": h_xg, "away": a_xg}
-                    if v3_s.get("exactScores"):
-                        match['topExactScores'] = v3_s["exactScores"]
+                    if act_s.get("exactScores"):
+                        match['topExactScores'] = act_s["exactScores"]
 
-            v3_conf = preds_by_model.get("v3", {}).get("confidence") if preds_by_model else None
+            act_conf = preds_by_model.get(active_ver, {}).get("confidence") if preds_by_model else None
             match['prediction'] = {
-                "model_version": "v3",
+                "model_version": active_ver,
                 "winner": home if float(p_h.replace('%','')) >= float(p_a.replace('%','')) else away,
-                "confidence": v3_conf if v3_conf is not None else max(float(p_h.replace('%','')), float(p_d.replace('%','')), float(p_a.replace('%',''))),
+                "confidence": act_conf if act_conf is not None else max(float(p_h.replace('%','')), float(p_d.replace('%','')), float(p_a.replace('%',''))),
                 "homeProb": p_h,
                 "drawProb": p_d,
                 "awayProb": p_a,
@@ -523,7 +528,7 @@ def main():
     # Mettre à jour nextMatches et seasonStats avec les versions fraîchement enrichies
     if benchmarks_db:
         app_data['modelBenchmarks'] = benchmarks_db
-    app_data['activeModelDefault'] = app_data.get('activeModelDefault') or 'v3'
+    app_data['activeModelDefault'] = 'v4'
     app_data['fullSchedule'] = full_schedule
     today_str = datetime.now().strftime('%Y-%m-%d')
     upcoming_from_today = [m for m in full_schedule if (m.get('matchDate') or m.get('date') or '') >= today_str and m.get('status') in ['LIVE', 'SCHEDULED']]
