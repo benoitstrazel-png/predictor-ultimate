@@ -55,8 +55,8 @@ def init_versioned_schema(db_path: str = DB_PATH):
         description         TEXT
     );
 
-    -- 2. Table des Cotes Bookmakers (Opening & Closing Lines pour calcul CLV & Shin)
-    CREATE TABLE IF NOT EXISTS dim_match_closing_odds (
+    -- 2. Table des Cotes Bookmakers dé-marginées Shin (Opening & Closing Lines pour calcul CLV & Shin)
+    CREATE TABLE IF NOT EXISTS dim_model_shin_closing_odds (
         match_id            TEXT PRIMARY KEY,
         bookmaker_name      TEXT NOT NULL DEFAULT 'Betclic',
         odd_home            REAL,

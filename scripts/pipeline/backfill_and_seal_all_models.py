@@ -314,7 +314,7 @@ def main():
             if has_real_odds and shin_info:
                 cur.execute(
                     """
-                    INSERT OR REPLACE INTO dim_match_closing_odds (
+                    INSERT OR REPLACE INTO dim_model_shin_closing_odds (
                         match_id, bookmaker_name, odd_home, odd_draw, odd_away,
                         overround_pct, shin_prob_home, shin_prob_draw, shin_prob_away
                     ) VALUES (?, 'Betclic', ?, ?, ?, ?, ?, ?, ?)
